@@ -162,7 +162,7 @@ drawShop = function (c) {
 // ---- pause: satchel, map, options
 drawPause = function (c) {
   const p = G.pz, h = G.hero, f = G.flags; c.fillStyle = 'rgba(2,0,3,.5)'; c.fillRect(0, 0, VW, VH); panel(c, 70, 50, VW - 140, VH - 100, .97);
-  TABS.forEach((t, i) => { const x = VW / 2 + (i - 1) * 210, on = i === p.tab; if (on) Dk.plaque(c, x, 91, 176, 38, true, Math.max(0, Math.sin(G.time * 2)), false); Dk.caps(c, t, x, 98, on ? 22 : 19, on ? '#f0e4e0' : Dk.faint, 'center', on ? 7 : 6); });
+  TABS.forEach((t, i) => { const x = VW / 2 + (i - (TABS.length - 1) / 2) * 210, on = i === p.tab; if (on) Dk.plaque(c, x, 91, 176, 38, true, Math.max(0, Math.sin(G.time * 2)), false); Dk.caps(c, t, x, 98, on ? 22 : 19, on ? '#f0e4e0' : Dk.faint, 'center', on ? 7 : 6); });
   Dk.caps(c, `${keyName('gaze')}   ${keyName('special')}   change page          ${keyName('pause')}  return`, VW / 2, VH - 80, 12, Dk.faint, 'center', 3);
   if (p.tab === 0) {
     c.save(); c.beginPath(); Dk.lancet(c, 112, 130, 280, 436); c.fillStyle = lg(c, 0, 130, 0, 566, '#1a0710', '#2e0a14', '#08030a'); c.fill(); c.clip(); glow(c, 252, 250, 220, [140, 20, 40], .28); Portrait.draw(c, 37, 118, .43, G.time, [Math.sin(G.time * .6) * .5, .1]); c.fillStyle = lg(c, 0, 470, 0, 566, 'rgba(8,3,8,0)', 'rgba(8,3,8,.92)'); c.fillRect(112, 470, 280, 96); c.restore();
@@ -174,6 +174,7 @@ drawPause = function (c) {
     const r = h.relics[p.sel]; if (r) { text(c, RELICS[r][0], x, 516, 19, '#e6d8d4', 'left', { sp: 1 }); text(c, G.time - (p.full || -9) < 1.5 ? `Only ${MAX_WORN > 2 ? 'three' : 'two'} can be worn at once` : `${RELICS[r][1]}  ${keyName('jump')} to ${h.worn.includes(r) ? 'remove' : 'wear'}.`, x, 540, 16, '#b8aaa8', 'left', { it: 1 }); }
     const n = [1, 2, 3, 4].filter(i => f['verse' + i]).length; text(c, `Lullaby ${n} of 4`, x, 584, 17, '#c8b8a8', 'left', { sp: 1 }); text(c, `Scythe edge ${h.weapon} of 3`, x + 170, 584, 17, '#c4585e', 'left', { sp: 1 }); text(c, `Bloodsteel ${f.ore || 0}`, x + 356, 584, 17, '#c4585e', 'left', { sp: 1 }); text(c, goalText(f), x, 612, Math.min(16, 1320 / goalText(f).length), '#a89a9c', 'left', { it: 1 });
   } else if (p.tab === 1) drawMap(c, p);
+  else if (p.tab === 3) Codex.draw(c, p);
   else {
     OPTROWS.forEach(([n, k], i) => { const y = 170 + i * 46, on = i === p.sel; if (on) Dk.plaque(c, 400, y - 6, 480, 36, true, Math.max(0, Math.sin(G.time * 2)), true); Dk.caps(c, n, 210, y, 19, on ? '#f0e4e0' : '#8a7c80', 'left', 4); if (k) { c.fillStyle = 'rgba(60,40,46,.9)'; c.fillRect(440, y - 8, 170, 3); c.fillStyle = on ? '#f0b0b4' : Dk.crim; c.fillRect(440, y - 8, 170 * G.opts[k], 3); Dk.dia(c, 440 + 170 * G.opts[k], y - 6.5, 11, '#080204'); Dk.dia(c, 440 + 170 * G.opts[k], y - 6.5, 6, on ? '#e0303c' : '#8a7c80'); } });
     const K = [['move', 'walk'], ['jump', 'leap, again in the air later'], ['light', 'cut. Strike again on the glint'], ['heavy', 'hold, release on the flash'], ['dodge', 'slip through a blow'], ['special', 'blood arts (with up or down)'], ['parry', 'turn a blow as it lands'], ['power', 'power of a great one (up: the second. Twice: fuse them)'], ['heal', 'hold to mend with blood'], ['gaze', 'open the Eye'], ['use', 'speak, read, rest'], ['map', 'map']]; c.strokeStyle = 'rgba(214,40,56,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(790, 150); c.lineTo(790, 530); c.stroke();
