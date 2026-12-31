@@ -316,3 +316,13 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - `js/finalplay.js` `FinalPlay`: katana moves `FMOVES` (swapped into MOVES only during her update), 2 extra flaps, glide, special = Black Moon, up+special = Four Wings, down+special = Still Sword, heavy held = Drawn Cut. V still becomes the Angel. Her look is only `AurenFinal.draw`/`AurenFinal.blade`, so a new painting there shows up by itself.
 - `js/rematch.js` `Rematch`: every beaten boss again, from the mark in its arena or the heavy key on the map. A rematch is an ordeal with group `'again'` (js/ordeal.js): nothing is saved, she goes in with her own kit and comes back to the same spot. Needs `flags.boss_ID`; 16 fights (great ones, Devil, Lantern Monk, painted mini bosses; new mini bosses join when their painting is loaded).
 - Tests: `afterend.js base|fights I/N|look out.jpg`. Film: `afterreel.js outdir move|rematch|count [from to]`; in page scripts never name a helper `K` (hero.js has one). `tools/mp4.py` needs the Python package `av`. The menu portrait still shows the girl. Backup: `E:/all/Devils Eye backups/2026-12-25 before after-ending play js/`.
+
+## The Turned Blade: parry (idea 1, 2026-12-31)
+`js/parry.js`, loaded last; states and pose hooks in `hero.js` (`'parry'`). Gift `ab.parry`, key O or G, pad RT (once learned RT stops dodging, B still does).
+- Windows in `Parry`: guard up after .03 s, perfect for .08 s (times `Trial.k.perfect`), whole guard .19 s, a miss leaves her open until .5 s and spoils the next guard for .6 s. Only facing the striker.
+- A wound can be turned only if it names its striker: `hurt(d, dir, { blade: foe } | { body: foe } | { shot: s })`. Everything else (fire, beams, ground, song) goes through. Give new attacks one of these when a blade should stop them. `strike()`, contact and plain shots already do.
+- Plain: no wound, pushed back. Perfect: 18 blood, Riposte, common foes stunned, a boss loses 28% of its poise, shots fly back.
+- Look (`js/parryfx.js`, Max 2026-12-31: "un gros effect"): own real clock, so it lives through the freeze (.2 s). Perfect: world darkens once, big brush cut, ink splash, dry ring, zoom, scythe sweep (violet for the final form); clear after about .6 s; a second one within 1.1 s hardly darkens. Plain: small burst. `brush()` there draws strokes made of hairs, good for other effects.
+- `Parry.last` and the callbacks in `Parry.heard` carry { perfect, kind, by, id, move, air, order, t }: the counter fusion (idea 2) listens there.
+- Learned from Ser Corvin (v1, speak to him twice): four blows turned in a row, the last one perfect. After Maelis: the candle at his post (`drillpost`). The lesson never kills.
+- Test: `node tests/parry.js` (6 s).

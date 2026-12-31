@@ -45,6 +45,9 @@ const Snd = {
       case 'hit': this.hiss(1500 * v, 260, .13, .55, .8); this.tone(210 * v, 60, .14, .5, 'triangle'); this.hiss(5200, 2400, .05, .2, 2); break;
       case 'hitbig': this.hiss(1200, 120, .3, .8, .7); this.tone(160, 38, .34, .75); this.tone(620 * v, 180, .12, .14, 'sawtooth'); break;
       case 'clang': for (const f of [1270, 2143, 3391]) this.tone(f * v, f * .985 * v, .35, .085, 'triangle', 0, .6); this.hiss(4200, 2600, .06, .3, 2); break;
+      case 'parry': for (const f of [1840, 2960, 4710]) this.tone(f * v, f * .992 * v, .28, .07, 'triangle', 0, .5); this.tone(210, 90, .12, .22, 'sine'); this.hiss(5200, 3000, .05, .26, 2); break;
+      case 'parryperfect': this.tone(82, 26, .85, .95, 'sine', 0, .35); this.tone(190, 48, .16, .5, 'triangle'); this.hiss(7600, 420, .32, .55, .8); this.hiss(210, 70, .5, .5, .9, 'bandpass', .02); for (const [f, g] of [[1180, .1], [1873, .085], [3140, .07], [4710, .05]]) this.tone(f, f * .994, 1.5, g, 'triangle', .012, .95); this.hiss(2600, 9000, .34, .16, 2.2, 'bandpass', .19, .12, .6); this.tone(61, 30, .5, .5, 'sine', .2, .3); break; // the hit, the bell of the blade, then the sweep
+      case 'parrymiss': this.tone(150, 70, .22, .22, 'sawtooth', 0, .2); this.hiss(700, 240, .16, .2, 1.2); break;
       case 'perfect': this.tone(1568, 1568, .5, .08, 'sine', 0, .8); this.tone(2349, 2349, .6, .05, 'sine', .03, .8); break;
       case 'charge': this.tone(70, 190, .5, .18, 'sawtooth', 0, .4); break;
       case 'ready': this.tone(1175, 1175, .25, .09, 'sine', 0, .7); break;

@@ -52,7 +52,7 @@ class Hero {
     this.coyote = this.ground ? .09 : this.coyote - dt; if (this.ground) { this.jumps = this.ab.wings ? 1 : 0; this.adash = 1; this.air = 0; } else this.air += dt;
     const inVeil = G.gates.some(g => g.veil && this.x + 17 > g.x0 && this.x - 17 < g.x1 && this.y > g.y0 - 1 && this.y - this.h < g.y1 + 1); if (this.phase > 0 && inVeil) this.phase = Math.max(this.phase, .06); else if (this.state !== 'dodge') this.phase = 0; // never let a veil close around him
     switch (this.state) {
-      case 'move': this.sMove(dt, mx, locked); break; case 'atk': this.sAtk(dt, mx); break; case 'charge': this.sCharge(dt, mx); break; case 'dodge': this.sDodge(dt); break;
+      case 'move': this.sMove(dt, mx, locked); break; case 'atk': this.sAtk(dt, mx); break; case 'charge': this.sCharge(dt, mx); break; case 'dodge': this.sDodge(dt); break; case 'parry': this.sParry(dt, mx); break;
       case 'wall': this.sWall(dt, mx); break; case 'heal': this.sHeal(dt); break; case 'hurt': this.gravity(dt); this.vx *= Math.exp(-3 * dt); if (this.t > .26) this.to('move'); break;
       case 'sit': this.vx = 0; this.gravity(dt); if (this.t > .6 && (mx || In.hit.jump || In.hit.light)) this.to('move'); break;
       case 'dead': this.vx *= Math.exp(-4 * dt); if (!this.ground) this.gravity(dt * .4); break; case 'wake': this.vx = 0; if (this.t > 1.2 && In.any) { this.to('move'); } break;
@@ -74,7 +74,7 @@ class Hero {
   sMove(dt, mx, locked) {
     if (this.lockX > 0) { this.lockX -= dt; mx = 0; } else this.steer(mx, dt); if (mx) this.dir = mx; this.gravity(dt); if (locked) return;
     if (this.tryJump()) return; if (In.rel.jump && this.vy < -200 && !this.spring) this.vy *= .46; if (this.vy >= 0) this.spring = false;
-    if (this.tryDodge(mx)) return;
+    if (this.tryParry(mx)) return; if (this.tryDodge(mx)) return;
     if (In.take('light', .16)) { const u = In.down.up, d = In.down.down; this.attack(u ? 'up' : d && !this.ground ? 'down' : this.ground ? 'l1' : 'air'); return; }
     if (In.take('heavy')) { this.to('charge'); this.readyS = false; Snd.s('charge'); return; }
     if (this.trySpecial()) return;
@@ -113,7 +113,7 @@ class Hero {
     // rhythm: strike again as the blade glints. Too early breaks the cadence, though the blow still follows.
     const win = this.has('rose') ? .24 : .16, sw = m.sweet; if (this.mid !== 'fall' && t >= sw && !this.glinted) { this.glinted = true; if (m.dmg) this.glintT = G.time; }
     if (In.hit.light && t > .03) { In.buf.light = undefined; if (t < sw) { if (!this.queue) { this.queue = true; this.early = true; } } else { if (t < sw + win && m.dmg && !this.early) { this.cad = Math.min(3, this.cad + 1); this.pulse = .6; Snd.s('perfect', 1 + this.cad * .12); FX.text(this.x, this.y - 124, ['', 'Cadence', 'Cadence II', 'Cadence III'][this.cad], '#ffd9d4', 15 + this.cad * 2); } this.chain(m, mx); return; } }
-    if (t > m.on[1] || t < m.on[0] * .7) { if (this.tryDodge(mx)) return; } if (t > m.on[1] + .05 && this.mid !== 'fall' && this.tryJump()) { this.to('move'); return; }
+    if (t > m.on[1] || t < m.on[0] * .7) { if (this.tryParry(mx) || this.tryDodge(mx)) return; } if (t > m.on[1] + .05 && this.mid !== 'fall' && this.tryJump()) { this.to('move'); return; }
     if (t > sw && In.take('heavy')) { this.to('charge'); this.readyS = false; return; } if (t > sw && this.trySpecial()) return;
     if (t >= m.dur) { if (this.queue) { if (this.cad) { this.cad = 0; } this.chain(m, mx); } else this.to('move'); }
   }
@@ -131,7 +131,7 @@ class Hero {
   slam(r, k) { Snd.s('slam'); shake(11); FX.ring(this.x, this.y, r * 1.3, RED, .45, 9); FX.dust(this.x, this.y, 22); FX.burst(this.x, this.y - 10, 22, RED, 420); for (const f of G.foes) if (!f.dead && !f.ghost && Math.abs(f.x - this.x) < r + f.w / 2 && Math.abs(f.y - this.y) < 130) { if (f.hurt(MOVES.fall.dmg * k * (1 + .35 * this.weapon), sgn(f.x - this.x), { heavy: 1, push: 380, x: f.x, y: f.y - f.h * .5 })) this.gain(8); } }
   sCharge(dt, mx) {
     this.vx = damp(this.vx, 0, 10, dt); this.gravity(dt); if (mx && this.t < .1) this.dir = mx; const full = .5; if (Math.random() < .6) { const a = rnd(TAU), q = rnd(50, 110); FX.add({ k: 'mote', x: this.x + Math.cos(a) * q, y: this.y - 60 + Math.sin(a) * q, vx: -Math.cos(a) * q * 2.6, vy: -Math.sin(a) * q * 2.6, life: .36, s: 2, col: RED }); }
-    if (this.t > full && !this.readyS) { this.readyS = true; Snd.s('ready'); this.glintT = G.time; this.pulse = 1; } if (this.tryDodge(mx)) return;
+    if (this.t > full && !this.readyS) { this.readyS = true; Snd.s('ready'); this.glintT = G.time; this.pulse = 1; } if (this.tryParry(mx) || this.tryDodge(mx)) return;
     if (!In.down.heavy || this.t > 1.5) { const t = this.t; this.power = t < full ? .55 + t * .5 : t < full + .22 ? 1.7 : 1.2; if (this.power > 1.5) { Snd.s('perfect', .8); FX.text(this.x, this.y - 124, 'Reaped', '#ffb3aa', 20); } this.attack('heavy'); if (t < .1) this.mv = { ...MOVES.heavy, dur: .5 }; }
   }
   sDodge(dt) {
@@ -147,7 +147,7 @@ class Hero {
   }
   sHeal(dt) {
     this.vx = 0; this.gravity(dt); const D = this.has('ring') ? .58 : .95; this.pulse = this.t / D; if (Math.random() < .7) { const a = rnd(TAU); FX.add({ k: 'mote', x: this.x + Math.cos(a) * 70, y: this.y - 70 + Math.sin(a) * 60, vx: -Math.cos(a) * 170, vy: -Math.sin(a) * 150, life: .4, s: 2.4, col: RED }); }
-    if (this.tryDodge(0)) return; if (!In.down.heal) { this.to('move'); return; } if (this.t >= D) { this.blood -= 33; this.hp = Math.min(this.maxhp, this.hp + 1); Snd.s('heal'); FX.ring(this.x, this.y - 70, 120, RED); FX.burst(this.x, this.y - 70, 18, [255, 120, 120]); if (this.blood >= 33 && this.hp < this.maxhp) this.t = 0; else this.to('move'); }
+    if (this.tryParry(0) || this.tryDodge(0)) return; if (!In.down.heal) { this.to('move'); return; } if (this.t >= D) { this.blood -= 33; this.hp = Math.min(this.maxhp, this.hp + 1); Snd.s('heal'); FX.ring(this.x, this.y - 70, 120, RED); FX.burst(this.x, this.y - 70, 18, [255, 120, 120]); if (this.blood >= 33 && this.hp < this.maxhp) this.t = 0; else this.to('move'); }
   }
   // returns true if the blow landed
   hurt(d, dir, o = {}) {
@@ -165,6 +165,7 @@ class Hero {
     if (s === 'atk') { p = movePose(this.mv, t); k = t < .04 ? 46 : 90; }
     else if (s === 'charge') { const q = Math.min(1, t / .5), j = Math.sin(g * 60) * q * .7; p = pose({ lean: -.24 * q, hx: -8 * q + j, hy: 9 * q, sx: -15 * q, sy: 4, sa: -3.25, sf: 1, two: 1, fx: 14 + 8 * q, bx: -14 - 10 * q, head: .14 }); if (!this.ground) { p.fy = -14; p.by = -20; } k = 20; }
     else if (s === 'dodge') { p = pose({ lean: .92, hx: 2, hy: 15, head: -.5, fx: 27, fy: this.ground ? 0 : -14, bx: -38, by: this.ground ? -3 : -20, sx: -15, sy: 20, sa: 2.95, sf: 1, two: 0, ax: 12, ay: 24 }); k = 34; }
+    else if (s === 'parry') { p = this.parryPose(t); k = 58; }
     else if (s === 'wall') p = pose({ lean: -.06, hx: 1, sx: 16, sy: -24, sa: -1.15, sf: 1, fx: 14, fy: -26, bx: 4, by: -2, ax: -6, ay: 26, head: -.1 });
     else if (s === 'heal') p = pose({ lean: -.06, head: -.28 * Math.min(1, t * 4), hy: 1, ax: 9, ay: 7, sx: 17, sy: 20 });
     else if (s === 'sit') p = pose({ hy: 24, hx: -3, lean: .16, head: .22, fx: 20, bx: -22, by: -2, sx: 17, sy: 4, sa: -1.45, ax: -6, ay: 30 });
@@ -227,7 +228,7 @@ class Hero {
   // ---- drawing
   draw(c) {
     for (const g of this.ghosts) { c.save(); c.globalAlpha = g.a * .5; this.silhouette(c, g); c.restore(); }
-    if (this.inv > 0 && this.inv < 2 && this.state !== 'dodge' && this.state !== 'dead' && Math.sin(G.time * 42) > .45) c.globalAlpha = .5;
+    if (this.inv > 0 && this.inv < 2 && this.state !== 'dodge' && this.state !== 'parry' && this.state !== 'dead' && Math.sin(G.time * 42) > .45) c.globalAlpha = .5;
     c.save(); c.translate(this.x, this.y); c.scale(this.dir * (1 + this.sq * .12), 1 - this.sq * .14); const B = BIOME[G.room ? G.room.b : 'crypt'];
     drawAuren(c, this, this.P, this.rig(), this.rim || B.rim); c.restore(); if (!this.noEye) { const R = this.rig(), q = this.W(R.at(8, -22.5)), pu = Math.max(this.pulse, G.gaze); glow(c, q[0], q[1], 26 + pu * 26, RED, .22 + pu * .6); } { const hf = Girl.amt(this, 'haloForm'), wf = Girl.amt(this, 'wingForm'); if (hf > 0) { const q = this.haloAt(); glow(c, q[0], q[1], 36 + this.pulse * 14, RED, hf * (.3 + Math.sin(G.time * 1.7) * .05 + this.pulse * .3)); } if (wf > 0 && (this.state === 'atk' || this.state === 'charge')) { const q = this.wingRoot(); glow(c, q[0] - this.dir * 34, q[1] - 24, 90, RED, .14 * this.wo); } } c.globalAlpha = 1;
     if (this.state === 'atk') this.trail(c);

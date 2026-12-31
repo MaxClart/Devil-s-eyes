@@ -41,6 +41,7 @@ const ABILITIES = {
   grip: ['Reaper\'s Grip', 'The blade bites stone as gladly as bone.', () => `Cling to walls and leap from them. In the air, ${keyName('down')} + ${keyName('special')} falls like an axe.`],
   awake: ['The Eye, Awakened', 'It is looking at the castle. It has always been looking at the castle.', () => 'Your blood wells faster. The gate in the Stopped Clock will open.'],
   storm: ['Reaping Storm', 'Corvin\'s last lesson: a guard is only a circle with someone inside it.', () => `${keyName('up')} + ${keyName('special')}  whirl the scythe around you.`],
+  parry: ['The Turned Blade', 'Ser Corvin\'s first drill: do not move the door. Move the blow.', () => `${keyName('parry')}  turn a blow as it lands, facing it. At the first touch it is perfect, and the striker reels.`],
   gaze: ['The Unblinking Gaze', 'The Devil\'s Eye opens, and lies grow thin.', () => `${keyName('gaze')}  open the Eye. False walls fade and hidden ledges hold. It drinks your blood.`],
 };
 const RELICS = {

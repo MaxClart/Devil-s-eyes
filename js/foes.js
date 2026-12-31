@@ -14,7 +14,7 @@ class Foe {
   *wait(t, fn) { let e = 0; while (e < t) { const dt = yield; e += dt; this.q = Math.min(1, e / t); if (fn) fn(dt, this.q); } }
   *mode(m, t, fn) { this.m = m; this.q = 0; yield* this.wait(t, fn); }
   // a damaging box in front (local units, mirrored by facing)
-  strike(b, d = 1) { if (b[2] > 60 && b[0] >= -30) { if (!this.swB || G.time - this.swE > .12) this.swT = G.time; this.swB = b; this.swE = G.time; } const f = this.dir, B = { x0: this.x + (f > 0 ? b[0] : -b[2]), x1: this.x + (f > 0 ? b[2] : -b[0]), y0: this.y + b[1], y1: this.y + b[3] }; this.dbg = B; if (overlap(B, heroBox())) return G.hero.hurt(d, sgn(G.hero.x - this.x)); return false; }
+  strike(b, d = 1) { if (b[2] > 60 && b[0] >= -30) { if (!this.swB || G.time - this.swE > .12) this.swT = G.time; this.swB = b; this.swE = G.time; } const f = this.dir, B = { x0: this.x + (f > 0 ? b[0] : -b[2]), x1: this.x + (f > 0 ? b[2] : -b[0]), y0: this.y + b[1], y1: this.y + b[3] }; this.dbg = B; if (overlap(B, heroBox())) return G.hero.hurt(d, sgn(G.hero.x - this.x), { blade: this }); return false; }
   edge(d = this.dir) { const px = this.x + d * (this.w / 2 + 10); return !blockedAt(px, this.y + 8, this) && !ledgeAt(Math.floor(px / T), Math.floor((this.y + 8) / T)) || [3, 4].includes(G.room.at(Math.floor(px / T), Math.floor((this.y - 6) / T))); }
   tell(x = 30, y = -60) { Snd.s('warn'); this.glintAt = { x, y, t: G.time }; }
   hurt(d, dir, o = {}) {
@@ -35,7 +35,7 @@ class Foe {
     if (this.grav && !this.ghost && !this.noclip) this.vy = Math.min(1000, this.vy + 2300 * this.grav * dt); this.kx *= Math.exp(-9 * dt); if (!this.solid || !this.edge(sgn(this.kx || 1))) moveBodyOr(this, this.kx * dt, dt); else moveBodyOr(this, 0, dt);
     if (this.ground && this.vy > 0) this.vy = 0;
     if (this.contact && this.m !== 'stun' && !this.ghost) { const B = heroBox(), h = G.hero; if (this.boxes().some(b => overlap({ x0: b.x0 + 10, x1: b.x1 - 10, y0: b.y0 + 12, y1: b.y1 }, B))) { // the great ones only wound with a blow. Standing close to them is brave, not fatal
-        if (!this.isBoss || ['roll', 'charge', 'lunge', 'dive', 'spin', 'air', 'thrust'].includes(this.m)) h.hurt(this.contact, sgn(h.x - this.x)); else if (h.state !== 'dodge' && h.state !== 'dead') moveBody(h, sgn(h.x - this.x) * 190 * dt, 0); } }
+        if (!this.isBoss || ['roll', 'charge', 'lunge', 'dive', 'spin', 'air', 'thrust'].includes(this.m)) h.hurt(this.contact, sgn(h.x - this.x), { body: this }); else if (h.state !== 'dodge' && h.state !== 'dead') moveBody(h, sgn(h.x - this.x) * 190 * dt, 0); } }
     if (this.y > G.room.h * T + 200) this.dead = true;
   }
   draw(c) {
@@ -122,7 +122,7 @@ function updateShots(dt) {
   const h = G.hero; for (const s of G.shots) {
     s.t += dt; if (s.up) { s.up(s, dt); if (s.t > s.life) s.gone = true; continue; }
     if (s.g) s.vy += s.g * dt; if (s.home) { const a = Math.atan2(s.vy, s.vx), b = Math.atan2(h.y - 50 - s.y, h.x - s.x); let d = b - a; while (d > PI) d -= TAU; while (d < -PI) d += TAU; const v = Math.hypot(s.vx, s.vy), n = a + clamp(d, -s.home * dt, s.home * dt); s.vx = Math.cos(n) * v; s.vy = Math.sin(n) * v; }
-    s.x += s.vx * dt; s.y += s.vy * dt; if (s.foe && !s.gone && s.t > (s.arm || 0)) { const B = heroBox(); if (overlap({ x0: s.x - s.r * .8, x1: s.x + s.r * .8, y0: s.y - s.r * .8, y1: s.y + s.r * .8 }, B)) { if (h.hurt(s.dmg, sgn(s.vx || 1))) s.gone = true; } }
+    s.x += s.vx * dt; s.y += s.vy * dt; if (s.foe && !s.gone && s.t > (s.arm || 0)) { const B = heroBox(); if (overlap({ x0: s.x - s.r * .8, x1: s.x + s.r * .8, y0: s.y - s.r * .8, y1: s.y + s.r * .8 }, B)) { if (h.hurt(s.dmg, sgn(s.vx || 1), { shot: s })) s.gone = true; } }
     if (s.wall && blockedAt(s.x, s.y, { foe: true })) { s.gone = true; FX.burst(s.x, s.y, 8, s.col); if (s.pool) { const y = groundUnder(s.x, s.y - 30); if (Math.abs(y - s.y) < 60) G.shots.push((s.bile ? bilePool : firePool)(s.x, y, s.col)); Snd.s(s.bile ? 'splat' : 'fire', 1.2); } } if (s.t > s.life) s.gone = true;
   } G.shots = G.shots.filter(s => !s.gone);
 }
