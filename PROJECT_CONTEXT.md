@@ -360,3 +360,10 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - The page: nine first powers (shape), for each the eight second powers x ground / air / parry: found names, sky marks, the two steps to make it again (Max asked; `steps()`, follows what she carries); counts of 216, 648 and pages.
 - Twelve torn pages (`pw_pg_<id>`, seen only with the book, places in `Codex.PAGES`): nine name the after-a-parry fusions of one power, three tell how a sky thread is learned. A missing page says where to look.
 - Test: `node tests/codex.js rules|look`.
+
+## Injuries (idea 7, 2026-12-31)
+`js/injuries.js`, loaded last. A great blow leaves one of four: Lame Step (ground dodge 34% shorter), Numb Arm (scythe -20%), Short Breath (mending 1.5 x as long), Dim Eye (blood from blows -40%). `flags.inj = { lame: 1 }`, stays through doors and in the save; any Eye mends all.
+- Great blow (`Injuries.great`): two lives at once, a heavy foe (`s.mass`), a marked one, or every second wound from the same great one. Kind (`kind`): body lames, blade numbs, shot dims, the rest takes her breath; never the same twice. 12 s between two; at most 1 / 2 / 3 (Story / Nightmare / Devil). Not from thorns or water, not in ordeals, rematches, `dv1`.
+- The step in the air and dodges near a veil keep their length, so no way is ever closed. Use `Injuries.has(id)`.
+- Never anything on Auren's body: the medallion cracks, signs at the left under the powers (words when she stands still), the pause page, light behind her.
+- Test: `node tests/injuries.js rules|look`.

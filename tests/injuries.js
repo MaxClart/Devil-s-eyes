@@ -1,0 +1,32 @@
+'use strict';
+// Injuries (idea 7): which blows leave one, what each changes, the Eye, the save; and pictures.
+// node tests/injuries.js rules        node tests/injuries.js look [out folder]   (in the cloud: CHROME=/opt/pw-browsers/chromium FLAGS=--no-sandbox)
+const fs = require('fs'), { launch } = require('./cdp.js');
+(async () => {
+  const part = process.argv[2] || 'rules', b = await launch({ w: 1280, h: 720 }); let bad = 0; const q = e => b.eval(e), ok = (c, s, v) => { console.log((c ? 'ok    ' : 'FAIL  ') + s + (c ? '' : '  ' + JSON.stringify(v))); if (!c) bad++; };
+  try {
+    await b.sleep(1200); await q(`window.MANUAL=1;window.NO_PAINT=1;G.opts.music=0;
+window.step=(n,keys=[])=>{for(let i=0;i<n;i++){In.keys={};for(const k of keys)In.keys[k]=1;update(1/60)}};window.tap=(...k)=>{step(1,k);step(1)};
+window.setup=(room='v1',x=48,y=25,fl={})=>{Save.slot=3;Save.wipe();G.ord=null;G.flags={met_osmund:1,toldCamp:1,toldDebt:1,toldStolen:1,toldInj:1,trial:'nightmare',...fl};G.visited={};G.dead={};G.toasts=[];G.stain=G.trans=G.later=G.dlg=G.scene=G.boss=null;const h=G.hero=new Hero();h.ab={gaze:1,crescent:1,parry:1};h.maxhp=h.hp=7;h.maxblood=100;loadRoom(room);G.shrine={room,x:240,y:200};G.state='play';h.x=x*T;h.y=y*T;h.dir=1;h.to('move');snapCam();G.foes=[];G.banner=null;G.fade=0;Injuries.wait=0;Injuries.card=null;Injuries.fly=[];step(20);return h};
+window.eyeRoom=()=>Object.keys(ROOMS).filter(k=>(ROOMS[k].O||[]).some(o=>o[0]==='shrine')).find(k=>{setup(k);return G.things.some(o=>o.t==='shrine')});
+window.foe=(o={},dx=300)=>{const f=new Foe('knight',G.hero.x+dx,G.hero.y);f.hp=f.max=900;f.brain=function*(){while(1){f.m='idle';yield}};f.ai=f.brain();f.contact=0;Object.assign(f,o);G.foes.push(f);return f};
+window.hit=(o,d=1)=>{const h=G.hero;h.inv=0;h.hp=7;h.to('move');Injuries.wait=0;h.hurt(d,-1,o);const r=Injuries.list.join();step(60);return r};1`);
+    if (part === 'rules') {
+      let r = await q(`(()=>{const o={},go=(k,f)=>{setup();o[k]=f()};go('plain',()=>hit({blade:foe()}));go('two',()=>hit({},2));go('marked',()=>hit({blade:foe({mark:'ward'})}));go('heavy',()=>{const f=foe();f.s={...f.s,mass:1};return hit({body:f})});go('hard',()=>hit({hard:1},2));go('dead',()=>{const h=G.hero;h.inv=0;h.hp=1;h.hurt(2,1,{});return Injuries.list.join()});go('boss',()=>{const f=foe({isBoss:true,awake:true});return[hit({blade:f}),hit({shot:f}),hit({blade:f})].join('|')});return o})()`);
+      ok(r.plain === '' && r.two === 'breath' && r.marked === 'arm' && r.heavy === 'lame' && r.hard === '' && r.dead === '' && r.boss === '|dim|dim', 'only great blows leave one, by kind of blow', r);
+      r = await q(`(()=>{const o=[];for(const t of ['story','nightmare','devil']){setup('v1',48,25,{trial:t});for(let i=0;i<5;i++)hit({},2);o.push(Injuries.list.length)}setup();const h=G.hero;hit({},2);h.inv=0;h.hp=7;Injuries.wait=5;h.hurt(2,1,{});o.push(Injuries.list.length);setup();G.ord={};h.inv=0;const a=Injuries.has('lame');G.ord=null;o.push(a);return o})()`); ok(r.join() === '1,2,3,1,false', 'one, two or three at most, never two at once', r);
+      r = await q(`(()=>{const o={};for(const id of ['none',...Injuries.ids]){const h=setup();G.flags.inj=id==='none'?undefined:{[id]:1};const x=h.x;step(1,[BIND.dodge[0]]);let n=0;while(h.state==='dodge'&&n++<60)step(1);const d=Math.round(h.x-x);step(40);h.hp=3;h.blood=80;n=0;while(h.hp<4&&n++<400)step(1,[BIND.heal[0]]);h.to('move');h.blood=40;h.cad=0;h.gain(10);const g=Math.round(h.blood-40);h.ripNow=false;h.mid='l1';o[id]=[d,n,g,+h.dmgFor(MOVES.l1).toFixed(1)]}return o})()`); console.log(JSON.stringify(r)); const N = r.none;
+      ok(r.lame[0] > N[0] * .6 && r.lame[0] < N[0] * .72 && r.breath[1] > N[1] * 1.4 && r.breath[1] < N[1] * 1.6 && r.dim[2] === 6 && N[2] === 10 && Math.abs(r.arm[3] / N[3] - .8) < .02 && r.lame[1] === N[1] && r.arm[0] === N[0], 'each one changes its own thing and nothing else', r);
+      r = await q(`(()=>{const h=setup();h.ab.step=1;const go=()=>{h.x=48*T;h.y=25*T-200;h.vy=0;h.vx=0;h.dcd=0;h.ground=false;h.adash=1;h.to('move');const x=h.x;In.clear();step(1,[BIND.dodge[0]]);let n=0;while(h.state==='dodge'&&n++<60)step(1);return Math.round(h.x-x)};const a=go();G.flags.inj={lame:1};return[a,go()]})()`); ok(r[0] > 100 && r[0] === r[1], 'the step in the air keeps its length: no way is closed', r);
+      r = await q(`(()=>{const room=eyeRoom();setup(room);G.flags.inj={lame:1,dim:1};const e=G.things.find(o=>o.t==='shrine');G.hero.x=e.x;G.hero.y=e.y;Save.write();G.flags={};G.shrine={room,x:e.x-52,y:e.y};const s=Save.read();const kept=Object.keys(s.flags.inj).join();G.foes=[];G.flags=s.flags;G.hero.hp=3;loadRoom('v1');step(30);const other=Injuries.list.length;loadRoom(room);const z=G.things.find(o=>o.t==='shrine');G.hero.x=z.x-52;G.hero.y=z.y;z.use();const now=Injuries.list.length;step(60);return[kept,other,now,Injuries.list.length,(Save.read().flags.inj||0),G.state]})()`); ok(r[0] === 'lame,dim' && r[1] === 2 && r[2] === 2 && r[3] === 0 && !r[4], 'it stays in the save and through doors, and an Eye mends all of it', r);
+    } else {
+      const out = process.argv[3] || '/tmp/look'; fs.mkdirSync(out, { recursive: true }); let k = 0; const every = +process.env.EVERY || 6, run = async (n, e = every, keys = '[]') => { for (let i = 0; i < n; i++) { await q(`step(${e},${keys});draw(${e}/60);1`); await b.shot(`${out}/${String(k++).padStart(3, '0')}.jpg`); } };
+      await q(`(async()=>{window.NO_PAINT=0;await Promise.race([Promise.all(PaintedBG.ready),new Promise(r=>setTimeout(r,25000))]);setup();const f=foe({mark:'ward',dir:-1},120);draw(1/60);G.hero.inv=0;G.hero.hurt(1,-1,{body:f});return 1})()`);
+      const N = +process.env.N || 16; await run(N); await q(`step(200);Injuries.wait=0;G.hero.inv=0;G.hero.hurt(1,-1,{blade:G.foes[0]});1`); await run(N >> 1);
+      await q(`step(300);openPause(0);for(let i=0;i<20;i++){step(3);draw(1/20)}1`); await b.shot(`${out}/${String(k++).padStart(3, '0')}.jpg`);
+      await q(`(()=>{const inj=G.flags.inj,room=eyeRoom();setup(room);G.flags.inj=inj;const e=G.things.find(o=>o.t==='shrine');G.hero.x=e.x-52;G.hero.y=e.y;snapCam();step(10);draw(1/60);e.use();step(26);return 1})()`); await run(N);
+      console.log('GLFX', await q('GLFX.on+" "+(GLFX.why||"")'));
+    }
+    ok(!b.errors.length, 'no script errors', b.errors.slice(0, 3));
+  } catch (e) { console.log('FAIL  ', e.message); bad = 1; } finally { await b.close(); process.exit(bad ? 1 : 0); }
+})();
