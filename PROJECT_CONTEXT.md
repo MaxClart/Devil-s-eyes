@@ -394,6 +394,22 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Learned in a fight: four beats caught out of four, then the blow must wound a great one; award after the fight. Told by the two parted swords on the Warden's Walk (`b6`), which repeat how to do it afterwards. Not learned in ordeals.
 - `Memory.heard` gets { id, dmg, hit }. Test: `node tests/memory.js rules`; pictures `look <folder> osmund,maelis`; film `BOSS=ysolde node tests/memory.js film <folder>`.
 
+## The Broken Guard (idea 11, 2026-12-31)
+`js/guard.js`, loaded last, after memory.js; state `'rend'` with its pose hook in `hero.js` and `finalplay.js`. Flag `guard`, kept in a new journey.
+- No second gauge: a great one's hidden posture is its old `poise`. A perfect parry takes 28% of it (parry.js). Emptied by the PARRY, the guard breaks (`Guard.open`, 2.2 s); emptied by a wound, it only staggers as before. Under 28% (`Guard.low`) cracks of light show on it and it mends three times slower: she must hold her blows and turn the next one. A common foe breaks at one perfect parry (1.05 s).
+- Heavy through the opening (`Guard.strike`, any `to('charge')` is caught): she passes through the foe, silence, six cuts, then everything opens at .66 s. 60 damage (scythe level, x1.6 stunned), then a great one gets up at once with its posture whole. The world stops as in a duel. She comes out behind it only if there is ground and room (`landing`), else she stays before it.
+- Vael has no poise: a perfect parry adds .15 strain, and if that is what makes him bow, his guard is open while he bows.
+- Learned at the Shut Gate (`xk7`, x 16) once the Gate Warden is dead and she can parry: three perfect parries in a row without a wound against who still holds it, then the heavy blow.
+- Look: `cracks()` draws thin `cut`s in the body; everything pointed is in `mid(c)`, behind Auren.
+- `Guard.heard` gets { foe, dmg }. Idea 12 (her own posture) and 83 (false opening) can read `Guard.open` and `Guard.low`.
+- Test: `node tests/guard.js rules`, `PART=0/3 node tests/guard.js bosses`; film: `SEG=learn|foe|boss BOSS=maelis W=wFan node tests/guard.js film <folder>`.
+
+## What she wears: changed only at an Eye (idea 13, 2026-12-31)
+`js/wear.js`, loaded last. Relics are worn and removed only on the screen "What she wears": sit at an Eye, heavy key (K, pad Y). The satchel page only shows them and says so. Powers (N) and vows / veins (E) were already Eye-only.
+- Nothing new in saves (`relics`, `worn`). Every "you got a relic" line says `Wear.how()`.
+- Cursed charms (idea 14) and outfits (17): add one shelf to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
+- Test: `node tests/wear.js [dir for pictures]`.
+
 ## The Straw Court: training room (idea 21, 2026-12-31)
 `js/court.js`, loaded last; room `tc`, art in `art/court/`. Nothing done there counts.
 - Obtained: a hatch on the gallows of the Hanging Square (`m3`) opens with the first of three straw men cut down in the world (three blows each): Threshing Loft `m5`, Crow Rampart `b3`, Larder `u2` (`Court.MEN`, flags `tc_<place>`). The shut hatch says where to look. One man = "Stand still", two = "Turn the blow" (needs the parry), three = "Lock the blades" (needs the duel) and "Three at once".
@@ -402,3 +418,4 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - `Court.keep` / `put` / `give`: flags, lives, blood, tears, relics, gifts and rests are copied on the way down and put back on the way up; `Save.write` made down there writes the copy. ONLY flags starting with `tc_` survive. A new system with its own state outside `G.flags` needs a line there.
 - No sky, no injuries, no death inside. `Stand.place` is silenced while the room is painted, so the castle's own statues stay out.
 - Test: `node tests/court.js rules`, pictures `look <folder>`, film `SEG=men|power|parry|duel|slate node tests/court.js film <folder>`.
+- The Broken Guard (idea 11) can be tried on the dummies too: one perfect parry opens them.

@@ -79,7 +79,7 @@ FinalPlay.look = function (c, h, P, R) {
   go('cr', crouch, st === 'atk' ? 30 : 13); go('w', wings, 11); go('eye', eyes, 30);
   // the blade. In a blow its tip runs where the scythe's tip ran, so reach and hits are those of the moves; at rest it hangs behind her and its point brushes the floor
   const lift = (h.lift || 0) * .7 / SC, f2 = Math.abs(P.sf) < .15 ? .15 * sgn(P.sf) : P.sf; S.off = st === 'atk' ? 1.169 : damp(S.off, 0, 10, dt); let blade, back = false;
-  if (st === 'atk' || st === 'charge' || st === 'parry' || st === 'duel') {
+  if (st === 'atk' || st === 'charge' || st === 'parry' || st === 'duel' || st === 'rend') {
     const a = P.sa + Math.atan2(f2 * Math.sin(S.off), Math.cos(S.off)), g = q(R.grip); hand = q(R.hF); hand[1] += lift; if (P.two) hand2 = [g[0] - Math.cos(a) * 24, g[1] + lift - Math.sin(a) * 24]; else { hand2 = q(R.hB); hand2[1] += lift; }
     back = P.sx < 3 && !P.two; S.ang = Math.atan2(Math.sin(a), Math.cos(a)); if (S.ang < 0) S.ang += TAU; blade = c2 => { c2.save(); c2.translate(0, lift); c2.scale(1 / SC, 1 / SC); AurenFinal.blade(c2, R.grip[0] * GK, R.grip[1] * GK, a, f2); c2.restore(); };
   } else {
