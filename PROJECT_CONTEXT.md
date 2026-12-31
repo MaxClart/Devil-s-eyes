@@ -385,3 +385,11 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Learned on the Warden's Walk (`b6`), at two swords locked together, once Osmund is dead: three duels won in a row against a shade; a lost one starts again from zero.
 - `Duel.heard` callbacks get { won, sharp, foe }. The camera comes closer while they push (off with screen shake).
 - Test: `node tests/duel.js rules|bosses`; film: `SEG=learn|foe|lose|boss node tests/duel.js film <folder>`.
+
+## The Blade Remembers: blade memory (idea 10, 2026-12-31)
+`js/memory.js`, loaded last, after duel.js. Flag `memory`, kept in a new journey.
+- A duel won against a great one (`Duel.heard`, `foe.isBoss`, lesser ones too) leaves its strength in the scythe for 6 s. The next swing, light or heavy, spends it whether it meets something or not. A wound, a door or the end of the 6 s loses it. Nothing from common foes.
+- The blow: 34 damage + 8 for each sharp beat (times the scythe's level), reach 370, on top of the swing itself. `Memory.OF[boss]` = matter of the light, what it leaves (slow, root, burn, mark, push), how it ends (ring, column, burst, echo = a second cut at 40%, feed = 30 blood). A NEW GREAT ONE needs one line there, else iron. On Vael it adds .2 strain.
+- Look: `shade()` draws the great one's own figure again (a copy of the foe, mode `e.m` of the duel), dark with a burning edge, behind Auren: standing while the strength is held, striking with her when it is spent. Usable for any shadow of a foe.
+- Learned in a fight: four beats caught out of four, then the blow must wound a great one; award after the fight. Told by the two parted swords on the Warden's Walk (`b6`), which repeat how to do it afterwards. Not learned in ordeals.
+- `Memory.heard` gets { id, dmg, hit }. Test: `node tests/memory.js rules`; pictures `look <folder> osmund,maelis`; film `BOSS=ysolde node tests/memory.js film <folder>`.

@@ -24,7 +24,7 @@ const Duel = {
   // ================= the duel =================
   Duel.start = function (h, f) {
     const L = [this.LEAD]; for (const g of this.GAPS) L.push(L[L.length - 1] + g);
-    const o = this.open = { h, f, t: 0, pos: 0, i: 0, marks: L.map(() => 0), L, end: L[L.length - 1] + this.TAIL, force: f.isBoss ? this.GREAT : this.FORCE, D: h.dir, stop: [], sd: Math.random() * 90, hit: -9, slip: -9, grind: 0, x: 0, y: 0, now: h.dir };
+    const o = this.open = { h, f, t: 0, pos: 0, i: 0, marks: L.map(() => 0), L, end: L[L.length - 1] + this.TAIL, force: f.isBoss ? this.GREAT : this.FORCE, D: h.dir, stop: [], sd: Math.random() * 90, hit: -9, slip: -9, grind: 0, x: 0, y: 0, now: h.dir, m: f.m };
     // the rest of the world holds its breath
     for (const g of G.foes) { o.stop.push([g, Object.prototype.hasOwnProperty.call(g, 'update') ? g.update : null]); g.update = () => { }; g.vx = 0; g.kx = 0; g.flash = 0; }
     h.to('duel'); h.vx = 0; h.cad = 0; delete In.buf.light; delete In.buf.heavy; G.slow = 0; this.place(o); G.shots.push(o.fx = light(o)); shake(9); Snd.s('parry', .7); Snd.s('clang', .6); FX.sparks(o.x, o.y, h.dir, 22); FX.sparks(o.x, o.y, -h.dir, 14);
@@ -54,7 +54,7 @@ const Duel = {
       Snd.s('parryperfect'); h.vx = -D * 60; h.pulse = 1; h.gain(10); if (sharp) h.rip = Math.max(h.rip, 1.5); FX.dust(f.x, f.y, 14, D);
       if (!d) { f.kx = D * (f.isBoss ? 820 : f.s.mass ? 900 : 1700); if (f.isBoss) f.poise = Math.max(1, f.poise - f.poiseMax * .22); else { f.beam = null; f.poise = f.poiseMax; f.ai = f.stunned(1.15); f.m = 'stun'; } } else f.vx = D * 300;
     } else { Snd.s('break'); h.to('hurt'); h.vx = -D * 760; h.blood = Math.max(0, h.blood - this.BLOOD); FX.dust(h.x, h.y, 14, -D); }
-    for (const q of this.heard) q({ won, sharp, foe: f }, h);
+    for (const q of this.heard) q({ won, sharp, foe: f, marks: o.marks, m: o.m }, h);
   };
 
   // ---- how the two of them meet
