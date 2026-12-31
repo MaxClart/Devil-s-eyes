@@ -67,6 +67,15 @@ const Codex = (() => {
     if (was !== `${q.a} ${q.x} ${q.y}`) Snd.s('ui');
   }
   const DIM = '#6e6064', BONE = '#e6d8d4';
+  // the two things to do: carry the pair at an Eye, then press at the right moment. Reads what she carries now
+  function steps(a, b, g) {
+    if (!taken(a) || !taken(b)) return ['First beat the great one who holds the power she is missing.'];
+    const P = keyName('power'), A = POWERS[a].name, B = POWERS[b].name, s1 = Powers.slot(1), s2 = Powers.slot(2), back = s1 === b && s2 === a;
+    const carry = s1 === a && s2 === b || back ? `1. You already carry ${A} and ${B}.` : `1. At an Eye: sit, press ${P}, carry ${A} first and ${B} second.`;
+    const press = back ? `${keyName('up')} + ${P}, then ${P} again at once` : `press ${P} twice, fast`;
+    const when = g === 'g' ? `standing on the ground, ${press}` : g === 'a' ? `jump, and in the air ${press}` : !G.hero.ab.parry ? 'learn to turn a blow from Ser Corvin first' : `turn a blow with ${keyName('parry')}, then right away ${press}`;
+    return [carry, `2. In a fight: ${when}.  (${Fusion.cost(a, b)} blood)`];
+  }
   function draw(c, p) {
     const q = cur(p), ids = Powers.ids, a = ids[q.a], beat = Math.max(0, Math.sin(G.time * 2));
     Dk.caps(c, `${Fusion.found} of 216 sutures       ${Fusion.skyFound} of 648 under a sky       ${pages()} of 12 torn pages`, VW / 2, 141, 13, '#c4585e', 'center', 3);
@@ -83,17 +92,17 @@ const Codex = (() => {
         if (on) Dk.plaque(c, x, y - 5, 196, 30, true, beat, false);
         text(c, known || hint ? Fusion.name(a, b, g) : '· · ·', x, y, 16, known ? (on ? '#fff4f0' : BONE) : hint ? '#a0525a' : DIM, 'center', hint && !known ? { it: 1 } : {});
         if (known) SKY.forEach((s, k) => { if (G.flags[Fusion.skyKey(s, a, b, g)]) Dk.dia(c, x + 84 + k * 8, y - 6, 2.6, ['#e8503c', '#b9a8ff', '#c01830'][k]); }); }); });
-    // what is under the cursor
-    rule(c, VW / 2, 505, 1000, .8);
-    let title, l1, l2 = '';
-    if (q.x >= 0) { const b = others(a)[q.y], g = COLS[q.x], known = Fusion.known(a, b, g), how = taken(a) && taken(b) ? `${POWERS[a].name} into ${POWERS[b].name}, ${HEAD[q.x].toLowerCase()}.` : `A power she does not have yet, ${HEAD[q.x].toLowerCase()}.`;
-      if (known) { title = Fusion.name(a, b, g); l1 = how; const S = SKY.filter(s => G.flags[Fusion.skyKey(s, a, b, g)]); l2 = DOES[b] + (S.length ? `   Seen under ${S.map(s => SKYTEXT[s][0]).join(', ')}.` : ''); }
-      else if (g === 'p' && has(a)) { title = Fusion.name(a, b, g); l1 = `From the torn page: ${SHAPE[a]}.`; l2 = how; }
-      else { title = 'Not yet sewn'; l1 = how; l2 = g === 'p' ? `A torn page speaks of it, ${PAGES[a][3]}.` : ''; } }
-    else { title = taken(a) ? POWERS[a].name : 'A shape she does not have yet'; l1 = has(a) ? `After a turned blow, ${SHAPE[a]}.` : `Its page is missing. Look ${PAGES[a][3]}.`; }
-    Dk.caps(c, title, 128, 533, 19, BONE, 'left', 4); text(c, l1, 128, 560, 17, '#c8bab6'); if (l2) text(c, l2, 128, 584, 16, '#98888a', 'left', { it: 1 });
+    // what is under the cursor, and how to make it again, step by step
+    rule(c, VW / 2, 490, 1000, .8);
+    let title, lines = [], note = '';
+    if (q.x >= 0) { const b = others(a)[q.y], g = COLS[q.x], known = Fusion.known(a, b, g), hint = g === 'p' && has(a);
+      title = known || hint ? Fusion.name(a, b, g) : 'Not yet sewn'; lines = steps(a, b, g);
+      if (known) { const S = SKY.filter(s => G.flags[Fusion.skyKey(s, a, b, g)]); note = DOES[b] + (S.length ? `   Seen under ${S.map(s => SKYTEXT[s][0]).join(', ')}.` : ''); }
+      else if (hint) note = `From the torn page: ${SHAPE[a]}.`; else if (g === 'p') note = `A torn page speaks of it, ${PAGES[a][3]}.`; }
+    else { title = taken(a) ? POWERS[a].name : 'A shape she does not have yet'; lines = [has(a) ? `After a turned blow, ${SHAPE[a]}.` : `Its page is missing. Look ${PAGES[a][3]}.`, 'Pick one of its sutures on the right to see how to make it.']; }
+    Dk.caps(c, title, 128, 517, 19, BONE, 'left', 4); lines.forEach((l, i) => text(c, l, 128, 544 + i * 23, 17, '#e0d2ce')); if (note) text(c, note, 128, 592, 15, '#98888a', 'left', { it: 1 });
     // the skies
-    SKY.forEach((s, i) => { const y = 608, x = 128 + i * 356; c.save(); Dk.dia(c, x, y - 5, 4, ['#e8503c', '#b9a8ff', '#c01830'][i]); c.restore();
+    SKY.forEach((s, i) => { const y = 614, x = 128 + i * 356; c.save(); Dk.dia(c, x, y - 5, 4, ['#e8503c', '#b9a8ff', '#c01830'][i]); c.restore();
       text(c, has(s) || Fusion.skyKnown(s) ? (Fusion.skyKnown(s) ? `${SKYTEXT[s][0]}: hers` : `${SKYTEXT[s][0]}: five slain by fusions, unhurt`) : `a sky page, ${PAGES[s][3]}`, x + 13, y, 14, Fusion.skyKnown(s) ? BONE : '#8a7a7e', 'left', has(s) || Fusion.skyKnown(s) ? {} : { it: 1 }); });
   }
 

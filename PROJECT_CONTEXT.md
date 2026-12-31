@@ -357,6 +357,6 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 ## The Stitcher's Book: fusion notebook (idea 6, 2026-12-31)
 `js/codex.js`, loaded after unstable.js. A fourth pause page "Fusions" (only with `pw_book`; `TABS` grows in the `openPause` wrap, drawn and steered from `uikit.js` / `ui.js` as tab 3).
 - Obtained: after the Red Suture and one fusion, take the book from its lectern in the Baptistry (`d4`); a toast tells her once (`toldBook`).
-- The page: nine first powers (shape), for each the eight second powers x ground / air / parry: found names, sky marks, how to cast; counts of 216, 648 and pages.
+- The page: nine first powers (shape), for each the eight second powers x ground / air / parry: found names, sky marks, the two steps to make it again (Max asked; `steps()`, follows what she carries); counts of 216, 648 and pages.
 - Twelve torn pages (`pw_pg_<id>`, seen only with the book, places in `Codex.PAGES`): nine name the after-a-parry fusions of one power, three tell how a sky thread is learned. A missing page says where to look.
 - Test: `node tests/codex.js rules|look`.
