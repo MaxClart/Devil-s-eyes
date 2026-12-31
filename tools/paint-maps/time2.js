@@ -1,0 +1,4 @@
+const { launch } = require(process.argv[2]+'/tests/cdp.js');
+(async()=>{const b=await launch({});const old=process.argv[3]==='old';
+if(old)await b.eval(`1`);
+console.log(process.argv[3],await b.eval(`(async()=>{window.MANUAL=1;Save.write=()=>{};RS=1.5;const o=[];for(const id of ['c1','p2','m2','b2','b6','u2','v2','v4','t1','t3','d2','d4','e1','e4','s2','s3','k2','k3','ly2','ly5','v2','d2']){const rm=buildRoom(id);paintCache.clear();const t=performance.now();const a=paintRoom(rm);a.main.getContext('2d').getImageData(0,0,1,1);for(const l of a.layers)l.cv.getContext('2d').getImageData(0,0,1,1);o.push(id+':'+Math.round(performance.now()-t));await new Promise(r=>setTimeout(r,30))}return o.join(' ')+(typeof MDL!=='undefined'?' px '+MDL.px:'')})()`),[...new Set(b.errors)].slice(0,3));await b.close();process.exit(0)})();

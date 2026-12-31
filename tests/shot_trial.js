@@ -1,0 +1,9 @@
+'use strict';
+// Pictures of the trial screen, an elite, remains, the debt, and added boss attacks: node tests/shot_trial.js outdir
+const { launch, sleep } = require('./cdp.js');
+(async () => { const o = process.argv[2], b = await launch({}); await b.eval(`G.opts.music=0;1`); await sleep(2500);
+  await b.eval(`TrialUI.open(false,()=>{});1`); await sleep(700); await b.shot(o + '/t-night.jpg'); await b.press('KeyD'); await sleep(600); await b.shot(o + '/t-devil.jpg');
+  await b.eval(`window.MANUAL=1;window.go=(room,x,trial)=>{Save.slot=3;G.tr=null;G.flags={trial,toldCamp:1,toldDebt:1,met_osmund:1,met_ysolde:1,met_unborn:1};G.visited={};G.dead={};G.stain=G.trans=G.dlg=null;const h=G.hero=new Hero();h.ab={gaze:1,crescent:1};h.maxhp=7;h.hp=5;h.blood=60;G.state='play';loadRoom(room);G.fade=0;G.banner=null;h.x=x*T;h.y=groundUnder(h.x,200,60);h.to('move');h.snapCloth();snapCam();return h};window.run=n=>{for(let i=0;i<n;i++){update(1/60);if(i%4===0)draw(1/15)}G.toasts=null;draw(1/60)};1`);
+  await b.eval(`{const h=go('m3',20,'devil');h.y=groundUnder(h.x,h.y);G.foes=[];for(const [t,d,m] of [['gleaner',5,'ward'],['muzzle',8,''],['sewn',-5,'frenzy']]){const f=spawnFoe(t,h.x+d*T,h.y);f.seen=true;if(m)Trial.elite(f,m)}h.debt=5;const g=spawnFoe('gleaner',h.x+90,h.y);g.hurt(999,1,{});G.god=1;run(110)};1`); await sleep(300); await b.shot(o + '/elite.jpg');
+  for (const [id, room, mv, n] of [['ysolde', 'k3', 'ringed', 66], ['osmund', 'b7', 'funeral', 130], ['unborn', 's3', 'allsee', 170]]) { await b.eval(`{const h=go('${room}',12,'devil');h.x=G.room.w*T/2-160;h.y=(G.room.h-FLOOR)*T;G.things=G.things.filter(o=>o.t!=='boss');G.foes=[];const q=spawnBoss('${id}',h.x+300,h.y);q.awake=true;q.ghost=false;q.phase=3;G.boss=q;q.hp=q.max*.2;q.ai=(function*(){yield*BOSSMOVES.${id}.${mv}[3](q);while(true)yield})();G.god=1;snapCam();run(${n})};1`); await sleep(300); await b.shot(`${o}/${id}.jpg`); }
+  console.log(b.errors.slice(0, 5)); await b.close(); })();

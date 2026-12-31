@@ -1,0 +1,4 @@
+'use strict';
+// Where a character's weapons are in the pose it was painted from: node tools/heldinfo.js out.json name[,name...]
+const fs = require('fs'), { launch } = require('../tests/cdp'), [out, names] = process.argv.slice(2);
+(async () => { const b = await launch({ w: 400, h: 300 }); try { const r = await b.eval(`(()=>{window.MANUAL=1;Save.slot=1;G.state='play';if(!G.room)G.room={b:'crypt',id:'c1'};G.hero=new Hero();const o={};for(const n of ${JSON.stringify(names.split(','))}){const R=Puppet.rest(n);o[n]={};for(const k in R.held){const h=R.held[k];o[n][k]={M:h.M,s:h.r.flatMap(([a,b])=>R.pts.slice(a,b).map((p,i)=>[R.sig[a+i].slice(-1),p]))}}}return JSON.stringify(o)})()`); fs.writeFileSync(out, r); const j = JSON.parse(r); for (const n in j) console.log(n, Object.keys(j[n]).map(k => k + ' ' + j[n][k].s.length + ' strokes ' + j[n][k].M.map(v => v.toFixed(1))).join(' | ')); } finally { await b.close(); } })();

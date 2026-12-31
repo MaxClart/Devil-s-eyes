@@ -1,0 +1,5 @@
+// nearexit.js : enemies of js/places.js that stand within 10 tiles of a side door on the same height (they would hit the player on entering)
+const fs=require('fs'),vm=require('vm');const c={T:40,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),console};vm.createContext(c);const rd=f=>fs.readFileSync(__dirname+'/../js/'+f,'utf8').replace(/^'use strict';/,'');vm.runInContext(rd('rooms.js')+rd('rooms2.js')+rd('places.js')+rd('ledges.js')+';this.R=ROOMS;this.N=NEWFOES',c);
+for(const r in c.N)for(const [t,x,y] of c.N[r])for(const k in c.R[r].X){const e=c.R[r].X[k];if(!'LR'.includes(e[0]))continue;const d=e[0]==='L'?x:c.R[r].w-x;if(d<10&&Math.abs(y-e[1])<5)console.log(r,t,x,y,'door',e[0],e[1],'width',c.R[r].w)}
+// and any enemy within 12 tiles of a resting place on the same height
+for(const r in c.R)for(const o of c.R[r].O||[])if(o[0]==='shrine')for(const [t,x,y] of c.R[r].F||[])if(Math.abs(x-o[1])<12&&Math.abs(y-o[2])<4)console.log(r,t,x,y,'shrine',o[1],o[2],(c.N[r]||[]).some(n=>n[0]===t&&n[1]===x)?'(places.js)':'(rooms)');

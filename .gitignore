@@ -1,0 +1,14 @@
+# Kept in the full backup, not needed to run or edit the game
+_backups/
+_move-claude/
+videos/
+screenshots/
+tests/out/
+__pycache__/
+*.pyc
+*.log
+*.err
+.claude/
+.agents/
+node_modules/
+.env*

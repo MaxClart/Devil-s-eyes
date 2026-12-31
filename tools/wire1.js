@@ -1,0 +1,14 @@
+const fs=require('fs');
+let s=fs.readFileSync('js/rooms.js','utf8');
+const lines=s.split('\n');
+const keep=lines.filter(l=>!/^  c[2-5]: \{/.test(l));
+s=keep.join('\n');
+s=s.replace("X: { b: ['R', 11, 'c2.a'] }","X: { b: ['R', 11, 'gv_start.a'] }");
+s=s.replace(/(\n\};\nconst REGIONS)/,"\n};\n// Zone 1 (the Forgotten Kingdom) is generated: see tools/gen_kingdom.js and js/kingdomdata.js\nObject.assign(ROOMS, KROOMS);\nconst REGIONS");
+s=s.replace("a: ['L', 21, 'c4.b']","a: ['L', 21, KMETA.exit + '.b']");
+s=s.replace("const pos = { c1: [0, 0] }, q = ['c1'], fix = { t4: [8, 16], ly5: [0, -18] };","const pos = { c1: [0, 0], ...KPOS }, q = Object.keys(pos), fix = { t4: [8, 16], ly5: [0, -18], v1: [420, 0] };");
+fs.writeFileSync('js/rooms.js',s);
+let h=fs.readFileSync('index.html','utf8');
+h=h.replace('<script src="js/rooms.js"></script>','<script src="js/kingdomdata.js"></script>\n<script src="js/rooms.js"></script>');
+h=h.replace('<script src="js/main.js"></script>','<script src="js/main.js"></script>\n<script src="js/kingdom.js"></script>\n<script src="js/kingdomart.js"></script>');
+fs.writeFileSync('index.html',h);

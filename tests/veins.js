@@ -1,0 +1,33 @@
+'use strict';
+// Checks veins, vows and the Devil's relics. node tests/veins.js [shot.jpg]
+const { launch } = require('./cdp.js');
+function inPage() {
+  window.MANUAL = 1; window.NO_PAINT = 1; G.opts.music = 0; window.tick = keys => { In.keys = {}; for (const a of keys || []) In.keys[BIND[a][0]] = 1; update(1 / 60); };
+  ROOMS.zz = { name: 'Test floor', b: 'black', w: 60, h: 18, S: [], X: { a: ['L', 11, 'p1.a'] }, F: [], O: [['shrine', 20, 15]] };
+  window.setup1 = (veins = [], vow, relics = [], foe) => { Save.slot = 3; G.ord = null; G.flags = { trial: 'nightmare', vow, mark_ward: 1, mark_frenzy: 1, mark_weep: 1 }; for (const v of veins) G.flags['deep_' + v] = 1; G.visited = {}; G.dead = {}; G.stain = G.trans = G.later = G.dlg = null; const h = G.hero = new Hero(); h.ab = { gaze: 1, crescent: 1, step: 1, wings: 1, grip: 1, storm: 1 }; h.weapon = 1; h.maxhp = h.hp = 8; h.worn = relics; h.relics = relics.slice(); loadRoom('zz'); h.x = 900; h.y = (G.room.h - 3) * T; h.dir = 1; h.to('move'); h.snapCloth(); snapCam(); G.state = 'play'; if (foe) { const f = spawnFoe('gleaner', 985, h.y); f.ai = (function* () { while (true) yield; })(); f.hp = f.max = 5000; f.poise = f.poiseMax = 9999; G.foes.push(f); G.foes = [...new Set(G.foes)]; h.f = f; } tick(); tick(); return h; };
+  window.swing1 = id => { const h = G.hero, hp = h.f.hp; h.f.x = h.x + 85; h.f.kx = 0; h.attack(id); let n = 0; while (h.state === 'atk' && n++ < 200) tick(); return [hp - h.f.hp, n]; };
+  window.checks = () => {
+    const out = [], ok = (c, s) => out.push((c ? 'ok    ' : 'FAIL  ') + s); let h, a, b;
+    setup1([], undefined, [], 1); a = swing1('l1'); setup1([], 'toll', [], 1); b = swing1('l1'); ok(b[0] > a[0] * 1.25 && b[1] > a[1], 'the Bell is slower and heavier ' + a + ' / ' + b); setup1([], 'wheel', [], 1); b = swing1('l1'); ok(b[0] < a[0] * .85 && b[1] < a[1], 'the Thornwheel is quicker and lighter ' + b);
+    h = setup1([], 'wheel', [], 1); h.cad = 3; h.cadT = 9; h.attack('l1'); ok(h.mv.both && h.mv.box[0] < -90, 'and strikes both sides at the third cadence');
+    h = setup1([], 'thirst', [], 1); h.power = 1.7; h.attack('heavy'); let shots = 0; while (h.state === 'atk') { tick(); shots = Math.max(shots, G.shots.length); } ok(shots === 1, 'the Thirst throws a crescent');
+    h = setup1(['moon'], undefined, [], 1); h.cad = 3; h.cadT = 9; h.attack('l4'); shots = 0; while (h.state === 'atk') { tick(); shots = Math.max(shots, G.shots.length); } ok(shots === 1, 'Second Moon');
+    h = setup1(['patience']); h.x = 900; for (let i = 0; i < 26; i++) tick(['heavy', 'right']); ok(h.state === 'charge' && h.x > 930 && h.readyS, 'Reaper\'s Patience walks and gathers faster');
+    h = setup1(['grave'], undefined, [], 1); h.f.m = 'stun'; a = h.f.hp; h.f.hurt(100, 1); ok(Math.round(a - h.f.hp) === 213, 'Open Grave ' + (a - h.f.hp)); h = setup1(['last'], undefined, [], 1); h.f.hp = 1200; h.f.hurt(10, 1, { heavy: 1 }); ok(h.f.dead, 'The Last Swath');
+    h = setup1(['memory', 'still'], undefined, ['curfew'], 1); h.f.x = 1050; h.to('dodge'); h.perfect = false; h.t = .02; h.inv = 0; h.hurt(1, 1); ok(h.rip > 2.5 && G.slow > 1 && h.hp === 8, 'Long Memory, Stillness'); tick(); ok(h.f.m === 'stun', 'Curfew Clapper stuns');
+    h = setup1(['harvest'], undefined, [], 1); h.blood = 40; h.f.hurt(99999, 1); ok(h.blood > 48, 'Red Harvest'); h = setup1(['thrift']); h.blood = 80; In.buf.special = G.time; h.trySpecial(); ok(Math.abs(h.blood - 61.25) < .1, 'Vein Thrift ' + h.blood); h = setup1(['lastdrop']); h.hp = 1; h.blood = 3; In.buf.special = G.time; h.trySpecial(); ok(h.state === 'atk' && h.blood === 3, 'The Last Drop');
+    h = setup1(['ringmend'], undefined, [], 1); h.hp = 4; h.blood = 40; a = h.f.hp; for (let i = 0; i < 80 && h.hp < 5; i++) tick(['heal']); ok(h.hp === 5 && h.f.hp < a, 'Thorned Mending'); h = setup1(['ward']); h.blood = 95; h.inv = 0; h.hurt(1, 1); ok(h.hp === 8 && h.blood === 35, 'Blood Ward');
+    h = setup1(['petal'], undefined, [], 1); h.f.x = 1000; a = h.f.hp; tick(['dodge', 'right']); for (let i = 0; i < 20; i++) tick(['right']); ok(h.f.hp < a, 'Black Petals'); h = setup1(['air'], undefined, [], 1); h.y -= 60; h.ground = false; h.jumps = 0; h.adash = 0; h.f.x = h.x + 60; h.attack('air'); for (let i = 0; i < 12; i++) tick(); ok(h.jumps === 1 && h.airback, 'Borrowed Air');
+    h = setup1(['answer'], undefined, [], 1); h.blood = 40; h.hitSet = new Set(); h.clash(h.f); ok(h.rip > 1 && h.blood > 70, 'Steel Answers'); h = setup1(['fallen'], undefined, [], 1); h.f.x = h.x + 260; a = h.f.hp; h.slam(170, 1); ok(h.f.hp < a && h.cad === 1, 'Soft Landing');
+    h = setup1([], undefined, ['lidless']); a = h.dmgFor(MOVES.l1); h.inv = 0; h.hurt(1, 1); ok(h.hp === 6 && h.dmgFor(MOVES.l1) < a, 'Lidless Seal'); h = setup1([], undefined, ['doll']); h.hp = 1; h.inv = 0; h.hurt(1, 1); ok(h.hp === 1 && h.state !== 'dead', 'Ysolde\'s Doll'); h.inv = 0; h.hurt(1, 1); ok(h.state === 'dead', 'but only once');
+    // the shrine screen
+    h = setup1(); h.tears = 500; h.x = 20.5 * T - 52; h.to('sit'); for (let i = 0; i < 40; i++) tick(); tick(['use']); ok(G.state === 'veins', 'the shrine opens the veins'); for (let i = 0; i < 20; i++) tick(); tick(['ok']); tick(); ok(G.flags.deep_moon && h.tears === 380 && Veins.on('moon'), 'a vein is bought'); tick(['up']); tick(); tick(['up']); tick(); tick(['ok']); tick(); ok(!G.flags.deep_grave, 'none can be skipped'); draw(0); tick(['pause']); ok(G.state === 'play' && h.state === 'sit', 'and she sits again');
+    for (const v in VEINS) G.flags['deep_' + v] = 1; ok(Veins.cap === 4, 'the Eye holds four at first'); G.flags.trial = 'devil'; Veins.spoils('osmund'); ok(G.flags.vow_toll && h.relics.includes('curfew'), 'Osmund leaves a vow, and on Devil a relic'); G.flags.trialBroken = 1; Veins.spoils('vulcar'); ok(!h.relics.includes('coal'), 'but nothing once softened');
+    G.flags.buy_hook3 = 1; Save.write(); MAX_WORN = 2; Save.read(); ok(MAX_WORN === 3, 'the third hook is remembered'); Save.wipe(); return out;
+  };
+}
+(async () => {
+  const b = await launch({}); await b.eval(`(${inPage})()`); let bad = 0; const shot = process.argv[2];
+  try { if (shot) { await b.eval(`setup1(['moon','patience','harvest','petal','air']);G.flags.off_air=1;G.flags.boss_osmund=1;G.flags.vow_toll=1;G.flags.vow='toll';G.hero.tears=612;Veins.open();Veins.i=2;for(let i=0;i<60;i++)tick();draw(1/60)`); await b.shot(shot); } else for (const l of await b.eval('checks()')) { console.log(l); if (/FAIL/.test(l)) bad++; } } catch (e) { console.log('FAIL ' + e.message.slice(0, 900)); bad++; }
+  if (b.errors.length) { console.log('ERRORS', [...new Set(b.errors)].slice(0, 5).join('\n')); bad++; } await b.close(); process.exit(bad ? 1 : 0);
+})();

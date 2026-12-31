@@ -1,0 +1,27 @@
+// deadcode.js : functions of the game that nothing can reach any more. Loads the page, asks Chrome for every living function, and lists the
+// top-level ones (assignments, object methods, declarations) whose code no living function has: they were replaced while loading.
+//   node --expose-internals tools/deadcode.js [out.json]      PAGE=review.html for the test copy
+const acorn = require('internal/deps/acorn/acorn/dist/acorn'), fs = require('fs'), path = require('path'), { launch, sleep } = require('../tests/cdp.js');
+(async () => {
+  const b = await launch({}); await b.send('Profiler.enable'); await b.send('Profiler.startPreciseCoverage', { callCount: true, detailed: false }); await b.send('Page.reload'); await sleep(4000);
+  const ran = {}; for (const r of (await b.send('Profiler.takePreciseCoverage')).result) { const o = ran[r.url.split('?')[0]] = new Set(); for (const f of r.functions) if (f.ranges[0].count > 0) o.add(f.ranges[0].startOffset); }
+  await b.send('HeapProfiler.enable'); await b.send('HeapProfiler.collectGarbage'); await b.send('HeapProfiler.collectGarbage');
+  const { result } = await b.send('Runtime.evaluate', { expression: '[...document.scripts].map(s=>s.src)', returnByValue: true }), srcs = result.value;
+  const proto = (await b.send('Runtime.evaluate', { expression: 'Function.prototype' })).result.objectId, q = await b.send('Runtime.queryObjects', { prototypeObjectId: proto });
+  const mk = await b.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: 'function(){return this.length}', returnByValue: true }); const n = mk.result.value; const live = new Set(); let loc = 0;
+  for (let i = 0; i < n; i += 400) { const part = (await b.send('Runtime.callFunctionOn', { objectId: q.objects.objectId, functionDeclaration: `function(){return this.slice(${i},${i + 400})}` })).result.objectId; const ps = (await b.send('Runtime.getProperties', { objectId: part, ownProperties: true })).result.filter(p => p.value && p.value.type === 'function');
+    const R = await Promise.all(ps.map(p => b.send('Runtime.getProperties', { objectId: p.value.objectId, ownProperties: true }))); for (const r of R) { const l = (r.internalProperties || []).find(p => p.name === '[[FunctionLocation]]'); if (l) { const v = l.value.value; live.add(v.scriptId + ':' + v.lineNumber + ':' + v.columnNumber); loc++; } } }
+  // script ids -> files, by asking the debugger
+  const dbg = {}; b.onScript = null; const ids = await b.scripts(); for (const s of ids) dbg[s.url.split('?')[0]] = s.scriptId;
+  const dead = []; let total = 0;
+  for (const u of srcs.filter(Boolean)) { const f = decodeURIComponent(new URL(u).pathname).replace(/^\//, ''), id = dbg[u.split('?')[0]]; if (!id || !/\/js\//.test(f)) continue; const src = fs.readFileSync(f, 'utf8'), lines = [0]; for (let i = 0; i < src.length; i++) if (src[i] === '\n') lines.push(i + 1);
+    const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script' }), at = p => { let a = 0, z = lines.length - 1; while (a < z) { const m = (a + z + 1) >> 1; if (lines[m] <= p) a = m; else z = m - 1; } return id + ':' + a + ':' + (p - lines[a]); };
+    // V8 reports the place of the parameter list; look at every start from the node to its body
+    const alive = fn => { for (let p = fn.start; p <= fn.body.start; p++) if (live.has(at(p))) return true; return false; };
+    const R0 = ran[u.split('?')[0]] || new Set(), called = (fn, par) => { for (let p = Math.min(fn.start, par.type === 'Property' ? par.start : fn.start); p <= fn.body.start; p++) if (R0.has(p)) return true; return false; };
+    const walk = (node, par, stmt, once) => { if (!node || typeof node.type !== 'string') return; if (/Statement$|Declaration$/.test(node.type) && node.type !== 'BlockStatement') stmt = node;
+      if (/Function/.test(node.type)) { const iife = par && par.type === 'CallExpression' && par.callee === node; if (iife) { walk(node.body, node, null, true); return; } total++; if (!alive(node) && !called(node, par)) dead.push({ path: f, own: node.end - node.start, pt: par.type, nt: node.type, f: path.basename(f), st: stmt && stmt.type, line: src.slice(0, node.start).split('\n').length, par: par.type, kind: par.type === 'Property' ? (par.key.name || par.key.value) : par.type === 'AssignmentExpression' ? src.slice(par.left.start, par.left.end) : node.id ? node.id.name : par.type === 'VariableDeclarator' ? par.id.name : '', a: /Function/.test(node.type) && node.type === 'FunctionDeclaration' ? node.start : par.start, z: node.type === 'FunctionDeclaration' ? node.end : par.end, sa: stmt && stmt.start, sz: stmt && stmt.end, len: par.end - par.start }); return; }
+      for (const k in node) { const v = node[k]; if (Array.isArray(v)) v.forEach(x => x && walk(x, node, stmt)); else if (v && typeof v.type === 'string') walk(v, node, stmt); } }; walk(ast, null, null); }
+  const by = {}; for (const d of dead) { const q = by[d.f] = by[d.f] || [0, 0]; q[0]++; q[1] += d.own; } console.log('functions', n, 'located', loc, 'top level', total, 'dead', dead.length, 'bytes', dead.reduce((s, d) => s + d.own, 0));
+  for (const f in by) console.log(f, by[f].join(' '), dead.filter(d => d.f === f).slice(0, 14).map(d => d.kind || d.par).join(' ')); if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(dead)); await b.close(); process.exit(0);
+})().catch(e => { console.log(e); process.exit(1); });

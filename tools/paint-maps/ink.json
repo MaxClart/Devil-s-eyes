@@ -1,0 +1,1735 @@
+{
+ "crypt-1": {
+  "p": "side view, flat horizontal view, white ossuary interior, tall gothic catacomb niches filled with skulls, pillars, pointed arches, white fog, hanging white cloth, red ribbon, dark fantasy, empty foreground",
+  "rw": 0.4
+ },
+ "crypt-2": {
+  "p": "side view, vast white crypt, giant skeleton angel statue with broken wings, tall pointed arches, piles of skulls, white fog, red spider lilies, dark fantasy, empty center",
+  "rw": 0.4,
+  "seed": 11,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered"
+ },
+ "wall-crypt": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-crypt.png",
+  "dn": 0.72,
+  "p": "seamless texture, full frame, wall of stacked skulls and bones, old stones, dark gaps",
+  "rw": 0.4
+ },
+ "sh-crypt-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-crypt-b.png",
+  "dn": 0.7,
+  "p": "wooden coffin, pile of skulls, bones, stone rubble, wrapped cloth bundle, white background",
+  "rw": 0.4
+ },
+ "sh-crypt-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-crypt-edge.png",
+  "dn": 0.6,
+  "p": "pale stone ledges, stone blocks, hanging bones, iron spikes, white background",
+  "rw": 0.4
+ },
+ "sh-keep-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-keep-prop.png",
+  "dn": 0.7,
+  "p": "hooded praying stone statue on a pedestal, weathered marble, curved bone, white background",
+  "rw": 0.4
+ },
+ "crypt-3": {
+  "base": "crypt-e72-7.png",
+  "dn": 0.68,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, straight-on, white ossuary wall, rows of arched niches with skulls, tall pillars, pointed arches, white mist, clean composition, dark fantasy",
+  "rw": 0.45
+ },
+ "crypt-4": {
+  "base": "crypt-e85-22.png",
+  "dn": 0.68,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "straight-on, white crypt hall, skull piles, tall columns, stone balcony, crimson ribbons, white mist, clean composition, dark fantasy",
+  "rw": 0.45
+ },
+ "sh-keep-prop2": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-prop-55-7.png",
+  "dn": 0.5,
+  "p": "hooded monk statue praying, hands together, long robe, stone pedestal with skulls, weathered marble, white background",
+  "rw": 0.45,
+  "n": "abstract, distorted"
+ },
+ "sh-crypt-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-crypt-prop.png",
+  "dn": 0.6,
+  "p": "carved white marble column pieces, fluted stone pillar, column capital, column base, cluster of melting candles, skulls, white background",
+  "rw": 0.45
+ },
+ "black-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast ruined black castle with many spires on a hill, black sun, eclipse, dead trees, burnt village, crimson banner, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "black-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast ruined kingdom, broken towers, gallows on the horizon, dead trees, drifting smoke, crimson cloth, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-black": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-black.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, wall of rough dark stones, roots, faint warm grey wash, dark gaps"
+ },
+ "sh-black-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-black-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of wall of rough dark stones, roots, faint warm grey wash, white background"
+ },
+ "keep-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast castle throne hall, tall pointed windows, broken glass, pillars, torn crimson banners, light rays, faint lavender grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "keep-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast long castle gallery, knight statues, pillars, tall windows, torn crimson banner, feathers, faint lavender grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-keep": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-keep.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, castle stone block wall, faint lavender grey wash, dark gaps"
+ },
+ "sh-keep-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-keep-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of castle stone block wall, faint lavender grey wash, white background"
+ },
+ "larder-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast cave under giant ribs, hanging hooks and ropes, bones, crimson cloth, mist, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "larder-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast butcher hall of bone arches, hanging chains, sacks, crimson stains on the floor, mist, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-larder": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-larder.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, wall of bones and roots, rough rock, faint warm grey wash, dark gaps"
+ },
+ "sh-larder-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-larder-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of wall of bones and roots, rough rock, faint warm grey wash, white background"
+ },
+ "town-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast old european town, timber framed houses, clock tower, crooked roofs, one crimson lantern, birds, faint warm cream wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "town-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast empty town street, crooked timber houses, church tower, laundry lines, crimson lanterns, mist, faint warm cream wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-town": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-town.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, brick and timber wall, old bricks, faint warm cream wash, dark gaps"
+ },
+ "sh-town-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-town-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of brick and timber wall, old bricks, faint warm cream wash, white background"
+ },
+ "weald-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast forest of tall bare trees, thorns, white mist, crimson roses, snow, faint cold grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "weald-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast ancient twisted trees, thorn arches, white mist, crimson petals falling, faint cold grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-weald": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-weald.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, twisted roots and thorns, bark, faint cold grey wash, dark gaps"
+ },
+ "sh-weald-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-weald-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of twisted roots and thorns, bark, faint cold grey wash, white background"
+ },
+ "cathedral-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast drowned cathedral, huge rose window, pillars, still water, light rays, crimson petals, faint pale teal wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "cathedral-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast flooded church nave, angel statues, broken pillars, still water reflection, hanging white cloth, faint pale teal wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-cathedral": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-cathedral.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, carved gothic stone wall, worn blocks, faint pale teal wash, dark gaps"
+ },
+ "sh-cathedral-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-cathedral-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of carved gothic stone wall, worn blocks, faint pale teal wash, white background"
+ },
+ "foundry-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast giant forge hall, huge gears, chains, chimneys, smoke, glowing crimson furnace, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "foundry-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast old foundry, great wheels and pipes, hanging chains, smoke, crimson embers, faint warm grey wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-foundry": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-foundry.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, riveted iron plates, pipes, faint warm grey wash, dark gaps"
+ },
+ "sh-foundry-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-foundry-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of riveted iron plates, pipes, faint warm grey wash, white background"
+ },
+ "depths-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast surreal cavern, giant ribcage arches, white bones, thin crimson veins, mist, faint pale pink wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "depths-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast dreamlike abyss, giant bone arches, crimson threads, pale orb, mist, faint pale pink wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-depths": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-depths.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, bone and coral wall, thin crimson veins, faint pale pink wash, dark gaps"
+ },
+ "sh-depths-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-depths-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of bone and coral wall, thin crimson veins, faint pale pink wash, white background"
+ },
+ "castle-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast white palace hall, marble columns, tall arched windows, chandelier, crimson curtains, faint pale gold wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "castle-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast white palace gallery, grand staircase, marble statues, tall mirrors, crimson curtains, faint pale gold wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-castle": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-castle.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, white marble panel wall, ornate relief, faint pale gold wash, dark gaps"
+ },
+ "sh-castle-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-castle-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of white marble panel wall, ornate relief, faint pale gold wash, white background"
+ },
+ "lycoris-1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast giant pale moon, torii gate, field of red spider lilies, white mist, still water, faint pale violet wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "lycoris-2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast huge pale moon behind clouds, broken torii gates, red spider lilies, bare trees, white mist, faint pale violet wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "wall-lycoris": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "base": "tile-lycoris.png",
+  "grey": 120,
+  "dn": 0.65,
+  "rw": 0.4,
+  "n": "object, white background, frame",
+  "p": "seamless texture, full frame, dark rock wall, roots, petals, faint pale violet wash, dark gaps"
+ },
+ "sh-lycoris-edge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "sh-lycoris-edge.png",
+  "grey": 190,
+  "dn": 0.58,
+  "rw": 0.4,
+  "n": "abstract, distorted, messy, scenery",
+  "p": "ledges and stone blocks made of dark rock wall, roots, petals, faint pale violet wash, white background"
+ },
+ "sh-black-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-black-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "wooden cart, stakes, gallows, stone well, signpost, crow, faint warm grey wash, white background"
+ },
+ "sh-black-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-black-c-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "grave crosses, sacks, clay pots, rubble, wooden fence, wheel, bones, faint warm grey wash, white background"
+ },
+ "sh-black-d": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-black-d-42-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "rope, reaching withered branches, faint warm grey wash, white background"
+ },
+ "sh-black-house": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-black-house-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "small ruined thatched cottages, faint warm grey wash, white background"
+ },
+ "sh-black-tree": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-black-tree-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "bare dead trees, faint warm grey wash, white background"
+ },
+ "sh-keep-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "iron gibbet cage, brazier, spears, chandelier, table, throne, faint lavender grey wash, white background"
+ },
+ "sh-keep-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-c-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "armor, rubble, fallen bell, crimson banners, broken rail, faint lavender grey wash, white background"
+ },
+ "sh-keep-d": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-d-42-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "iron chains, hook, iron railings, faint lavender grey wash, white background"
+ },
+ "sh-keep-e": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-e-42-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "wooden chair, dish, candles, faint lavender grey wash, white background"
+ },
+ "sh-keep-lie": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-lie-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "fallen knights and villagers lying down, fully clothed, tattered cloaks, faint lavender grey wash, white background"
+ },
+ "sh-keep-hang": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-hang-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "hanging figures, fully clothed, long tattered cloaks, ropes, faint lavender grey wash, white background"
+ },
+ "sh-keep-flip": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-flip-45-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "hanging figures upside down, fully clothed, tattered cloaks, ropes, faint lavender grey wash, white background"
+ },
+ "sh-keep-slump": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-slump-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "slumped and kneeling fallen knights, fully clothed, cloaks, faint lavender grey wash, white background"
+ },
+ "sh-keep-half": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-keep-half-45-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "fallen knights, fully clothed, tattered cloaks, spears, faint lavender grey wash, white background"
+ },
+ "sh-larder-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-larder-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "bone rib, clay pot, cauldron, candles, chopping block, skulls, faint warm grey wash, white background"
+ },
+ "sh-larder-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-larder-c-45-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "bones, rubble, lantern, faint warm grey wash, white background"
+ },
+ "sh-town-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-town-c-42-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "notice board, wheel, candles, faint warm cream wash, white background"
+ },
+ "sh-town-house": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-town-house-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "tall crooked timber framed houses, faint warm cream wash, white background"
+ },
+ "sh-town-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-town-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "wooden barricade, lamp post, clay pots, faint warm cream wash, white background"
+ },
+ "sh-weald-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-weald-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "table, candles, faint cold grey wash, white background"
+ },
+ "sh-weald-tree": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-weald-tree-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "bare twisted trees, thorns, faint cold grey wash, white background"
+ },
+ "sh-weald-trunk": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-weald-trunk-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "tall tree trunks, bark, faint cold grey wash, white background"
+ },
+ "sh-weald-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-weald-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "thorn briar, veiled statue, crimson roses, carved stone, faint cold grey wash, white background"
+ },
+ "sh-cathedral-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-cathedral-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "candles, skulls, rubble, lantern, fallen stone, faint pale teal wash, white background"
+ },
+ "sh-cathedral-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-cathedral-c-45-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "pipe organs, faint pale teal wash, white background"
+ },
+ "sh-cathedral-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-cathedral-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "pipe organ, singing stone statues, spine, faint pale teal wash, white background"
+ },
+ "sh-foundry-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-foundry-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "iron column pieces, rubble, armor, sack, faint warm grey wash, white background"
+ },
+ "sh-foundry-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-foundry-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "gear, crucible, iron moulds, iron column, faint warm grey wash, white background"
+ },
+ "sh-depths-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-depths-c-40-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "fang, coral polyps, lantern pod, faint pale pink wash, white background"
+ },
+ "sh-depths-d": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-depths-d-38-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "smooth bone columns, round bone gate, faint pale pink wash, white background"
+ },
+ "sh-depths-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-depths-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "bone gate, fangs, bone columns, coral, faint pale pink wash, white background"
+ },
+ "sh-castle-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-castle-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "chandelier, marble column pieces, vase, candles, faint pale gold wash, white background"
+ },
+ "sh-castle-c": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-castle-c-40-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "ornate round mirrors, eye ornament, faint pale gold wash, white background"
+ },
+ "sh-castle-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-castle-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "mirror, marble courtier statues, king statue, crimson curtains, marble column, faint pale gold wash, white background"
+ },
+ "sh-lycoris-b": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-lycoris-b-50-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "carved stone steles, faint pale violet wash, white background"
+ },
+ "sh-lycoris-prop": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "base": "done-lycoris-prop-55-7.png",
+  "dn": 0.55,
+  "grey": 190,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, scenery, nude, gore, face closeup, portrait",
+  "p": "torii gate, crystal shards, red spider lilies, faint pale violet wash, white background"
+ },
+ "crypt-5": {
+  "base": "crypt-e72-7.png",
+  "dn": 0.8,
+  "seed": 21,
+  "ref": "ink-wing.png",
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered, monochrome smear",
+  "p": "side view, straight-on, vast white ossuary, tall arched niches full of skulls, slender gothic pillars, bone chandelier, crimson ribbons, red spider lilies, white mist, dark fantasy"
+ },
+ "ui-page": {
+  "p": "ornate border frame of an old book page, thorny vines, tiny skulls, broken angel wings and a few red spider lilies drawn only along the edges, large completely empty white paper in the middle, blank page, symmetrical border",
+  "base": "ui-base.png",
+  "dn": 0.78,
+  "rw": 0.35,
+  "seed": 21,
+  "n": "text, letters, person, face, landscape, scenery, building, filled center, dark background, bad"
+ },
+ "ui-page2": {
+  "p": "ornate border frame of an old book page, thorny vines, tiny skulls, broken angel wings and a few red spider lilies drawn only along the edges, large completely empty white paper in the middle, blank page, symmetrical border",
+  "rw": 0.3,
+  "seed": 33,
+  "n": "text, letters, person, face, landscape, scenery, building, filled center, dark background, bad"
+ },
+ "ui-brush": {
+  "p": "four wide horizontal black ink brush strokes on white paper, calligraphy brush, dry bristle ends, solid black ink, few ink splatters, nothing else",
+  "base": "ui-base2.png",
+  "dn": 0.6,
+  "rw": 0.25,
+  "seed": 5,
+  "s": "w",
+  "n": "text, letters, person, face, landscape, scenery, building, filled center, bad, red, objects, animals"
+ },
+ "ui-flora1": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.35,
+  "seed": 14,
+  "n": "frame, border, text, person, face, hands, vase, pot, landscape, cropped, out of frame, background, bad",
+  "p": "one wild bouquet of large red spider lilies with long curling stamens growing out of two small skulls, twisted black branches reaching out to all sides, centered, wide empty margin, plain white background"
+ },
+ "ui-lily1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, skull, bad",
+  "seed": 14,
+  "p": "(black background:1.5), pure black, a cluster of large crimson red spider lilies, long thin curling petals and stamens, fine pale ink outlines, dark thin stems, glowing red, elegant, centered, floating petals",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-lily2": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, skull, bad",
+  "seed": 27,
+  "p": "(black background:1.5), pure black, one long arching stem of crimson red spider lilies, side view, long thin curling stamens, fine pale ink outlines, falling petals, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-ly-flora": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, pot, crystal, icicle, house",
+  "seed": 5,
+  "p": "two separate dense bushes of red spider lilies growing out of dark grass, many blossoms close together, short stems hidden by leaves, wide low flower beds, side view, white background"
+ },
+ "ui-ly-ledge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, pot, crystal, icicle, house",
+  "seed": 6,
+  "p": "three long flat slabs of dark rock floating, exact side view, flat level top covered with thin dark moss and fallen red petals, rough broken underside with a few thin roots, dark violet grey wash, white background",
+  "base": "slab-base.png",
+  "dn": 0.72
+ },
+ "ui-ly-stone": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, pot, crystal, icicle, house",
+  "seed": 5,
+  "p": "two separate old weathered grave stones, dark stone tablet with a carved eye and rows of worn letters, moss at the foot, side by side, front view, grey wash, white background"
+ },
+ "ui-ly-shrine": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, extra fingers, house",
+  "seed": 5,
+  "p": "one stone altar, two big carved stone hands rising from a stepped stone base, holding a large red eyeball between them, burning white candles on the steps, roots of dark red blood, symmetrical, front view, grey wash, white background"
+ },
+ "ui-ly-tears": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, extra fingers, house",
+  "seed": 5,
+  "p": "two separate clusters of pale blue white tear shaped glass crystals growing out of a small red puddle, side by side, side view, grey wash, white background"
+ },
+ "ui-dp-ledge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, pot, crystal, icicle, house",
+  "seed": 6,
+  "p": "three long flat slabs of dark crimson twisted roots and dried blood floating, exact side view, flat level top, a few old bones caught inside, dark red wash, white background",
+  "base": "slab-base.png",
+  "dn": 0.72
+ },
+ "ui-ly-wall": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "seed": 8,
+  "n": "object, white background, frame, crystal, gem, face, skull, bright, high contrast, sky",
+  "p": "(texture:1.3), full frame close up of a dark earth and rock wall with many thin black roots running through it, dark charcoal violet wash, low contrast, even, calm, few details, ink hatching"
+ },
+ "ui-ly-back1": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast giant pale moon, torii gate, field of red spider lilies, white mist, still water, faint pale violet wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "ui-ly-back2": {
+  "rw": 0.4,
+  "n": "dutch angle, tilted, from below, distorted, messy, cluttered",
+  "p": "side view, flat horizontal view, vast huge pale moon behind clouds, broken torii gates, red spider lilies, bare trees, white mist, faint pale violet wash, empty center, dark fantasy",
+  "seed": 11
+ },
+ "ui-cs-ledge": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, pot, crystal, icicle, house",
+  "seed": 6,
+  "p": "three long flat slabs of worn pale carved marble floating, exact side view, flat level top, chipped broken rough underside, thin cracks, fine carved line along the front, cold grey wash, white background",
+  "base": "slab-base.png",
+  "dn": 0.72
+ },
+ "ui-m-black0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a cluster of torn black crow feathers and bent rusty swords bound with a ragged crimson cloth strip, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-black1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long bare thorn branch with a perched black crow, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-keep0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a crossed pair of ornate steel halberds behind a torn crimson royal banner, iron chains hanging, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-keep1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, an ornate gothic iron spire finial with a drooping torn crimson ribbon, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-larder0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, rusty iron meat hooks on heavy chains with a wisp of crimson cloth, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-larder1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, a long iron chain with one large hook, melted candles, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-crypt0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a cluster of melted white candles with tiny crimson flames on old bones and roots, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-crypt1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long pale dry root with a small burning candle lantern, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-town0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, an old wrought iron street lantern with crimson light, curled ironwork, rope, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-town1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long rope with small paper lanterns and torn cloth strips glowing crimson, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-weald0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a cluster of twisted thorny brambles with crimson autumn leaves and small mushrooms, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-weald1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long gnarled bare tree branch with a few crimson leaves, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-cathedral0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a gothic rose window fragment with crimson stained glass, stone tracery, sea shells and coral, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-cathedral1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long string of pearls, coral branch and falling water drops, crimson coral, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-foundry0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a cluster of broken iron cog wheels and pipes, glowing crimson embers, sparks, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-foundry1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long bent iron pipe with rivets and a small gear, crimson glowing embers, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-depths0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, a cluster of dark twisted roots around one large crimson eye, thin red veins, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-depths1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, flower, spider lily, petals",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long curling dark root with thin crimson veins and tiny eyes, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-castle0": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, spider lily",
+  "seed": 21,
+  "p": "(black background:1.5), pure black, an ornate silver mirror frame corner with cracked glass and white roses with crimson tips, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-m-castle1": {
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.12,
+  "s": "o",
+  "n": "white background, paper, frame, border, text, person, face, hands, vase, pot, landscape, grey background, bad, spider lily",
+  "seed": 30,
+  "p": "(black background:1.5), pure black, one long arching stem of white roses with crimson tips, thorns, falling petals, side view, fine pale ink outlines, elegant, centered",
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, traditional media, delicate ink lineart, intricate details, crimson red on black, dark, simple background, ",
+  "base": "ui-black.png",
+  "dn": 0.96
+ },
+ "ui-st-a": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, multiple gates, crowd",
+  "seed": 3,
+  "p": "one tall old wrought iron archway standing alone on three wide stone steps, a big dark bronze bell hanging in the middle of the arch, one red glass lantern on each side, red spider lilies growing at the foot of the steps, symmetrical, front view, grey wash, white background"
+ },
+ "ui-st-b": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, multiple gates, crowd",
+  "seed": 8,
+  "p": "one tall old wrought iron archway standing alone on three wide stone steps, a big dark bronze bell hanging in the middle of the arch, one red glass lantern on each side, red spider lilies growing at the foot of the steps, symmetrical, front view, grey wash, white background"
+ },
+ "ui-st-c": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, multiple gates, crowd",
+  "seed": 5,
+  "p": "one old stone and black iron bell gate, two carved stone pillars joined by a black iron arch, a heavy bell hanging under the arch with a long red rope, two small red lanterns, wide stepped stone base, symmetrical, front view, grey wash, white background"
+ },
+ "ui-it-lever": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 3,
+  "p": "one old black iron floor lever, long handle with a red grip leaning to the right, heavy round iron base with bolts and a small gear, side view, grey wash, white background"
+ },
+ "ui-it-gate": {
+  "s": "o",
+  "w": 640,
+  "h": 1536,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 4,
+  "p": "one tall narrow heavy black iron gate, thick vertical iron bars with spear points at the bottom, horizontal iron bands with rivets, a round lock with a red eye in the middle, rusted, front view, grey wash, white background"
+ },
+ "ui-it-press": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 5,
+  "p": "one huge heavy square iron block of a forge press, thick riveted iron plates, worn scratched edges, thick chains on top, dark iron, front view, grey wash, white background"
+ },
+ "ui-it-coffin2": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 6,
+  "p": "one open white stone coffin, carved wings and a small red gem on its side, red velvet lining, the lid leaning open at the right end, side view, grey wash, white background"
+ },
+ "ui-it-chair": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 7,
+  "p": "one old tall wooden chair with leather straps and iron nails, dark wood, high back, blood stains, side view, grey wash, white background"
+ },
+ "ui-it-heart": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 8,
+  "p": "one red crystal heart held in a ring of black iron thorns, small crown on top, front view, centered, grey wash, white background"
+ },
+ "ui-it-page": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 9,
+  "p": "one torn old sheet of music on yellowed parchment, handwritten notes, curled edges, a red wax seal at the bottom, front view, grey wash, white background"
+ },
+ "ui-it-bridge": {
+  "s": "o",
+  "w": 1536,
+  "h": 640,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 10,
+  "p": "one long narrow hanging bridge deck of dark wooden planks, tied with ropes and iron chains, straight and level, side view, grey wash, white background"
+ },
+ "ui-it-ore": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 11,
+  "p": "one rough lump of dark steel ore with glowing blood red crystal veins, jagged, front view, grey wash, white background"
+ },
+ "ui-it-medal": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 12,
+  "p": "one empty round black iron medallion frame, thick ring with small thorns and engraved lines, empty dark centre, front view, centered, grey wash, white background"
+ },
+ "ui-it-bell": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd",
+  "seed": 13,
+  "p": "one big old dark bronze church bell with engraved bands and a clapper, hanging from a short iron hook, alone, front view, centered, grey wash, white background"
+ },
+ "ui-i2-lever": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "one old iron floor lever with a red crystal grip, twisted handle leaning to the left, heavy round iron base with bolts, grey wash, white background",
+  "base": "base-it-lever.png",
+  "dn": 0.56
+ },
+ "ui-i2-gate": {
+  "s": "o",
+  "w": 640,
+  "h": 1536,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "one narrow black iron gate, two thick vertical iron bars with spear points at the bottom, three iron cross bands with red gems and thorns, rust, grey wash, white background",
+  "base": "base-it-gate.png",
+  "dn": 0.55
+ },
+ "ui-i2-press": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "one huge heavy iron block of a forge press hanging on a thick iron rod, riveted plates, worn scratched edges, glowing hot lower edge, grey wash, white background",
+  "base": "base-it-press.png",
+  "dn": 0.62
+ },
+ "ui-i2-coffin2": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "one open white stone coffin with a red velvet lining, carved wings and a small red gem on its side, the stone lid leaning open at the right end, cracks, grey wash, white background",
+  "base": "base-it-coffin2.png",
+  "dn": 0.52
+ },
+ "ui-i2-ore": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "one rough jagged lump of dark steel ore, blood red crystal vein across it, sharp facets, grey wash, white background",
+  "base": "base-it-ore.png",
+  "dn": 0.66
+ },
+ "ui-i2-bridge": {
+  "s": "o",
+  "w": 1536,
+  "h": 512,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 21,
+  "p": "a row of old dark wooden planks side by side, iron nails, a rope along the top and an iron chain along the bottom, straight and level, grey wash, white background",
+  "base": "base-it-bridge.png",
+  "dn": 0.58
+ },
+ "ui-i2-bell": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.3,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 23,
+  "p": "one big old dark bronze church bell with engraved bands and a red gem, clapper below, alone, front view, grey wash, white background",
+  "base": "base-it-bell.png",
+  "dn": 0.56
+ },
+ "ui-i3-bell": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "one big old dark bronze church bell with engraved bands and a red gem, clapper below, alone, front view, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-bell.png",
+  "dn": 0.8
+ },
+ "ui-i3-gate": {
+  "s": "o",
+  "w": 640,
+  "h": 1536,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "one narrow black iron gate, two thick vertical iron bars with spear points at the bottom, three iron cross bands with red gems and thorns, rust, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-gate.png",
+  "dn": 0.76
+ },
+ "ui-i3-press": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "one huge heavy iron block of a forge press hanging on a thick iron rod, riveted plates, worn scratched edges, glowing hot lower edge, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-press.png",
+  "dn": 0.78
+ },
+ "ui-i3-coffin2": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "one open white stone coffin with a red velvet lining, carved wings and a small red gem on its side, the stone lid leaning open at the right end, cracks, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-coffin2.png",
+  "dn": 0.68
+ },
+ "ui-i3-ore": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "one rough jagged lump of dark steel ore, blood red crystal vein across it, sharp facets, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-ore.png",
+  "dn": 0.8
+ },
+ "ui-i3-bridge": {
+  "s": "o",
+  "w": 1536,
+  "h": 512,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, vase, house, building, crowd, flat color, cel shading",
+  "seed": 31,
+  "p": "a row of old dark wooden planks side by side, iron nails, a rope along the top and an iron chain along the bottom, straight and level, delicate hatching, scratched worn texture, grey wash, white background",
+  "base": "base-i3-bridge.png",
+  "dn": 0.78
+ },
+ "ui-i3-shrine0": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 31,
+  "base": "base-i3-shrine.png",
+  "dn": 0.66,
+  "p": "old weathered stone altar, two carved stone hands rising from a stepped plinth and holding one big round red eye with veins between them, blood dripping down, white candles burning at both sides, cracks, moss, delicate hatching, grey wash, white background"
+ },
+ "ui-i3-shrine1": {
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 7,
+  "base": "base-i3-shrine.png",
+  "dn": 0.78,
+  "p": "old weathered stone altar, two carved stone hands rising from a stepped plinth and holding one big round red eye with veins between them, blood dripping down, white candles burning at both sides, cracks, moss, delicate hatching, grey wash, white background"
+ },
+ "ui-it-toy": {
+  "s": "o",
+  "w": 1216,
+  "h": 832,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 5,
+  "p": "a row of four small old leather shoes and one worn stitched teddy bear sitting on the ground beside them, left behind, side view, cracks, delicate hatching, grey wash, white background"
+ },
+ "ui-it-meat": {
+  "s": "o",
+  "w": 640,
+  "h": 1536,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 5,
+  "p": "one big side of beef hanging from an iron hook and a chain, ribs, butcher, cracks, delicate hatching, grey wash, white background"
+ },
+ "ui-i3-tablet": {
+  "s": "o",
+  "w": 832,
+  "h": 1024,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 31,
+  "base": "base-i3-tablet.png",
+  "dn": 0.7,
+  "p": "one old grey gravestone with a pointed top, a small carved red eye in the middle, rows of worn carved writing below it, broken edges, moss, cracks, delicate hatching, grey wash, white background"
+ },
+ "ui-i3-lid": {
+  "s": "o",
+  "w": 1024,
+  "h": 832,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 31,
+  "base": "base-i3-lid.png",
+  "dn": 0.66,
+  "p": "one huge pale closed eye, the eyelid sewn shut with thick red thread, long thorn like lashes, folds of skin, cracks, delicate hatching, grey wash, white background"
+ },
+ "ui-i3-toy": {
+  "s": "o",
+  "w": 1216,
+  "h": 640,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot, many bears",
+  "seed": 31,
+  "base": "base-i3-toy.png",
+  "dn": 0.62,
+  "p": "four small old worn brown leather shoes in a row on the left and one little stitched teddy bear sitting on the right, left behind, delicate hatching, grey wash, white background"
+ },
+ "ui-i4-lid": {
+  "s": "o",
+  "w": 1024,
+  "h": 832,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot",
+  "seed": 31,
+  "base": "base-i4-lid.png",
+  "dn": 0.5,
+  "p": "one huge stone grey sleeping eye with a heavy wrinkled upper eyelid, folds of skin on the lid, a thin red slit of the eye, long thorns all around, cracks, delicate hatching, grey wash, white background"
+ },
+ "ui-i3-meat": {
+  "s": "o",
+  "w": 640,
+  "h": 1216,
+  "rw": 0.45,
+  "n": "abstract, distorted, messy, landscape, sky, moon, person, face, text, frame, building, crowd, flat color, cel shading, extra fingers, plastic, robot, person, face, animal head",
+  "seed": 41,
+  "base": "base-i3-meat.png",
+  "dn": 0.58,
+  "p": "one tall straight column of raw meat, long red muscle fibres and pale fat, bound with cords and old iron hooks, cracks, delicate hatching, grey wash, white background"
+ },
+ "manga-altar1": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 11,
+  "p": "dark fantasy altar, two elegant white stone hands holding one giant red anime eye, detailed iris with highlights and long black lashes, blood tears running down, stepped white pedestal, small white candles with red flames",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d"
+ },
+ "manga-altar2": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 12,
+  "p": "dark fantasy shrine, one giant red anime eye with a slit pupil and glossy highlight inside a crown of crimson thorns, on a white gothic pedestal, black drapery with red pattern, white candles at both sides",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d"
+ },
+ "manga-altar3": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 13,
+  "p": "dark fantasy altar, one giant red anime eye with sharp black eyelids and glossy highlight between two folded white angel wings of stone, white gothic pedestal, red blood dripping, red spider lilies at the foot, small candles",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d"
+ },
+ "manga-altar4": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 21,
+  "p": "dark fantasy altar, two elegant white stone hands holding one giant red anime eye, detailed iris with highlights and long black lashes, blood tears running down, stepped white pedestal, small white candles with red flames",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d",
+  "base": "base-manga-altar.png",
+  "dn": 0.68
+ },
+ "far-region1": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime background art, manga illustration, bold black ink lineart, clean lineart, flat shading, limited palette, black and white and crimson red, spot color, high contrast, ",
+  "s": "o",
+  "w": 1344,
+  "h": 768,
+  "rw": 0.35,
+  "ref": "ink-manga.png",
+  "seed": 31,
+  "p": "fantasy map seen from straight above, vast black land, rows of inked mountains, dead forests, lone ruined castles, dark empty plain in the middle, black sea with white wave lines, small crimson lakes, drifting mist",
+  "n": "realistic, photo, 3d, blurry, watercolor, sketch, messy, noise, brown, yellow, green, blue, text, letters, numbers, compass, border, frame, person, girl, creature, sun, sky, horizon",
+  "base": "base-region-a.png",
+  "dn": 0.7
+ },
+ "far-region2": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime background art, manga illustration, bold black ink lineart, clean lineart, flat shading, limited palette, black and white and crimson red, spot color, high contrast, ",
+  "s": "o",
+  "w": 1344,
+  "h": 768,
+  "rw": 0.35,
+  "ref": "ink-manga.png",
+  "seed": 32,
+  "p": "fantasy map seen from straight above, vast black land, rows of inked mountains, dead forests, lone ruined castles, dark empty plain in the middle, black sea with white wave lines, small crimson lakes, drifting mist",
+  "n": "realistic, photo, 3d, blurry, watercolor, sketch, messy, noise, brown, yellow, green, blue, text, letters, numbers, compass, border, frame, person, girl, creature, sun, sky, horizon",
+  "base": "base-region-b.png",
+  "dn": 0.7
+ },
+ "far-world1": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime background art, manga illustration, bold black ink lineart, clean lineart, flat shading, limited palette, black and white and crimson red, spot color, high contrast, ",
+  "s": "o",
+  "w": 1344,
+  "h": 768,
+  "rw": 0.35,
+  "ref": "ink-manga.png",
+  "seed": 33,
+  "p": "fantasy world map seen from straight above, one small dark island in the middle of a black sea, far bigger dark continents all around it, inked mountain ranges, dead forests, tiny ruined towers, white wave lines along the coasts, crimson rivers",
+  "n": "realistic, photo, 3d, blurry, watercolor, sketch, messy, noise, brown, yellow, green, blue, text, letters, numbers, compass, border, frame, person, girl, creature, sun, sky, horizon",
+  "base": "base-world-a.png",
+  "dn": 0.7
+ },
+ "far-world2": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime background art, manga illustration, bold black ink lineart, clean lineart, flat shading, limited palette, black and white and crimson red, spot color, high contrast, ",
+  "s": "o",
+  "w": 1344,
+  "h": 768,
+  "rw": 0.35,
+  "ref": "ink-manga.png",
+  "seed": 34,
+  "p": "fantasy world map seen from straight above, one small dark island in the middle of a black sea, far bigger dark continents all around it, inked mountain ranges, dead forests, tiny ruined towers, white wave lines along the coasts, crimson rivers",
+  "n": "realistic, photo, 3d, blurry, watercolor, sketch, messy, noise, brown, yellow, green, blue, text, letters, numbers, compass, border, frame, person, girl, creature, sun, sky, horizon",
+  "base": "base-world-b.png",
+  "dn": 0.7
+ },
+ "manga-altar5": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 51,
+  "p": "object design of a dark fantasy save point, tall slender white gothic stone altar, one huge glossy crimson anime eye set in its middle, detailed iris, black slit pupil, white highlight, thick black eyelashes, black thorny iron frame around the eye, two red candles, symmetrical",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d"
+ },
+ "manga-altar6": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.6,
+  "ref": "ink-manga.png",
+  "seed": 52,
+  "p": "object design of a dark fantasy save point, one huge crimson anime eye floating above a white stone bowl on a pedestal, ring of crimson thorns behind the eye like a halo, red feathers wings folded at both sides, blood drops, symmetrical",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d"
+ },
+ "eye-1": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.5,
+  "ref": "ink-manga.png",
+  "seed": 61,
+  "p": "dark fantasy shrine, one huge glossy crimson anime eye, detailed iris, black slit pupil, white highlights, thick black eyelashes, inside a halo ring of crimson thorns, blood dripping onto an ornate white gothic pedestal, cracked marble, two candles with red flames, symmetrical",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d",
+  "base": "base-eye-1.png",
+  "dn": 0.6
+ },
+ "eye-2": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.5,
+  "ref": "ink-manga.png",
+  "seed": 62,
+  "p": "dark fantasy shrine, one huge glossy crimson anime eye, detailed iris, black slit pupil, white highlights, thick black eyelashes, white feathered angel wings spread behind the eye, blood dripping onto an ornate white gothic pedestal, two candles with red flames, symmetrical",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d",
+  "base": "base-eye-2.png",
+  "dn": 0.6
+ },
+ "eye-3": {
+  "style": "masterpiece, high score, great score, absurdres, safe, no humans, anime style, manga illustration, bold black ink lineart, clean lineart, flat color, cel shading, limited palette, white and black and crimson red, spot color, high contrast, simple background, white background, centered, full object, game asset, ",
+  "s": "o",
+  "w": 1024,
+  "h": 1024,
+  "rw": 0.5,
+  "ref": "ink-manga.png",
+  "seed": 63,
+  "p": "dark fantasy shrine, tall ornate white gothic arch with carved tracery, black hollow inside, one huge glossy crimson anime eye in the middle, detailed iris, black slit pupil, white highlights, thick black eyelashes, blood dripping, candles with red flames, symmetrical",
+  "n": "realistic, photo, painterly, watercolor, sketch, messy, texture, stone texture, noise, brown, yellow, green, blue, scenery, sky, person, girl, face, text, frame, cropped, multiple views, 3d",
+  "base": "base-eye-3.png",
+  "dn": 0.6
+ }
+}
