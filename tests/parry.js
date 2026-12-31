@@ -5,7 +5,7 @@ const { launch } = require('./cdp.js');
   const b = await launch({ w: 1280, h: 720 }); let bad = 0; const q = e => b.eval(e), ok = (c, s, v) => { console.log((c ? 'ok    ' : 'FAIL  ') + s + (c ? '' : '  ' + JSON.stringify(v))); if (!c) bad++; };
   try {
     await b.sleep(1500); await q(`window.MANUAL=1;G.opts.music=0;window.pr=null;
-window.setup=(room,x,y,ab,fl)=>{Save.slot=3;Save.wipe();G.flags={met_osmund:1,boss_osmund:1,toldCamp:1,toldDebt:1,trial:'nightmare',...fl};G.visited={};G.dead={};G.stain=G.trans=G.later=G.dlg=G.scene=G.boss=null;const h=G.hero=new Hero();h.ab={gaze:1,crescent:1,...ab};h.maxhp=h.hp=7;loadRoom(room);G.shrine={room,x:240,y:200};G.state='play';h.x=x*T;h.y=y*T;h.dir=1;h.to('move');snapCam();G.foes=[];G.banner=null;G.fade=0;step(20)};
+window.setup=(room,x,y,ab,fl)=>{Save.slot=3;Save.wipe();G.flags={met_osmund:1,boss_osmund:1,pw_osmund:1,pw_maelis:1,toldCamp:1,toldDebt:1,trial:'nightmare',...fl};G.visited={};G.dead={};G.stain=G.trans=G.later=G.dlg=G.scene=G.boss=null;const h=G.hero=new Hero();h.ab={gaze:1,crescent:1,...ab};h.maxhp=h.hp=7;loadRoom(room);G.shrine={room,x:240,y:200};G.state='play';h.x=x*T;h.y=y*T;h.dir=1;h.to('move');snapCam();G.foes=[];G.banner=null;G.fade=0;step(20)};
 window.step=(n,keys=[])=>{for(let i=0;i<n;i++){In.keys={};for(const k of keys)In.keys[k]=1;update(1/60)}};
 window.tap=k=>{step(1,[k]);step(1)};
 // a striker whose blow lands d frames after she raises the guard

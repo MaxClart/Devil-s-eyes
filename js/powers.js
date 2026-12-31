@@ -35,7 +35,7 @@ const Powers = {
   const at = H.attack; H.attack = function (id) { this.pwq = null; return at.apply(this, arguments); };
   const mc = makeCrescent; makeCrescent = function (h) {
     const id = h.pwq; if (!id) return mc(h); h.pwq = null; const s = PowerFX.fire[id](h); if (!s) { Snd.s('gazeoff'); FX.text(h.x, h.y - 120, 'no ground for it here', '#d88', 16); return { t: 0, life: 0, x: h.x, y: h.y, up() { }, draw() { } }; }
-    h.blood -= POWERS[id].cost; const e = Powers.last = { id, t: G.play, air: !h.ground, slot: Powers.slot(1) === id ? 1 : 2, order: [Powers.slot(1), Powers.slot(2)], after: window.Parry && Parry.last && G.play - Parry.last.t < 1.2 ? Parry.last : null }; for (const fn of Powers.heard) fn(e); return s;
+    h.blood -= POWERS[id].cost; const e = Powers.last = { id, t: G.play, air: !h.ground, slot: Powers.slot(1) === id ? 1 : 2, order: [Powers.slot(1), Powers.slot(2)], after: Parry.last && G.play - Parry.last.t < 1.2 ? Parry.last : null }; for (const fn of Powers.heard) fn(e); return s;
   };
 
   // ---- what they leave on a foe: held in place, slowed, or seen
@@ -46,7 +46,7 @@ const Powers = {
   // ---- taking them. The great one falls, its own gift comes first, then this
   let wait = 0; const uw = updateWorld; updateWorld = function (dt) {
     const h = G.hero; if (h.state === 'sit' && h.t > .5 && In.hit.power && !G.ord && Powers.own.length && G.things.some(o => o.t === 'shrine' && Math.abs(o.x - h.x) < 90)) { Screen.open(); return; } uw(dt);
-    if (G.ord || G.state !== 'play') return; const id = Powers.due(); if (!id || G.boss && !G.boss.dead || G.scene || G.dlg || G.later || !h.ground || h.state === 'dead') { wait = 0; return; }
+    if (G.ord || G.state !== 'play') return; const id = Powers.due(); if (!id || G.boss && !G.boss.dead || G.scene || G.dlg || G.later || Parry.drill || !h.ground || h.state === 'dead') { wait = 0; return; }
     wait += dt; if (wait < 1.6) { if (wait > .3 && Math.random() < dt * 60) { const a = rnd(TAU), r = 230; FX.add({ k: 'mote', x: h.x + Math.cos(a) * r, y: h.y - 60 + Math.sin(a) * r, vx: -Math.cos(a) * r * 1.7, vy: -Math.sin(a) * r * 1.7, life: .55, s: rnd(2, 4), col: RED }); } return; }
     wait = 0; Powers.take(id); G.award = { t: 0, id: 'pw_' + id }; G.state = 'award'; Snd.s('get'); Snd.heart(); Save.write();
   };
