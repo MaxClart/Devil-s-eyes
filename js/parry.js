@@ -23,23 +23,24 @@ const Parry = {
     }
     if (this.t >= Parry.END) { this.pbad = G.time + Parry.STALE; this.to('move'); }
   };
+  const sweep = (up, t) => { const e = easeOut(clamp(t / .11, 0, 1)), r = ease(clamp((t - .17) / .09, 0, 1)); return { ...up, lean: lerp(lerp(.34, -.3, e), -.14, r), hx: lerp(12, -5, e), hy: lerp(11, 2, e), head: -.2 * e, sx: lerp(26, 9, e), sy: lerp(22, -24, e), sa: lerp(lerp(.9, -2.15, e), -1.5, r), fx: 28, bx: -26 }; };
   // the haft stands before her. When it holds, the shock runs back through her arms
   H.parryPose = function (t) {
     const air = !this.ground, up = { lean: -.14, hx: 0, hy: 6, head: -.05, sx: 22, sy: 6, sa: -1.12, sf: -1, two: 1, fx: 18, bx: -20 }; let o = up;
-    if (this.pwon) { const q = clamp(t / .24, 0, 1), k = 1 - q * q; o = this.pwon > 1 ? { ...up, lean: lerp(.26, -.06, q), hx: 9 * k, sx: 24, sy: lerp(-10, 6, q), sa: lerp(-.62, -1.12, q), fx: 26, bx: -23 } : { ...up, lean: -.14 - .24 * k, hx: -9 * k, hy: 8, sx: lerp(12, 22, q), sy: 8, sa: lerp(-1.5, -1.12, q), fx: 22, bx: -26 }; }
+    if (this.pwon) { const q = clamp(t / .24, 0, 1), k = 1 - q * q; o = this.pwon > 1 ? sweep(up, t) /* the blow is thrown up and away */ : { ...up, lean: -.14 - .24 * k, hx: -9 * k, hy: 8, sx: lerp(12, 22, q), sy: 8, sa: lerp(-1.5, -1.12, q), fx: 22, bx: -26 }; }
     else if (t > Parry.READY + Parry.OPEN) { const q = clamp((t - Parry.READY - Parry.OPEN) / .14, 0, 1); o = { ...up, lean: lerp(-.14, .32, q), head: .18 * q, sx: lerp(22, 12, q), sy: lerp(6, 25, q), sa: lerp(-1.12, -2.5, q), hy: 6 + 4 * q }; } // missed: the weight pulls it back and she is open
     if (air) o = { ...o, fy: -14, by: -18 }; return pose(o);
   };
   H.turnBlow = function (S, kind, g, key) {
     const by = S || {}, P = g > 1, foe = by.x !== undefined && kind !== 'shot', x = this.x + this.dir * 34, y = this.y - 60; this.pwon = g; this.t = 0; this.pbad = 0; this.sq = P ? -.25 : .2;
     this.inv = Math.max(this.inv, P ? .34 : .24); this.turned = foe ? { by, key, m: by.m, t: G.time + .8 } : null; this.vx = -this.dir * (P ? 70 : this.ground ? 330 : 210); this.pulse = P ? 1 : .5;
-    G.hitstop = Math.max(G.hitstop, P ? .125 : .05); shake(P ? 9 : 4); Snd.s(P ? 'parryperfect' : 'parry'); FX.sparks(x, y, this.dir, P ? 22 : 8); FX.sparks(x, y, -this.dir, P ? 9 : 4); FX.slash(x, y, -1.05 * this.dir, P ? 74 : 40, WHITE);
-    if (P) { FX.ring(x, y, 170, WHITE, .3, 2); FX.text(this.x, this.y - 172, 'Turned', '#ffe6dc', 22); G.slow = Math.max(G.slow, .12); this.gain(18); this.rip = Math.max(this.rip, 1.3); } else this.gain(4);
+    G.hitstop = Math.max(G.hitstop, P ? .2 : .07); shake(P ? 15 : 5); ParryFX.make(this, by, P, x, y); Snd.s(P ? 'parryperfect' : 'parry'); FX.sparks(x, y, this.dir, P ? 26 : 9);
+    if (P) { G.slow = Math.max(G.slow, .26); this.gain(18); this.rip = Math.max(this.rip, 1.3); } else this.gain(4);
     const move = by.moveN || by.last || by.m || (kind === 'shot' ? 'shot' : ''), e = Parry.last = { perfect: P, kind, by, id: by.id || by.type || kind, move, air: !this.ground, order: Object.keys(this.ab).filter(k => this.ab[k]), t: G.time };
     if (kind === 'shot') { by.gone = true; if (P) Parry.send(this, by); }
     else if (foe && by !== Parry.drill?.f && by.hurt) {
       if (!by.isBoss) by.kx = this.dir * (P ? 320 : 170);
-      if (P) { if (by.isBoss) by.poise = Math.max(0, by.poise - by.poiseMax * .28); const was = by.hp; by.hurt(6 * (1 + .35 * this.weapon), this.dir, { through: 1, push: 260, x: x + this.dir * 14, y }); by.flash = .02; if (!by.isBoss && !by.dead && !by.ghost && by.hp <= was && by.anchorY === undefined && by.m !== 'stun') { by.beam = null; by.poise = by.poiseMax; by.ai = by.stunned(1.05); by.m = 'stun'; } }
+      if (P) { if (by.isBoss) by.poise = Math.max(0, by.poise - by.poiseMax * .28); const was = by.hp; by.hurt(6 * (1 + .35 * this.weapon), this.dir, { through: 1, push: 260, x: x + this.dir * 14, y }); by.flash = 0; if (!by.isBoss && !by.dead && !by.ghost && by.hp <= was && by.anchorY === undefined && by.m !== 'stun') { by.beam = null; by.poise = by.poiseMax; by.ai = by.stunned(1.05); by.m = 'stun'; } }
     }
     for (const f of Parry.heard) f(e, this);
   };
@@ -71,10 +72,11 @@ const Parry = {
   const BLOWS = [['wind', .66, 'atk', 420], ['wind2', 1.0, 'atk2', 420], ['wind3', .5, 'atk3', 760], ['wind', .84, 'atk', 460]];
   Parry.begin = function () {
     const h = G.hero, A = 38 * T, B = 53 * T, side = h.x - A > 330 ? -1 : 1, x = clamp(h.x + side * 250, A, B), f = new Foe('knight', x, 25 * T); h.dir = side; h.hp = Math.max(h.hp, Math.min(h.maxhp, 3)); this.want = false;
-    Object.assign(f, { ghost: true, contact: 0, tears: 0, alpha: 0, seen: true, dir: -side, hp: 9999, max: 9999, own: 1 }); f.hurt = () => false; f.sees = () => true; const D = this.drill = { f, n: 0, t: 0, room: G.room.id, say: 0, x0: A - 60, x1: B + 60 };
+    Object.assign(f, { ghost: true, contact: 0, tears: 0, alpha: 0, seen: true, dir: -side, hp: 9999, max: 9999, own: 1 }); f.hurt = () => false; Object.defineProperty(f, 'second', { get: () => 1, set() { } }); /* no unforeseen second blow from trial.js in a lesson */ f.sees = () => true; const D = this.drill = { f, n: 0, t: 0, room: G.room.id, say: 0, x0: A - 60, x1: B + 60 };
     f.brain = function* () { while (true) { // it keeps its distance, shows the blow, and gives it
-      f.m = 'walk'; let e = 0; while (e < 2.6 && (e < .55 || Math.abs(Math.abs(f.hd) - 150) > 26)) { const dt = yield; e += dt; f.face(); const w = Math.abs(f.hd) - 150; f.vx = Math.abs(w) < 14 ? 0 : f.dir * sgn(w) * 150; if (f.x < D.x0 && f.vx < 0 || f.x > D.x1 && f.vx > 0) f.vx = 0; }
-      const [w, T0, a, v] = BLOWS[D.n % 4]; f.vx = 0; f.face(); f.tell(20, -112); yield* f.mode(w, T0, () => { f.vx = 0; }); const n = D.n, dir = f.dir; D.hit = 0; f.vx = dir * v; Snd.s('slash', .7); yield* f.mode(a, .17, () => { if (f.x < D.x0 && f.vx < 0 || f.x > D.x1 && f.vx > 0) f.vx = 0; if (!D.hit && f.strike([0, -112, 122, -4])) { D.hit = 1; D.n = 0; D.say = 0; } }); f.vx = 0; yield* f.mode('rest', .5);
+      f.m = 'walk'; let e = 0, side = sgn(f.x - G.hero.x) || 1; const room = q => { const x = G.hero.x + q * 150; return x > D.x0 && x < D.x1; }; if (!room(side) && room(-side)) side = -side;
+      while (e < 2.6) { const dt = yield; e += dt; const w = G.hero.x + side * 150 - f.x; if (Math.abs(w) < 16) { f.vx = 0; f.face(); if (e > .55) break; continue; } f.dir = sgn(w); f.vx = f.dir * (Math.abs(w) > 170 ? 240 : 150); }
+      const [w, T0, a, v] = BLOWS[D.n % 4]; f.vx = 0; f.face(); f.tell(20, -112); yield* f.mode(w, T0, () => { f.vx = 0; }); const n = D.n, dir = f.dir; D.hit = 0; f.vx = dir * v; Snd.s('slash', .7); yield* f.mode(a, .17, () => { if (f.x < D.x0 && f.vx < 0 || f.x > D.x1 && f.vx > 0 || Math.abs(f.hd) < 60) f.vx = 0; if (!D.hit && f.strike([0, -112, 122, -4])) { D.hit = 1; D.n = 0; D.say = 0; } }); f.vx = 0; yield* f.mode('rest', .5);
     } }; f.ai = f.brain(); G.foes.push(f); Snd.s('bell', .8); FX.ring(x, 25 * T - 50, 150, [236, 224, 214], .6, 4); In.clear();
   };
   Parry.end = function (won) {

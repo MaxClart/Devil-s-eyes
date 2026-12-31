@@ -322,6 +322,7 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Windows in `Parry`: guard up after .03 s, perfect for .08 s (times `Trial.k.perfect`), whole guard .19 s, a miss leaves her open until .5 s and spoils the next guard for .6 s. Only facing the striker.
 - A wound can be turned only if it names its striker: `hurt(d, dir, { blade: foe } | { body: foe } | { shot: s })`. Everything else (fire, beams, ground, song) goes through. Give new attacks one of these when a blade should stop them. `strike()`, contact and plain shots already do.
 - Plain: no wound, pushed back. Perfect: 18 blood, Riposte, common foes stunned, a boss loses 28% of its poise, shots fly back.
+- Look (`js/parryfx.js`, Max 2026-12-31: "un gros effect"): own real clock, so it lives through the freeze (.2 s). Perfect: world darkens once, big brush cut, ink splash, dry ring, zoom, scythe sweep (violet for the final form); clear after about .6 s; a second one within 1.1 s hardly darkens. Plain: small burst. `brush()` there draws strokes made of hairs, good for other effects.
 - `Parry.last` and the callbacks in `Parry.heard` carry { perfect, kind, by, id, move, air, order, t }: the counter fusion (idea 2) listens there.
 - Learned from Ser Corvin (v1, speak to him twice): four blows turned in a row, the last one perfect. After Maelis: the candle at his post (`drillpost`). The lesson never kills.
 - Test: `node tests/parry.js` (6 s).
