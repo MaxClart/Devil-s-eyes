@@ -435,3 +435,13 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - No sky, no injuries, no death inside. `Stand.place` is silenced while the room is painted, so the castle's own statues stay out.
 - Test: `node tests/court.js rules`, pictures `look <folder>`, film `SEG=men|power|parry|duel|slate node tests/court.js film <folder>`.
 - The Broken Guard (idea 11) can be tried on the dummies too: one perfect parry opens them.
+
+## The Awakened (idea 23, 2026-12-31)
+`js/awaken.js`, loaded last. Three great ones, once beaten, can be fought again awake: Osmund (`b7`), Maelis (`t3`), Vulcar (`e3`). Their drawings are untouched; a great red eye opens behind them.
+- Way in: the eye each left in its arena (thing `awakemark`). Shut until the Unborn Eye has fallen (`boss_unborn`); first touch explains (`awsaid_<id>`), the second begins. Works before the ending.
+- Built on `Rematch` and `Ord` (group 'again', `o.awake` = the id): nothing is lost on a fall. Won = no sheet, straight home, then the gift.
+- Fight (`Awaken.OF`: life, posture, matter, words; `Awaken.MOVES`: two new moves each and a `great` one at 66% and 33%). Half of its turns are new moves, a fifth come from `BOSSMOVES`, the rest are its old ones in phase 2. A red hair of light warns, the matter strikes. After `great` the eye shuts: blind about 2.5 s, wounds x1.35 (`Awaken.on.blind`).
+- Pieces for other fights: `Awaken.make` { line, column, runner, blast, pulse }, all kept in `Awaken.on.haz` and drawn in one flush, behind Auren. Only `runner` names itself, so only it can be parried or cut.
+- Gift: flag `aw_<id>`, kept in a new journey: that boss's power gets a second wave (`Awaken.GIFT`) when used alone, not in a fusion, same blood.
+- Ideas 24, 25, 80 to 82 plug into the `spawnBoss` wrapper (comment there).
+- Test: `node tests/awaken.js rules`, `BOSS=maelis node tests/awaken.js bot 8` (last: Osmund 8/8, Maelis 2/8, Vulcar 6/8 by a bot with fast reactions, about a minute a fight), film: `BOSS=vulcar MOVE=great node tests/awaken.js film <folder> 190`.
