@@ -3,7 +3,7 @@
 // Only a wound that names its striker can be turned: hurt(d, dir, { blade: foe } | { body: foe } | { shot: shot }). Fire, light, song and the ground name nobody, so they go through the guard.
 // Every turned blow is told to Parry.heard and kept in Parry.last { perfect, kind, by, id, move, air, order, t }: fusions of powers listen there.
 const Parry = {
-  READY: .03, PERFECT: .08, OPEN: .19, END: .5, STALE: .6, // seconds: guard comes up, perfect touch, whole guard, end of a missed one, how long haste spoils the next
+  READY: .03, PERFECT: .06, OPEN: .19, END: .5, STALE: .6, // seconds: guard comes up, perfect touch, whole guard, end of a missed one, how long haste spoils the next
   last: null, heard: [], drill: null, want: false,
   can(h) { return !!(h.ab.parry || this.drill); },
   // is the guard up right now, and how well

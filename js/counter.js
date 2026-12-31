@@ -1,7 +1,8 @@
 'use strict';
 // ---------- the counter-fusion: a great one's blow, turned at the first touch, is torn out of it and sewn to the two powers she carries ----------
 // Its own power gives the form (FORM[id].p in js/fusion.js), the two carried give matter and effect, and the three close on it at the end. No blood; it rests WAIT seconds.
-// Learned in a fight: three perfect touches on one great one with two powers carried, once she has the Red Suture. The third one is already it (flag pw_counter). Ser Corvin or his candle tells.
+// It has to be earned each time: NEED perfect touches in a row on the great one. A wound, a missed guard or a plain one breaks the thread, and nothing counts while it rests.
+// Learned the same way, with two powers carried, once she has the Red Suture (flag pw_counter). Ser Corvin or his candle tells.
 const Counter = {
   WAIT: 10, NEED: 3, left: 0, n: 0, last: null, heard: [],
   get known() { return !!G.flags.pw_counter; },
@@ -15,16 +16,18 @@ const Counter = {
   const alive = f => f && f.isBoss && f.awake && !f.dead && !f.down && !f.ghost;
 
   Parry.heard.push((e, h) => {
-    if (!e.perfect || G.state !== 'play' || !Counter.can()) return; const foe = e.kind === 'shot' ? G.boss : e.by; if (!alive(foe)) return;
-    if (!Counter.known) {
-      if (!Powers.slot(1) || !Powers.slot(2)) return; Counter.n++; Counter.beat = 1; if (Counter.n < Counter.NEED) { Counter.say = { t: 0, n: Counter.n }; return; }
-      G.flags.pw_counter = G.flags.pw_counter_new = 1; Counter.say = null; Counter.left = 0;
-    }
-    if (Counter.left > 0) return; if (e.kind === 'shot') { const s = G.shots[G.shots.length - 1]; if (s && !s.foe && !s.pw) s.gone = true; } // it is not sent back: it is kept
+    if (G.state !== 'play' || !Counter.can()) return; const foe = e.kind === 'shot' ? G.boss : e.by; if (!alive(foe)) return; if (!e.perfect) return Counter.snap();
+    if (Counter.left > 0 || !Counter.known && !(Powers.slot(1) && Powers.slot(2))) return; Counter.n++; Counter.beat = 1; if (Counter.n < Counter.NEED) { Counter.say = { t: 0, s: Counter.n === 1 ? 'The blow stayed a moment' : 'It almost stayed' }; return; }
+    if (!Counter.known) G.flags.pw_counter = G.flags.pw_counter_new = 1; Counter.say = null; Counter.n = 0;
+    if (e.kind === 'shot') { const s = G.shots[G.shots.length - 1]; if (s && !s.foe && !s.pw) s.gone = true; } // it is not sent back: it is kept
     Counter.left = Counter.WAIT; G.shots.push(steal(h, foe, e.kind));
   });
 
   // It has its own real clock (s.c): the world is held while it is wound.
+  Counter.snap = () => { if (!Counter.n) return; Counter.n = 0; Counter.say = { t: 0, s: 'The thread broke' }; Snd.s('gazeoff'); };
+  { const H = Hero.prototype, hu = H.hurt, sp = H.sParry; H.hurt = function () { const r = hu.apply(this, arguments); if (r) Counter.snap(); return r; };
+    H.sParry = function () { const b = this.pbad; sp.apply(this, arguments); if (this.pbad !== b && this.pbad > G.time) Counter.snap(); }; } // a guard that met nothing
+
   // the blow leaves its owner, runs along a red thread and is wound with her two powers above her head
   const steal = (h, foe, kind) => {
     const b = Powers.slot(1) || Powers.slot(2), two = Powers.slot(1) && Powers.slot(2), a = Counter.form(foe, kind), A = Fusion.mat(a), P = [Fusion.mat(b), Fusion.mat(two || b)], seed = rnd(90) | 0, ox = foe.x, oy = mid(foe); let out = false;
@@ -56,7 +59,7 @@ const Counter = {
   };
 
   // ---- learning it
-  Object.defineProperty(ABILITIES, 'counter', { enumerable: false, value: ['The Stolen Blow', 'The blow of a great one, turned at the first touch, stays on the blade. Both your powers go back with it.', () => `Press ${keyName('parry')} the moment it touches you. It costs no blood, and rests ${Counter.WAIT} seconds`] });
+  Object.defineProperty(ABILITIES, 'counter', { enumerable: false, value: ['The Stolen Blow', 'The third blow of a great one stays on the blade. Both your powers go back with it.', () => `Three in a row, with ${keyName('parry')} the moment they touch you. A wound or a miss breaks the thread`] });
   let w = 0; const uw = updateWorld; updateWorld = function (dt) {
     uw(dt); const f = G.flags, h = G.hero; if (G.state === 'play' && Counter.left > 0) { Counter.left = Math.max(0, Counter.left - dt); if (!Counter.left && Counter.known && G.boss && !G.boss.dead) { Counter.beat = 1; Snd.s('ready', .5); } }
     Counter.beat = Math.max(0, (Counter.beat || 0) - dt * 1.6); if (G.ord || G.state !== 'play') return;
@@ -68,12 +71,12 @@ const Counter = {
   const da = drawAward; drawAward = function (c) { da(c); const a = G.award; if (!a || a.id !== 'counter') return; const q = ease(clamp(a.t * 1.6, 0, 1)), k = 84 * q; for (const [i, s] of [[1, -1], [2, 1]]) if (Powers.slot(i)) PowerFX.icon(c, Powers.slot(i), VW / 2 + s * (170 - k), 236, 84, q); c.save(); c.translate(VW / 2, 226); for (const [s, n] of [[1, 3], [-1, 6]]) pull(c, -150 * s, -96, 150 * s, 96, 13, 26 * s, n, q, .05, RED1, 18); c.restore(); };
 
   // ---- who tells her: Ser Corvin, and after him the candle at his post
-  const ASK = ['You have two of them sewn into that blade now. I can hear them arguing.', 'There was a drill we were never taught, only told about. When a great one strikes and you turn it at the first touch, the blow does not leave at once. It waits on the steel, like a guest.', 'Carry two powers. Turn the same great one three times, each as it touches you, before you leave the room or it does. The third time, do not let the blow go.'];
+  const ASK = ['You have two of them sewn into that blade now. I can hear them arguing.', 'There was a drill we were never taught, only told about. When a great one strikes and you turn it at the first touch, the blow does not leave at once. It waits on the steel, like a guest.', 'Carry two powers. Turn the same great one three times in a row, each as it touches you. If you bleed or your guard meets nothing, start again. The third time, do not let the blow go.'];
   const open = () => G.flags.pw_fuse && !Counter.known;
   { const t0 = NPCS.corvin.talk; NPCS.corvin.talk = f => { const L = t0(f); return G.hero.ab.parry && open() && !Parry.drill ? ASK : L; }; }
   const mt = makeThing; makeThing = function (t, x, y, data, key) {
     if (t !== 'drillpost' || !G.hero || !G.hero.ab.parry || !G.flags.boss_maelis || G.ord || !open()) return mt.apply(this, arguments);
-    return { t, x, y, data, key, age: 0, prompt: 'keep his watch', reach: 64, light: { r: 170, col: [255, 190, 120] }, use() { Snd.s('uiok'); openDialog({ name: 'Ser Corvin\'s Post', lines: ['The candle is still lit. Under it, someone has scratched the last drill into the stone, the one that was never taught.', 'Carry two powers. Turn the same great one three times, each as it touches you, before you leave the room or it does.', 'The third time, do not let the blow go.'], tablet: true }); }, update(dt) { this.age += dt; if (!open()) this.gone = true; },
+    return { t, x, y, data, key, age: 0, prompt: 'keep his watch', reach: 64, light: { r: 170, col: [255, 190, 120] }, use() { Snd.s('uiok'); openDialog({ name: 'Ser Corvin\'s Post', lines: ['The candle is still lit. Under it, someone has scratched the last drill into the stone, the one that was never taught.', 'Carry two powers. Turn the same great one three times in a row, each as it touches you. Bleed, or guard against nothing, and it starts again.', 'The third time, do not let the blow go.'], tablet: true }); }, update(dt) { this.age += dt; if (!open()) this.gone = true; },
       draw(c) { ell(c, x, y - 1, 13, 3, 'rgba(236,220,206,.9)', '#2a1c20', 1.2); poly(c, [[x - 5, y - 1], [x - 4.4, y - 13], [x + 4, y - 14], [x + 5, y - 1]], lg(c, x - 5, 0, x + 5, 0, '#fbf4ea', '#cdbdb4', '#8c7a7c'), '#1c1016', 1.4); flame(c, x, y - 14, .85, this.age); } };
   };
 
@@ -82,9 +85,9 @@ const Counter = {
   const hd = drawHUD; drawHUD = function (c, dt) {
     hd(c, dt); if (!G.hero || !Counter.can()) return; const x = 154, y = 178, b = Counter.beat || 0;
     if (Counter.known) { const k = 1 - Counter.left / Counter.WAIT, on = k >= 1; if (on) glow(c, x, y, 26 + b * 40, RED, .3 + b * .5); c.fillStyle = 'rgba(5,1,4,.92)'; c.beginPath(); c.arc(x, y, 15, 0, TAU); c.fill(); c.save(); c.translate(x, y); for (const s of [1, -1]) pull(c, -9 * s, -8, 9 * s, 8, 2.6, 3 * s, 4 + s, 1, .05, on ? RED1 : ['#1c0a10', '#4a1a24', '#2a0c14', '#5d2a34', '#6a5054'], 7); c.restore(); c.strokeStyle = 'rgba(150,132,132,.35)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 14, 0, TAU); c.stroke(); c.strokeStyle = on ? '#ff6a70' : '#b0303c'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 14, -A90, -A90 + TAU * k); c.stroke(); }
-    else if (G.hero.ab.parry && Powers.slot(1) && Powers.slot(2) && alive(G.boss)) for (let i = 0; i < Counter.NEED; i++) { const on = i < Counter.n, X0 = x - 6 + i * 13; if (on && i === Counter.n - 1) glow(c, X0, y, 16 + b * 34, RED, .3 + b * .6); c.save(); c.translate(X0, y); pull(c, 3, -11, -3, 11, on ? 3.4 : 1.8, 1, 5 + i, 1, .05, on ? RED1 : ['#1c0a10', '#4a2a30', '#2a1418', '#5d4448', '#6a5c5e'], 7); c.restore(); }
+    if (G.hero.ab.parry && (Counter.known || Powers.slot(1) && Powers.slot(2)) && !(Counter.left > 0) && alive(G.boss)) for (let i = 0; i < Counter.NEED; i++) { const on = i < Counter.n, X0 = x + (Counter.known ? 26 : -6) + i * 13; if (on && i === Counter.n - 1) glow(c, X0, y, 16 + b * 34, RED, .3 + b * .6); c.save(); c.translate(X0, y); pull(c, 3, on ? -14 : -10, -3, on ? 14 : 10, on ? 4.6 : 2, 1, 5 + i, 1, .05, on ? RED1 : ['#1c0a10', '#4a2a30', '#2a1418', '#5d4448', '#6a5c5e'], 7); c.restore(); }
     const say = Counter.say, s = Counter.show, A = (t, T) => ease(clamp(t * 6, 0, 1)) * (1 - ease(clamp((t - T + .4) / .4, 0, 1)));
-    if (say) { c.save(); c.globalAlpha = A(say.t, 1.8); Dk.caps(c, say.n === 1 ? 'The blow stayed a moment' : 'It almost stayed', VW / 2, G.boss ? 150 : VH - 58, 17, '#e8dcd6', 'center', 5); c.restore(); }
+    if (say) { c.save(); c.globalAlpha = A(say.t, 1.8); Dk.caps(c, say.s, VW / 2, G.boss ? 150 : VH - 58, 17, '#e8dcd6', 'center', 5); c.restore(); }
     if (s) { const w = 250 * easeOut(clamp(s.t * 3, 0, 1)), y = G.boss ? 132 : VH - 92; /* a great one's name stands at the bottom */ c.save(); c.globalAlpha = A(s.t, 2); c.save(); c.translate(VW / 2, y + 22); pull(c, -w, 0, w, 0, 5, 5, 4, 1, .1, RED1, 26); c.restore(); Dk.caps(c, s.name, VW / 2, y, 28, '#f6ebe5', 'center', 7); PowerFX.icon(c, s.b, VW / 2 - w - 30, y + 18, 20); if (s.two) PowerFX.icon(c, s.two, VW / 2 + w + 30, y + 18, 20); c.restore(); }
   };
 }
