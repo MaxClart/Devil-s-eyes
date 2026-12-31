@@ -5,18 +5,19 @@
 //   GLFX.add(kind, x, y, sx, sy, rot, t, T, seed, mat, power, fade)   t: 0..1 of its life, T: seconds, sx sy: half sizes
 //   GLFX.sparks({ x, y, t, n, v, a0, a1, g, size, life, mat, type, seed, drag, spread })   type 0 spark, 1 drop, 2 petal, 3 shard, 4 ember
 const GLFX = (() => {
-  const K = { slash: 0, burst: 1, ring: 2, pillar: 3, flare: 4, smoke: 5, beam: 6, orb: 7, rays: 8 }, MAX = 420, W = 1280, H = 720;
-  // four colours: the heart, the body, the depth, what is left when it dies; then style (0 flame, 1 liquid, 2 energy)
+  const K = { slash: 0, burst: 1, ring: 2, pillar: 3, flare: 4, smoke: 5, beam: 6, orb: 7, rays: 8, moon: 9, sun: 10 }, MAX = 420, W = 1280, H = 720;
+  // four colours: the heart, the body, the depth, what is left when it dies; then style (0 flame, 1 liquid, 2 energy, 3 dark: black where it is hottest, light only at its skin)
   const MAT = {
     iron: [[1, .86, .62], [.95, .5, .2], [.2, .15, .16], [.07, .06, .07], 0], blood: [[1, .72, .7], [.86, .05, .11], [.26, .005, .035], [.05, .004, .012], 1], sea: [[.92, 1, 1], [.13, .55, .74], [.02, .14, .26], [.02, .07, .11], 1],
     fire: [[1, .86, .5], [1, .27, .035], [.55, .035, .008], [.055, .03, .03], 0], gaze: [[1, .86, .95], [.95, .1, .46], [.24, .01, .17], [.05, .01, .04], 2], lilac: [[.95, .9, 1], [.5, .2, 1], [.1, .03, .34], [.03, .015, .07], 2],
     lily: [[1, .97, .94], [1, .42, .48], [.44, .03, .1], [.09, .03, .045], 2], pale: [[.95, 1, 1], [.42, .74, .82], [.08, .2, .27], [.04, .07, .09], 0], bone: [[1, .97, .88], [.86, .68, .48], [.32, .05, .06], [.07, .035, .035], 0],
+    moon: [[1, .82, .64], [1, .2, .13], [.34, .012, .035], [.05, .008, .014], 2], dark: [[.93, .9, 1], [.4, .3, .78], [.012, .006, .03], [.004, .002, .01], 3],
   }, NAMES = Object.keys(MAT);
   const VQ = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 b; layout(location=3) in vec4 d; out vec2 p; flat out vec4 B; flat out vec4 D; flat out vec2 S;
 void main(){ p=q; B=b; D=d; S=a.zw; float c=cos(b.x),s=sin(b.x); vec2 o=q*a.zw; o=vec2(o.x*c-o.y*s,o.x*s+o.y*c)+a.xy; gl_Position=vec4(o.x/640.-1.,1.-o.y/360.,0,1); }`;
   const FQ = `#version 300 es
-precision highp float; in vec2 p; flat in vec4 B; flat in vec4 D; flat in vec2 S; out vec4 o; uniform sampler2D N; uniform vec3 M[36]; uniform float ST[9];
+precision highp float; in vec2 p; flat in vec4 B; flat in vec4 D; flat in vec2 S; out vec4 o; uniform sampler2D N; uniform vec3 M[44]; uniform float ST[11];
 float n1(vec2 u){ return texture(N,u).r; } vec4 n4(vec2 u){ return texture(N,u); }
 float fb(vec2 u){ return n1(u)*.52+n1(u*2.03+.37)*.27+n1(u*4.1+.71)*.14+n1(u*8.3+.13)*.07; }
 float ss(float a,float b,float x){ return smoothstep(a,b,x); }
@@ -30,26 +31,33 @@ void main(){ float t=B.y,T=B.z,sd=B.w; int k=int(D.x+.5),m=int(D.y+.5); vec3 C0=
  else if(k==1){ // explosion: a front that slows down, hot inside, cooling to smoke
   float r=length(p),a=atan(p.y,p.x); float F=.16+.72*(1.-pow(1.-min(t*1.25,1.),3.2)); vec2 u=p/(F+.12); vec2 wv=(n4(u*.34+off).rg-.5); float n=fb(u*.42+wv*.55+off-u*T*.05),n2=fb(vec2(a*.4775,r*.22-T*.28)+off);
   float lob=n1(vec2(a*.4775,sd*.13))*.55+n1(vec2(a*1.432,sd*.31))*.45; float rim=F*(.5+.85*lob); float d=(rim-r)/(F*.55); float x=clamp(d+(n-.5)*1.5+.15,0.,1.); float hollow=ss(.1,1.,t)*1.25; x*=ss(hollow-.55,hollow+.1,r/max(rim,.01)+n*.6+.0001); 
-  float cool=pow(1.-t,1.5); den=ss(.12,.42,x)*(1.-ss(.55,1.,t+(1.-n)*.35)); heat=ss(.18,.95,x)*(cool*1.25)*(.45+n2*1.1); edge=ss(.1,.22,x)*(1.-ss(.22,.42,x))*.5*cool; heat+=edge*.6; float fl=exp(-t*15.); add=C0*fl*exp(-r*r*26.)*1.6+C1*fl*exp(-r*4.2)*.6; float g=1.-ss(.86,1.,r); den*=g; heat*=g; add*=g; }
+  float cool=pow(1.-t,1.5); den=ss(.12,.42,x)*(1.-ss(.55,1.,t+(1.-n)*.35)); heat=ss(.18,.95,x)*(cool*1.25)*(.45+n2*1.1); edge=ss(.1,.22,x)*(1.-ss(.22,.42,x))*.5*cool; heat+=edge*.6; float fl=exp(-t*15.); add=C0*fl*exp(-r*r*26.)*1.6+C1*fl*exp(-r*4.2)*.6; if(st>2.5) add=(C0*exp(-pow((r-F*.93)/.02,2.))*1.5+C1*exp(-abs(r-F*.93)*11.)*.7)*pow(1.-t,1.6); float g=1.-ss(.86,1.,r); den*=g; heat*=g; add*=g; }
  else if(k==2){ // shockwave
   float r=length(p),F=.1+.84*(1.-pow(1.-t,3.)); float a=atan(p.y,p.x),n=n1(vec2(a*.955,sd*.2+T*.12)); float gap=ss(.3,.62,n1(vec2(a*.4775,sd*.37))+.3*(1.-t)); float w=mix(.042,.006,ss(0.,.7,t))*(.4+1.2*n); float d=(r-F); float ln=exp(-pow(d/w,2.)),in_=exp(-max(-d,0.)*mix(9.,20.,t))*step(d,0.); float f=pow(1.-t,1.4); add=(C0*ln*1.1+C1*(ln*.8+in_*.3))*f*gap*(1.-ss(.95,1.,r)); }
  else if(k==3){ // pillar: seven tongues of it, each one sharp, rising faster than the eye
   float y=p.y*-.5+.5,x=p.x; float up=1.-pow(1.-min(t*4.2,1.),3.); float n=fb(vec2(x*.33,y*.36-T*.85)+off),n2=n1(vec2(x*1.1,y*.5-T*1.6)+off.yx); float best=0.; for(int i=0;i<7;i++){ float j=float(i)-3.; float hh=n1(vec2(float(i)*.137+sd*.07,sd*.19)); float h=(1.-.2*abs(j))*(.62+.55*hh)*up*.92; float ky=y/max(h,.001); float cx=j*(.075+.1*ky*ky)+(n-.5)*.34*ky+sin(ky*3.+float(i)+T*5.)*.018; float w=(.15-.013*abs(j))*pow(max(1.-ky,0.),.82)*(1.+.25*(n2-.5)); float v=1.-abs(x-cx)/max(w,.0006); best=max(best,clamp(v,0.,1.)*step(ky,1.)); }
   float die=ss(.42,1.,t); float q=best-(1.-n)*die*1.35-(1.-n2)*.28*y; den=ss(.0,.2,q); heat=ss(.05,.85,q)*(1.25-.75*y)*(1.-die*.7)*(.6+.7*n2)+ss(.0,.09,q)*(1.-ss(.09,.24,q))*.45*(1.-die); den*=(1.-ss(.55,.95,t))*ss(0.,.05,y); heat*=ss(0.,.05,y); float bs=ss(0.,.03,y)*exp(-y*7.)*exp(-x*x*7.)*(1.-ss(.2,.8,t)); add=C1*bs*.75+C0*bs*exp(-t*12.)*.7; add+=C1*exp(-abs(x)*4.5)*(1.-y)*.16*(1.-t)*up; add*=1.-ss(.8,1.,abs(x)); }
  else if(k==4){ // the flash of the blow
-  float f=exp(-t*5.5)*(1.-t); vec2 q=abs(p); float g=exp(-dot(p,p)*26.)*2.2; float s1=exp(-q.y*85.)*exp(-q.x*4.2),s2=exp(-q.x*120.)*exp(-q.y*7.); float r=length(p); add=(C0*(g*.6+s1*.9+s2*.5)+C1*(exp(-r*5.)*.42+s1*.6))*f*(1.-ss(.75,1.,r)); }
+  float f=exp(-t*5.5)*(1.-t); vec2 q=abs(p); float g=exp(-dot(p,p)*26.)*(st>2.5?.25:2.2); float s1=exp(-q.y*85.)*exp(-q.x*4.2),s2=exp(-q.x*120.)*exp(-q.y*7.); float r=length(p); add=(C0*(g*.6+s1*.9+s2*.5)+C1*(exp(-r*5.)*.42+s1*.6))*f*(1.-ss(.75,1.,r)); }
  else if(k==5){ // smoke, lit from where it was born
   float r=length(p); vec2 u=p*(.75-.25*t); vec2 wv=n4(u*.3+off+vec2(0.,T*.05)).rg-.5; float n=fb(u*.45+wv*.5+off+vec2(0.,T*.09)); float d=ss(.0,.75,(1.-r)*1.25+(n-.62)*1.7); float lit=ss(.35,.85,fb(u*.45+wv*.5+off+vec2(.02,T*.09+.045))-n+.55); sm=d*.62*ss(0.,.12,t)*pow(1.-t,1.3); vec3 c=mix(C3*.7,mix(C3,C2,.6)*1.7+.02,lit); o=vec4(c*sm+C1*sm*.35*exp(-t*6.),sm)*D.w; return; }
  else if(k==6){ // a line cut through the air
   float x=p.x*.5+.5; float n=fb(vec2(p.x*.7-T*.9,p.y*.5)+off),n2=n1(vec2(p.x*1.6-T*2.2,p.y*1.4)+off); float w=pow(max(4.*x*(1.-x),0.),.45)*(1.-.75*t); float y=p.y+(n-.5)*.22*w; float d=abs(y)/max(w,.001); float core=exp(-pow(d/.07,2.)); float body=(1.-ss(.08,.95,d+(1.-n2)*.7+t*.5)); heat=core*1.6*(1.-t*.6)+body*.75; den=body*(1.-ss(.6,1.,t)); add=C1*exp(-d*3.2)*.42*(1.-t); heat*=1.-ss(.7,1.,t); add*=ss(0.,.06,x)*(1.-ss(.94,1.,x)); }
  else if(k==7){ // a slow wheel of it around something
   float r=length(p),a=atan(p.y,p.x); float sw=a*.4775+r*.7-T*.16; float n=fb(vec2(sw,r*.5-T*.1)+off),n2=n1(vec2(sw*2.+.3,r*1.3-T*.3)); float b=exp(-pow((r-.56)/.2,2.)); float q=b*1.2-(1.-n)*.95; den=ss(.0,.3,q); heat=ss(.05,.7,q)*(.45+.7*n2); float ln=exp(-pow((r-.5-.02*n)/.012,2.)); add=C0*ln*.7*(.5+n2)+C1*exp(-abs(r-.5)*9.)*.35; float g=1.-ss(.82,1.,r); den*=g; heat*=g; add*=g; }
+ else if(k==9){ // a red moon with a slit in it, which opens
+  float R=.6,r=length(p),f=ss(0.,.14,t)*(1.-ss(.72,1.,t)); vec2 q=p/R; float in_=1.-ss(.985,1.015,r/R),n=fb(p*.42+off),n2=ss(.4,.66,n1(p*.33+off.yx)); float lt=clamp(dot(vec3(q,sqrt(max(0.,1.-dot(q,q)))),normalize(vec3(-.62,-.5,.55))),0.,1.);
+  vec3 c=mix(C2,C1,.15+.85*lt)*(.3+1.15*n)*(1.-.45*n2)+C0*pow(lt,5.)*.5*n; float o1=ss(.12,.4,t)*(1.-ss(.66,.85,t)),sl=1.-ss(.75,1.05,abs(q.x)/max(.17*o1*(1.-q.y*q.y/.6),.0008)); c=mix(c,vec3(.006,0.,.004),sl*step(abs(q.y),.77)); c+=C0*exp(-pow((r/R-1.)/.012,2.))*(.25+.75*lt); float h=exp(-max(r-R,0.)*7.)*(1.-in_)*(1.-ss(.8,1.,r)); o=vec4(c*in_+C1*h*.42,in_*.96+h*.25)*f; o.rgb*=D.z; return; }
+ else if(k==10){ // a black sun: everything near leans into it
+  float R=.44*ss(0.,.2,t)*(1.-ss(.88,1.,t))+.004,r=length(p),a=atan(p.y,p.x),d=max(r-R,0.); float f=ss(0.,.08,t)*(1.-ss(.95,1.,t)),n=n1(vec2(a*.955,sd*.3+T*.05)),n2=fb(vec2(a*.4775+log(r+.05)*.55+T*.25,r*.6+T*.5)+off); float g=1.-ss(.72,1.,r),out_=ss(R*.985,R*1.015,r);
+  vec3 c=C0*exp(-d*mix(46.,9.,n*n))*.85+C1*exp(-d*5.5)*.42+(C1*.9+C0*.5)*ss(.52,.8,n2)*exp(-d*3.2)*.8; c+=C0*exp(-pow((r-R)/.007,2.))*1.7; float bead=exp(-dot(p-R*vec2(.76,-.65),p-R*vec2(.76,-.65))*520.); c=c*max(out_,.0)+C0*bead*2.4; o=vec4(c*g,mix(1.,.62*exp(-d*3.),out_)*max(g,1.-out_))*f; o.rgb*=D.z; return; }
  else { // rays thrown out of a blow
   float r=length(p),a=atan(p.y,p.x); float n=pow(n1(vec2(a*1.91,sd*.17)),5.)*1.5+pow(n1(vec2(a*3.82,sd*.29)),8.)*2.2; float far=1.-pow(1.-min(t*2.4,1.),3.); float L=(.25+.7*n)*far; float v=ss(L,L*.2,r)*ss(far*t*.95,far*t*.95+.14,r); add=(C0*.35+C1*.8)*n*v*pow(1.-t,1.7)*ss(.05,.3,r)*(1.-ss(.7,1.,r)); }
  // what it is made of
  vec3 col; float hh=clamp(heat*.66,0.,1.7);
  if(st<.5){ col=mix(C3,C2,ss(.02,.22,hh)); col=mix(col,C1,ss(.16,.5,hh)); col=mix(col,C0,ss(.68,1.15,hh)); col*=.7+1.15*hh*hh; }
  else if(st<1.5){ vec2 e=vec2(.02,0.); vec2 u=p*.42+off+vec2(-T*.2,T*.1); float h0=fb(u),hx=fb(u+e),hy=fb(u+e.yx); vec3 nn=normalize(vec3(h0-hx,h0-hy,.05)); float sp=pow(max(dot(nn,normalize(vec3(-.4,.6,.75))),0.),14.); col=mix(C2,C1,ss(.12,.75,hh)*(.55+.6*h0)); col=mix(col,C0,ss(.72,1.15,hh)); col*=.8+1.1*hh; col+=C0*sp*.6*den; float foam=ss(.35,.0,abs(den-.45))*.5; col+=C0*foam*.35; }
+ else if(st>2.5){ float sk=ss(.02,.2,hh)*(1.-ss(.2,.62,hh)); col=mix(C3,C2,ss(.0,.2,hh))+C1*sk*.95+C0*pow(sk,3.)*.75; den=min(1.,den*1.2); }
  else { float fil=1.-abs(2.*fb(p*1.1+off+vec2(T*.12,-T*.17))-1.); fil=pow(fil,7.); col=mix(C2,C1,ss(.05,.5,hh)); col=mix(col,C0,ss(.6,1.1,hh)); col*=.65+1.1*hh*hh; col+=(C1*1.6+C0*.5)*fil*den*(.35+hh)*1.3; }
  float A=clamp(den*(st<1.5&&st>.5?.94:.8),0.,1.); o=vec4(col*A+add,A)*D.w; o.rgb*=D.z; }`;
   const VP = `#version 300 es
