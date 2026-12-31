@@ -403,3 +403,9 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Look: `cracks()` draws thin `cut`s in the body; everything pointed is in `mid(c)`, behind Auren.
 - `Guard.heard` gets { foe, dmg }. Idea 12 (her own posture) and 83 (false opening) can read `Guard.open` and `Guard.low`.
 - Test: `node tests/guard.js rules`, `PART=0/3 node tests/guard.js bosses`; film: `SEG=learn|foe|boss BOSS=maelis W=wFan node tests/guard.js film <folder>`.
+
+## What she wears: changed only at an Eye (idea 13, 2026-12-31)
+`js/wear.js`, loaded last. Relics are worn and removed only on the screen "What she wears": sit at an Eye, heavy key (K, pad Y). The satchel page only shows them and says so. Powers (N) and vows / veins (E) were already Eye-only.
+- Nothing new in saves (`relics`, `worn`). Every "you got a relic" line says `Wear.how()`.
+- Cursed charms (idea 14) and outfits (17): add one shelf to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
+- Test: `node tests/wear.js [dir for pictures]`.
