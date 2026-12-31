@@ -37,7 +37,7 @@ const PowerFX = { fire: {}, im: {} };
 
   // ---- finding and wounding
   const floorAt = PowerFX.floorAt = (x, y, deep = 700) => { let ty = Math.floor((y - 6) / T); const tx = Math.floor(x / T); for (let i = 0; i < 3 && blockedAt(x, ty * T + 4, {}); i++) ty--; if (blockedAt(x, ty * T + 4, {})) return null; for (let i = 0; i < deep / T; i++, ty++) if (blockedAt(x, (ty + 1) * T + 4, {}) || ledgeAt(tx, ty + 1)) return (ty + 1) * T; return null; };
-  const foes = () => G.foes.filter(f => !f.dead && !f.down && !f.ghost && (!f.isBoss || f.awake)), mid = f => f.y - f.h / 2;
+  const foes = () => G.foes.filter(f => !f.dead && !f.down && !f.ghost && (!f.isBoss || f.awake)), mid = f => { if (!f.headBox) return f.y - f.h / 2; const B = f.headBox(); return (B.y0 + B.y1) / 2; }; // Vael hangs above his floor: his head is what she aims at
   const aim = (h, lo, hi, ry = 330) => { let b = null, m = 1e9; for (const f of foes()) { const d = (f.x - h.x) * h.dir; if (d > lo && d < hi && Math.abs(f.y - h.y) < ry && d < m) { m = d; b = f; } } return b; };
   const nearest = (x, y, R, sight) => { let b = null, m = R; for (const f of foes()) { const d = dist(x, y, f.x, mid(f)); if (d < m && (!sight || lineClear(x, y, f.x, mid(f)))) { m = d; b = f; } } return b; };
   const box = (x, y, rx, ry = rx) => ({ x0: x - rx, x1: x + rx, y0: y - ry, y1: y + ry });
