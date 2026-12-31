@@ -52,7 +52,7 @@ class Hero {
     this.coyote = this.ground ? .09 : this.coyote - dt; if (this.ground) { this.jumps = this.ab.wings ? 1 : 0; this.adash = 1; this.air = 0; } else this.air += dt;
     const inVeil = G.gates.some(g => g.veil && this.x + 17 > g.x0 && this.x - 17 < g.x1 && this.y > g.y0 - 1 && this.y - this.h < g.y1 + 1); if (this.phase > 0 && inVeil) this.phase = Math.max(this.phase, .06); else if (this.state !== 'dodge') this.phase = 0; // never let a veil close around him
     switch (this.state) {
-      case 'move': this.sMove(dt, mx, locked); break; case 'atk': this.sAtk(dt, mx); break; case 'charge': this.sCharge(dt, mx); break; case 'dodge': this.sDodge(dt); break; case 'parry': this.sParry(dt, mx); break;
+      case 'move': this.sMove(dt, mx, locked); break; case 'atk': this.sAtk(dt, mx); break; case 'charge': this.sCharge(dt, mx); break; case 'dodge': this.sDodge(dt); break; case 'parry': this.sParry(dt, mx); break; case 'broken': this.sBroken(dt); break;
       case 'wall': this.sWall(dt, mx); break; case 'heal': this.sHeal(dt); break; case 'hurt': this.gravity(dt); this.vx *= Math.exp(-3 * dt); if (this.t > .26) this.to('move'); break;
       case 'sit': this.vx = 0; this.gravity(dt); if (this.t > .6 && (mx || In.hit.jump || In.hit.light)) this.to('move'); break;
       case 'dead': this.vx *= Math.exp(-4 * dt); if (!this.ground) this.gravity(dt * .4); break; case 'wake': this.vx = 0; if (this.t > 1.2 && In.any) { this.to('move'); } break;
@@ -168,6 +168,7 @@ class Hero {
     else if (s === 'parry') { p = this.parryPose(t); k = 58; }
     else if (s === 'duel') { p = Duel.pose(); k = 34; }
     else if (s === 'rend') { p = Guard.pose(); k = 70; }
+    else if (s === 'broken') { p = Posture.pose(this, t); k = t < .14 ? 60 : 26; }
     else if (s === 'wall') p = pose({ lean: -.06, hx: 1, sx: 16, sy: -24, sa: -1.15, sf: 1, fx: 14, fy: -26, bx: 4, by: -2, ax: -6, ay: 26, head: -.1 });
     else if (s === 'heal') p = pose({ lean: -.06, head: -.28 * Math.min(1, t * 4), hy: 1, ax: 9, ay: 7, sx: 17, sy: 20 });
     else if (s === 'sit') p = pose({ hy: 24, hx: -3, lean: .16, head: .22, fx: 20, bx: -22, by: -2, sx: 17, sy: 4, sa: -1.45, ax: -6, ay: 30 });
@@ -187,7 +188,7 @@ class Hero {
   wings(dt) {
     const s = this.state, g = G.time, t = this.t, sp = Math.abs(this.vx) / RUN; let o = .12 + Math.sin(g * 1.3) * .03, b = Math.sin(g * 1.3) * .03, k = 9, lift = 0; this.beat = Math.max(0, (this.beat || 0) - dt);
     if (s === 'atk') { o = 1; const m = this.mv; b = t < m.on[0] ? .32 : t < m.on[1] ? -.3 : .02; k = 20; lift = m.heavy ? 18 : 14; if (t > m.on[1] + .12 && this.ground) { o = .6; lift = 7; } if (this.mid === 'storm') b = Math.sin(t * 26) * .3; }
-    else if (s === 'charge') { const q = Math.min(1, t / .5); o = q; b = .35 * q + Math.sin(g * 50) * .012 * q; lift = 9 * q; } else if (s === 'dodge') { o = .02; b = -.12; k = 26; } else if (s === 'wall') { o = .55; b = .15; } else if (s === 'heal' || s === 'sit') { o = .02; b = -.05; k = 5; }
+    else if (s === 'charge') { const q = Math.min(1, t / .5); o = q; b = .35 * q + Math.sin(g * 50) * .012 * q; lift = 9 * q; } else if (s === 'dodge') { o = .02; b = -.12; k = 26; } else if (s === 'wall') { o = .55; b = .15; } else if (s === 'heal' || s === 'sit' || s === 'broken' && t > .16) { o = .02; b = -.05; k = 5; }
     else if (s === 'hurt') { o = .8; b = .25; k = 22; } else if (s === 'dead') { o = .2; b = -.22; k = 3; } else if (s === 'wake') { o = 0; b = -.15; }
     else if (!this.ground) { const q = clamp(this.vy / 600, -1, 1); o = q < 0 ? .72 : .75 + q * .25; b = q < 0 ? -.1 + q * .2 : .1 + q * .22 + Math.sin(g * 15) * .05; k = 13; if (this.wingT > 0) { o = 1; b = Math.cos((.5 - this.wingT) * 13) * .55; k = 30; } else if (this.beat > 0) { b = this.beat > .2 ? .3 : -.42; k = 24; } }
     else if (sp > .15) { o = .16 + sp * .2; b = -.04 + Math.sin(this.run * TAU * 2) * .06; }

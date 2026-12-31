@@ -34,9 +34,9 @@ const Court = {
 
   // ---- nothing counts: what she was when she came down is kept, and given back when she climbs out
   const HK = ['hp', 'blood', 'tears', 'maxhp', 'maxblood', 'weapon'], copy = o => JSON.parse(JSON.stringify(o));
-  Court.keep = function () { const h = G.hero, s = this.snap = { h, flags: copy(G.flags), v: {}, relics: copy(h.relics), worn: copy(h.worn), ab: copy(h.ab), duel: Duel.rest, pact: Pact.rest, inj: Injuries.wait, light: h.pw_light || 0, stain: G.stain }; for (const k of HK) s.v[k] = h[k]; };
+  Court.keep = function () { const h = G.hero, s = this.snap = { h, flags: copy(G.flags), v: {}, relics: copy(h.relics), worn: copy(h.worn), ab: copy(h.ab), duel: Duel.rest, pact: Pact.rest, inj: Injuries.wait, light: h.pw_light || 0, stain: G.stain, posture: Posture.v, cursed: { ...Cursed.S, glass: Cursed.S.glass && { ...Cursed.S.glass } } }; for (const k of HK) s.v[k] = h[k]; };
   Court.put = function (s) { const f = copy(s.flags), h = s.h; for (const k in G.flags) if (/^tc_/.test(k)) f[k] = copy(G.flags[k]); G.flags = f; Object.assign(h, s.v); h.relics = copy(s.relics); h.worn = copy(s.worn); h.ab = copy(s.ab); G.stain = s.stain; };
-  Court.give = function () { const s = this.snap; this.snap = null; if (!s || s.h !== G.hero) return; this.put(s); Duel.rest = s.duel; Pact.rest = s.pact; Injuries.wait = s.inj; s.h.pw_light = s.light; s.h.rip = 0; Parry.last = null; };
+  Court.give = function () { const s = this.snap; this.snap = null; if (!s || s.h !== G.hero) return; this.put(s); Duel.rest = s.duel; Pact.rest = s.pact; Injuries.wait = s.inj; Posture.whole(); Posture.v = s.posture; Cursed.S = s.cursed; s.h.pw_light = s.light; s.h.rip = 0; Parry.last = null; };
   // a save made down there holds what she was before
   const sw = Save.write; Save.write = function () {
     const s = Court.snap; if (!s || s.h !== G.hero) return sw.apply(this, arguments);

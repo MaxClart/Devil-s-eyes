@@ -1,0 +1,38 @@
+'use strict';
+// Her posture (idea 12). node tests/posture.js rules     SEG=boss|foe node tests/posture.js film <folder>   (in the cloud: CHROME=/opt/pw-browsers/chromium FLAGS=--no-sandbox)
+const fs = require('fs'), path = require('path'), { launch } = require('./cdp.js');
+const HELP = fs.readFileSync(path.join(__dirname, 'duel.js'), 'utf8').match(/await q\(`(window\.MANUAL=1;[\s\S]*?)`\);/)[1].replace('G.opts.music=0;', 'G.opts.music=0;window.JUMP=0;'), GREAT = fs.readFileSync(path.join(__dirname, 'guard.js'), 'utf8').match(/await q\(`(window\.KFL=[\s\S]*?)`\);/)[1];
+(async () => {
+  const part = process.argv[2] || 'rules', b = await launch({ w: 1280, h: 720 }); let bad = 0; const q = e => b.eval(e), ok = (c, s, v) => { console.log((c ? 'ok    ' : 'FAIL  ') + s + (c && !process.env.V ? '' : '  ' + JSON.stringify(v))); if (!c) bad++; };
+  try {
+    await b.sleep(1200); await q(HELP); await q(GREAT); await q(`window.P=Posture;window.r2=x=>+x.toFixed(2);KFL.toldPosture=1;1`);
+    if (part === 'rules') {
+      let r = await q(`(()=>{const o={},h=()=>G.hero;let f=great('osmund');P.whole();o.boss=[];for(let i=0;i<3;i++){touch(f,1);o.boss.push(r2(P.v),h().state);if(i<2)step(20)}o.hp=h().hp;
+setup('v1',60,25,KFL);f=foe(100,9);step(2);P.whole();o.foe=[];for(let i=0;i<4;i++){touch(f,1);o.foe.push(h().state);if(i<3)step(20)}
+step(40);P.whole();h().to('move');P.v=.3;touch(f,0);o.perfect=r2(P.v);step(40);P.v=.3;P.rest=0;step(60);o.mend=r2(P.v);P.whole();h().to('move');step(1,[key1('parry')]);step(40);o.miss=[r2(P.v),h().pbad>G.time];
+P.v=.1;h().to('move');h().inv=0;h().pbad=0;h().hp=8;h().hurt(1,-1,{});o.wound=[r2(P.v),h().state];return o})()`);
+      ok(r.boss.join() === '0.6,parry,0.2,parry,0,broken' && r.hp === 8 && r.foe.join() === 'parry,parry,parry,broken', 'three late guards against a great one break her, four against a common foe, and none of them wounds', r);
+      ok(r.perfect >= .8 && r.perfect < .84 && r.mend > .5 && r.mend < .54 && r.miss[0] === 1 && r.miss[1] && r.wound.join() === '0.1,hurt', 'a perfect one gives half back, rest mends it; a missed guard and a wound cost no posture', r);
+      r = await q(`(()=>{const o={},brk=()=>{setup('v1',60,25,KFL);const f=foe(100,9);step(2);P.v=.1;touch(f,1);return f},h=()=>G.hero;const f0=brk();while(G.hitstop>0)step(1);const x=h().x;o.keys=[];for(const k of ['parry','dodge','jump','light','heavy','special','power','heal']){step(3,[key1(k)]);step(2);o.keys.push(h().state)}let n=0;while(h().state==='broken'&&n++<200)step(1);o.long=r2((40+n)/60);o.after=[h().state,P.v,wall()];step(2);step(1,[key1('dodge')]);step(1);o.free=h().state;
+let f=brk();step(30);h().hp=8;h().hurt(1,-1,{blade:f,key:'z'});o.hit=[h().hp,h().state,P.v];h().hurt(1,-1,{blade:f,key:'zz'});o.twice=h().hp;f=brk();o.same=(h().hurt(1,-1,{blade:f,key:h().turned.key}),h().state);brk();step(10);loadRoom('b6');o.door=[h().state,P.v];
+setup('v1',60,25,{...KFL,toldPosture:0});f=foe(100,9);step(2);P.whole();touch(f,1);o.told=[G.flags.toldPosture,G.toasts.length];P.whole();h().to('move');Parry.drill={f:{},n:0,t:0,room:G.room.id,x0:0,x1:1e5};touch(f,1);o.lesson=P.v;Parry.drill=null;P.v=.4;h().to('sit');o.sit=P.v;h().to('move');
+const h1=setup('v1',60,25,KFL);h1.ab.parry=0;o.none=P.on(h1);o.air=(()=>{const f=great('osmund');h().y-=160;h().ground=false;h().vy=0;P.v=.1;h().inv=0;h().pbad=0;h().to('parry');h().t=.15;h().dir=sgn(f.x-h().x);h().hurt(1,-h().dir,{blade:f,key:'a'});const s=h().state;step(110);return[s,h().state,h().ground]})();step(60);o.left=G.shots.filter(s=>/chip|crush|steady/.test(s.pw)).map(s=>[s.pw,r2(s.c),r2(s.t)].join());h().ab.parry=0;o.say=NPCS.corvin.talk({corvin1:1}).filter(l=>/^Late will/.test(l)).length;return o})()`);
+      ok(r.keys.every(s => s === 'broken') && r.long > .95 && r.long < 1.06 && r.after.join() === 'move,1,0' && r.free === 'dodge', 'broken: one second in which no key answers, then whole again and free', r);
+      ok(r.hit.join() === '7,hurt,1' && r.twice === 7 && r.same === 'broken' && r.door.join() === 'move,1' && r.told[0] === 1 && r.told[1] > 0 && r.lesson === 1 && r.sit === 1 && r.none === false && r.air.join() === 'broken,move,true' && !r.left.length && r.say === 1, 'a blow finds her once and ends it; the turned blow does not; door, Eye, lesson, air', r);
+      r = await q(`(()=>{const h=setup('m3',60,25,KFL);P.v=.7;P.rest=9;loadRoom(Court.ROOM);step(2);P.v=.1;loadRoom('m3');return [r2(P.v),Court.snap]})()`);
+      ok(r[0] === .7 && !r[1], 'the training room gives her posture back as it was', r);
+    } else { // the fight is played by keys: late guards on purpose, then a clean one
+      const out = process.argv[3] || '/tmp/posture', seg = process.env.SEG || 'boss', S = +process.env.SKIP || 1, lates = process.env.PLAN || (seg === 'boss' ? 'LLLWP' : 'LLPLP'); fs.mkdirSync(out, { recursive: true }); let k = 0;
+      await q(`(async()=>{window.NO_PAINT=0;await Promise.race([Promise.all(PaintedBG.ready),new Promise(r=>setTimeout(r,20000))]);return 1})()`);
+      if (seg === 'boss') await q(`(()=>{const f=window.F=great('${process.env.BOSS || 'osmund'}',{},170);f.hp=f.max=2000;f.brain=function*(){while(1){f.m='idle';const B=G.hero.state==='broken';let e=0;while(e<(B?.04:.3)||Math.abs(f.hd)>190&&e<2){e+=yield;f.face();f.vx=Math.abs(f.hd)>170?f.dir*170:0}f.tell(30,-110);yield*f.mode('${process.env.W || 'wSweep'}',B?.3:.5);f.vx=f.dir*160;let n=0;yield*f.mode('${process.env.M || 'sweep'}',.2,()=>{if(Math.abs(f.hd)<130)f.vx=0;if(!n)f.strike([0,-150,250,0]);n=1});f.vx=0;yield*f.mode('rest',.25)}};f.ai=f.brain();return 1})()`);
+      else await q(`(()=>{const h=setup('b1',88,19,KFL);window.F=foe(200,.7,{},'knight');F.hp=F.max=900;F.brain=function*(){while(1){F.m='walk';while(Math.abs(F.hd)>112){yield;F.face();F.vx=F.dir*150}F.vx=0;F.face();F.tell(20,-112);yield*F.mode('wind',.5);let n=0;yield*F.mode('atk',.17,()=>{if(!n)F.strike([0,-112,130,-4]);n=1});yield*F.mode('rest',.35)}};F.ai=F.brain();return 1})()`);
+      // the guard is raised so that the blow meets it late (L), at the first touch (P), or not at all (W)
+      await q(`P.whole();window.PLAN='${lates}';window.PI_=0;window.LAST=0;window.bot=()=>{const f=F,h=G.hero;if(!f||f.dead)return[];const w=/^w(?!alk)/.test(f.m),L=PLAN[PI_]||'P',left=w?(1-f.q)*(h.state==='broken'?.3:.5):9;if(!w&&LAST){LAST=0;PI_++}if(!w||LAST||h.state!=='move')return[];h.dir=sgn(f.x-h.x);if(L==='W'){if(left<.04)LAST=1;return[]}if(left<(L==='L'?.12:.045)){LAST=1;return[key1('parry')]}return[]};1`);
+      const warm = () => q(`(()=>{const F0=G.foes.map(f=>[f,f.update]);for(const [f] of F0)f.update=()=>{};for(let i=0;i<16;i++){step(1);draw(1/60);G.banner=G.bossCard=null}for(const [f] of F0)delete f.update;G.toasts=[];return 1})()`); await warm(); await b.sleep(900); await warm();
+      await q(`for(let i=0;i<${+process.env.FROM||0};i++){step(2,bot())}1`);console.log('wall', await q('[wall(),G.hero.dir,F.dir,sgn(F.x-G.hero.x)]')); const log = [];
+      for (let i = 0; i < (+process.env.N || 150); i++) { const s = await q(`G.banner=G.bossCard=null;step(1,bot());step(1,bot());G.banner=G.bossCard=null;${k % S ? 0 : 'draw(1/30)'};[G.hero.state,Math.round(P.v*100),G.hero.hp,wall()].join()`); if (s !== log[log.length - 1]) log.push(s); if (k++ % S === 0) await b.shot(`${out}/${String(k - 1).padStart(4, '0')}.jpg`); }
+      console.log(seg, k, log.filter((s, i) => i === 0 || s.split(',')[0] !== log[i - 1].split(',')[0]).join(' | '), await q('GLFX.on'));
+    }
+    ok(!b.errors.length, 'no script errors', b.errors.slice(0, 3));
+  } catch (e) { console.log('FAIL  ', e.message); bad = 1; } finally { await b.close(); process.exit(bad ? 1 : 0); }
+})();
