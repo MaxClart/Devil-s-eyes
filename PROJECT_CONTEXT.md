@@ -407,5 +407,14 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 ## What she wears: changed only at an Eye (idea 13, 2026-12-31)
 `js/wear.js`, loaded last. Relics are worn and removed only on the screen "What she wears": sit at an Eye, heavy key (K, pad Y). The satchel page only shows them and says so. Powers (N) and vows / veins (E) were already Eye-only.
 - Nothing new in saves (`relics`, `worn`). Every "you got a relic" line says `Wear.how()`.
-- Cursed charms (idea 14) and outfits (17): add one shelf to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
+- Outfits (17): add one shelf (as the cursed charms did) to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
 - Test: `node tests/wear.js [dir for pictures]`.
+
+## Cursed charms (idea 14, 2026-12-31)
+`js/cursed.js`, loaded last, after wear.js; pictures in `art/cursed`. Seven charms (`CURSED`), each with a gift, a curse, a way to master it, an element (same words as `POWERS[id].elem`): lullaby iron, vow thorn, hourglass tide, candle fire, tithe light, shadow gaze, loan lily.
+- Saved in `flags.cursed` = { own, worn, fed }, kept in a new journey; absent from old saves. Two hooks (`Cursed.MAX`), second shelf of "What she wears"; once hung, a charm lets go only after ten deaths (`FEED`). None in ordeals.
+- Obtained: after Osmund, one nailed box each (`CURSED[id].at`: xb2, xt4, xd15, xe4, xv3, xs12, xy24). The box LENDS its charm for a trial (`Cursed.trial`): do its mastery `need` times while two foes at a time keep coming, and lose fewer than 4 / 2 / 1 lives (Story / Nightmare / Devil). The shelf says where the missing ones are.
+- To read (ideas 15, 16, 19): `Cursed.worn`, `has(id)`, `elems`, `MAX` (raise it for 16), `heard` / `last` { id, what: 'turn' | 'master' | 'curse' }. What a fight changes is in `Cursed.S`, never saved.
+- Hooks: `sweep` (landed blows), `dmgFor`, `Foe.hurt` / `die`, `Hero.hurt` (outermost: her lives are raised by 100 during the call when the glass or the loan takes the wound, so nothing inner sees a death), `sHeal`, `tryDodge`.
+- `Wear.shelves` entries may now have show, have, stop, changed, detail (see the top of wear.js); idea 17 can use them.
+- Test: `node tests/cursed.js rules`, `trials`, `PART=0/3 ... bosses`.
