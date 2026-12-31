@@ -353,3 +353,10 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Rules. Moon: common foes 15% faster, take 25% less, twice the tears; great ones 6% faster. Eclipse: common foes see at 55% of their reach and only in front, forget her after 4 s, a blow they did not see coming is doubled (never on great ones); the world is dark, a foe lights up when it strikes. Rain: +3 blood a second (1.2 against a great one), common foes left alone 2.5 s heal 6% a second, mending costs 50 instead of 33.
 - Look: hooks `G.skyBack`, `skyFog`, `skyWorld`, `skyLamp`, `skyFront` in `drawWorld` (main.js). Pictures cannot be read by the graphics card from file://, so each backdrop needs its matte. A NEW BACKDROP needs one line in `tools/skymattes.py` (place of the moon, depth of the sky) and a run; without it the moon shows over the whole picture.
 - Test: `node tests/sky.js rules|look`.
+
+## The Stitcher's Book: fusion notebook (idea 6, 2026-12-31)
+`js/codex.js`, loaded after unstable.js. A fourth pause page "Fusions" (only with `pw_book`; `TABS` grows in the `openPause` wrap, drawn and steered from `uikit.js` / `ui.js` as tab 3).
+- Obtained: after the Red Suture and one fusion, take the book from its lectern in the Baptistry (`d4`); a toast tells her once (`toldBook`).
+- The page: nine first powers (shape), for each the eight second powers x ground / air / parry: found names, sky marks, the two steps to make it again (Max asked; `steps()`, follows what she carries); counts of 216, 648 and pages.
+- Twelve torn pages (`pw_pg_<id>`, seen only with the book, places in `Codex.PAGES`): nine name the after-a-parry fusions of one power, three tell how a sky thread is learned. A missing page says where to look.
+- Test: `node tests/codex.js rules|look`.
