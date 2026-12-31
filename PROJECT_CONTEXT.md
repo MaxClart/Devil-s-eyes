@@ -376,3 +376,12 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - New in glfx: kind `eye` (the life `t` is how far it is open, the seed is where it looks, -1 to 1) and `cut` (a thin cut that stays in the air).
 - HUD: three shut stones after her lives, and the Eye's sign beside the powers (ring = rest).
 - Test: `node tests/pact.js rules|bosses|look`; film: `SEG=altar|price|foes AT=room,x,y node tests/pact.js film <folder>`.
+
+## The Locked Blades: blade duel (idea 9, 2026-12-31)
+`js/duel.js`, loaded last; state `'duel'` with its pose hook in `hero.js` and `finalplay.js`. Saved in `flags.duel`, kept in a new journey.
+- The plain Clash of `js/trial.js` (`H.clash`, wide window) stays for everyone. Once learned, a much tighter meeting (`Duel.CROSS` .04 s each side, face to face, both on the ground, foe not wounded in the last .7 s) locks the blades instead. Works on every foe whose blow goes through `Foe.strike`, great ones included, never on flying ones.
+- The duel, about 2 s: the world stops (each foe gets an empty `update` until `Duel.release`), the foe leans all the time, four beats close on a diamond. Light or heavy at the beat pushes (.075 s, sharp .035 s), any other press slips, so mashing loses. Three good beats out of four win.
+- Won: foe thrown back and stunned 1.15 s; a great one is only pushed and loses 22% of its poise; four sharp beats give a Riposte. Lost: she is thrown back and loses 15 blood, never a life. Rest 8 s (14 after a great one), an Eye clears it.
+- Learned on the Warden's Walk (`b6`), at two swords locked together, once Osmund is dead: three duels won in a row against a shade; a lost one starts again from zero.
+- `Duel.heard` callbacks get { won, sharp, foe }. The camera comes closer while they push (off with screen shake).
+- Test: `node tests/duel.js rules|bosses`; film: `SEG=learn|foe|lose|boss node tests/duel.js film <folder>`.

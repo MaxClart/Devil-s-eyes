@@ -166,6 +166,7 @@ class Hero {
     else if (s === 'charge') { const q = Math.min(1, t / .5), j = Math.sin(g * 60) * q * .7; p = pose({ lean: -.24 * q, hx: -8 * q + j, hy: 9 * q, sx: -15 * q, sy: 4, sa: -3.25, sf: 1, two: 1, fx: 14 + 8 * q, bx: -14 - 10 * q, head: .14 }); if (!this.ground) { p.fy = -14; p.by = -20; } k = 20; }
     else if (s === 'dodge') { p = pose({ lean: .92, hx: 2, hy: 15, head: -.5, fx: 27, fy: this.ground ? 0 : -14, bx: -38, by: this.ground ? -3 : -20, sx: -15, sy: 20, sa: 2.95, sf: 1, two: 0, ax: 12, ay: 24 }); k = 34; }
     else if (s === 'parry') { p = this.parryPose(t); k = 58; }
+    else if (s === 'duel') { p = Duel.pose(); k = 34; }
     else if (s === 'wall') p = pose({ lean: -.06, hx: 1, sx: 16, sy: -24, sa: -1.15, sf: 1, fx: 14, fy: -26, bx: 4, by: -2, ax: -6, ay: 26, head: -.1 });
     else if (s === 'heal') p = pose({ lean: -.06, head: -.28 * Math.min(1, t * 4), hy: 1, ax: 9, ay: 7, sx: 17, sy: 20 });
     else if (s === 'sit') p = pose({ hy: 24, hx: -3, lean: .16, head: .22, fx: 20, bx: -22, by: -2, sx: 17, sy: 4, sa: -1.45, ax: -6, ay: 30 });
