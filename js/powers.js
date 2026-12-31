@@ -30,12 +30,12 @@ const Powers = {
   H.tryPower = function () {
     if (In.buf.power === undefined) return false; const id = In.down.up && Powers.slot(2) || Powers.slot(1) || Powers.slot(2); if (!In.take('power') || !id) return false; const P = POWERS[id];
     if (this.blood < P.cost) { Snd.s('gazeoff'); FX.text(this.x, this.y - 120, 'not enough blood', '#d88', 16); return false; }
-    this.attack('cast'); this.thrown = false; this.pwq = id; return true; // the blood is paid when it leaves her hand
+    this.attack('cast'); this.thrown = false; this.pwq = id; this.pwlag = Fusion.ready() ? .27 : 0; return true; // the blood is paid when it leaves her hand
   };
-  const at = H.attack; H.attack = function (id) { this.pwq = null; return at.apply(this, arguments); };
+  const at = H.attack; H.attack = function (id) { this.pwq = this.pwz = null; this.pwlag = 0; return at.apply(this, arguments); };
   const mc = makeCrescent; makeCrescent = function (h) {
-    const id = h.pwq; if (!id) return mc(h); h.pwq = null; const s = PowerFX.fire[id](h); if (!s) { Snd.s('gazeoff'); FX.text(h.x, h.y - 120, 'no ground for it here', '#d88', 16); return { t: 0, life: 0, x: h.x, y: h.y, up() { }, draw() { } }; }
-    h.blood -= POWERS[id].cost; const e = Powers.last = { id, t: G.play, air: !h.ground, slot: Powers.slot(1) === id ? 1 : 2, order: [Powers.slot(1), Powers.slot(2)], after: Parry.last && G.play - Parry.last.t < 1.2 ? Parry.last : null }; for (const fn of Powers.heard) fn(e); return s;
+    const id = h.pwq, two = h.pwz; if (!id) return mc(h); h.pwq = h.pwz = null; const after = Parry.last && G.time - Parry.last.t < 1.6 ? Parry.last : null, s = two ? Fusion.fire(h, id, two, after) : PowerFX.fire[id](h); if (!s) { Snd.s('gazeoff'); FX.text(h.x, h.y - 120, 'no ground for it here', '#d88', 16); return { t: 0, life: 0, x: h.x, y: h.y, up() { }, draw() { } }; }
+    h.blood -= two ? Fusion.cost(id, two) : POWERS[id].cost; const e = Powers.last = { id, t: G.play, air: !h.ground, with: two || null, slot: Powers.slot(1) === id ? 1 : 2, order: [Powers.slot(1), Powers.slot(2)], after }; for (const fn of Powers.heard) fn(e); return s;
   };
 
   // ---- what they leave on a foe: held in place, slowed, or seen
