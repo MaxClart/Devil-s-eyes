@@ -6,11 +6,11 @@ const POWERS = {
   osmund: { name: 'Curfew Bell', flag: 'boss_osmund', from: 'Osmund', cost: 40, form: 'fall', move: 'drop', elem: 'iron', trait: 'slow', text: 'A bell falls on the nearest foe ahead. Its toll runs along the ground, and those it reaches grow slow.' },
   maelis: { name: 'Bridal Thorns', flag: 'boss_maelis', from: 'Maelis', cost: 35, form: 'wave', move: 'ground', elem: 'thorn', trait: 'root', text: 'Briars tear up through the floor, one after the other, and hold what they catch.' },
   thalassa: { name: 'Held Note', flag: 'boss_thalassa', from: 'Thalassa', cost: 35, form: 'ring', move: 'spread', elem: 'tide', trait: 'push', text: 'One drowned note, in every direction. It throws foes back and puts out what they have thrown.' },
-  vulcar: { name: 'Forge Heart', flag: 'boss_vulcar', from: 'Vulcar', cost: 40, form: 'slam', move: 'swing', elem: 'fire', trait: 'burn', text: 'His hammer comes down in front of her, and three fires climb out of the floor behind it.' },
+  vulcar: { name: 'Forge Heart', flag: 'boss_vulcar', from: 'Vulcar', cost: 40, form: 'blade', move: 'cross', elem: 'fire', trait: 'burn', text: 'Her scythe goes white in the heat of his forge and throws a blade of fire taller than any knight. The floor burns where it has passed.' },
   unborn: { name: 'The Open Lid', flag: 'boss_unborn', from: 'The Unborn', cost: 45, form: 'eye', move: 'hover', elem: 'gaze', trait: 'mark', text: 'An eye opens above her and stares one foe to death. What it looks at is easier to wound.' },
   ysolde: { name: 'Twelfth Stroke', flag: 'boss_ysolde', from: 'Ysolde', cost: 40, form: 'dash', move: 'through', elem: 'time', trait: 'echo', text: 'She is already on the other side. The wounds arrive when the hour does.' },
   angel: { name: 'Farewell Lilies', flag: 'boss_angel', from: 'The Angel of Lycoris', cost: 35, form: 'swarm', move: 'seek', elem: 'lily', trait: 'seek', text: 'A flower opens behind her. Its petals find whoever is near.' },
-  lantern: { name: 'Borrowed Lantern', flag: 'boss_lantern', from: 'The Lantern Monk', cost: 40, form: 'orbit', move: 'circle', elem: 'light', trait: 'guard', text: 'His lantern walks around her. It strikes what it touches, stops three things thrown at her, then breaks.' },
+  lantern: { name: 'Borrowed Lantern', flag: 'boss_lantern', from: 'The Lantern Monk', cost: 40, form: 'orbit', move: 'circle', elem: 'light', trait: 'guard', text: 'For fifteen seconds his lantern walks around her. In its light she runs faster, strikes a quarter harder and her blood comes back. Now and then it stops a thing thrown at her.' },
   devil: { name: 'The Watchman\'s Hand', flag: 'devil_slain', from: 'Vael', cost: 50, form: 'grasp', move: 'rise', elem: 'bone', trait: 'hold', text: 'A hand as large as a house closes on the nearest foe ahead, and closes again.' },
 };
 const Powers = {
@@ -41,7 +41,9 @@ const Powers = {
   // ---- what they leave on a foe: held in place, slowed, or seen
   const FP = Foe.prototype, up = FP.update, hu = FP.hurt;
   FP.update = function (dt) { if (!(this.pw_root > 0 || this.pw_slow > 0 || this.pw_mark > 0)) return up.call(this, dt); const x = this.x, held = this.pw_root > 0 && !this.isBoss, slow = this.pw_slow > 0; for (const k of ['pw_root', 'pw_slow', 'pw_mark']) this[k] = Math.max(0, (this[k] || 0) - dt); up.call(this, slow ? dt * (this.isBoss ? .85 : .5) : dt); if (held && !this.dead) { this.x = x; this.vx = 0; } if (slow && Math.random() < dt * 7) FX.add({ k: 'dust', x: this.x + rnd(-this.w / 2, this.w / 2), y: this.y - 4, vx: 0, vy: -20, life: .6, s: 4, col: [96, 84, 88] }); };
-  FP.hurt = function (d, dir, o) { return hu.call(this, this.pw_mark > 0 ? d * 1.15 : d, dir, o); };
+  FP.hurt = function (d, dir, o) { if (G.hero && G.hero.pw_light > 0) FX.burst(this.x, this.y - (this.h || 80) * .55, 9, [200, 234, 240], 300); return hu.call(this, d * (this.pw_mark > 0 ? 1.15 : 1) * (G.hero && G.hero.pw_light > 0 ? 1.25 : 1), dir, o); };
+  // in the lantern's light: quicker feet and blood that returns
+  const hup = H.update; H.update = function (dt) { if (!(this.pw_light > 0)) return hup.call(this, dt); this.pw_light -= dt; if (this.state !== 'dead') this.blood = Math.min(this.maxblood, this.blood + 1.6 * dt); const x = this.x, st = this.state; const r = hup.call(this, dt), dx = this.x - x; if (st === 'move' && this.state === 'move' && Math.abs(dx) > .01 && Math.abs(dx) < 14) moveBody(this, dx * .15, 0); return r; };
 
   // ---- taking them. The great one falls, its own gift comes first, then this
   let wait = 0; const uw = updateWorld; updateWorld = function (dt) {
@@ -85,7 +87,7 @@ const Powers = {
   // ---- the two she carries, under her blood
   const hd = drawHUD; drawHUD = function (c, dt) {
     hd(c, dt); const h = G.hero, own = Powers.own.length; if (!own) return;
-    [1, 2].forEach(n => { const id = Powers.slot(n); if (!id) return; const x = n === 1 ? 60 : 112, y = n === 1 ? 182 : 178, r = n === 1 ? 23 : 18, ok = h.blood >= POWERS[id].cost; c.fillStyle = 'rgba(5,1,4,.92)'; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.fill(); if (ok && n === 1) glow(c, x, y, r * 2, RED, .22); PowerFX.icon(c, id, x, y, r, ok ? 1 : .34); c.strokeStyle = ok ? 'rgba(214,40,56,.75)' : 'rgba(150,132,132,.35)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 3, 0, TAU); c.stroke(); });
+    [1, 2].forEach(n => { const id = Powers.slot(n); if (!id) return; const x = n === 1 ? 60 : 112, y = n === 1 ? 182 : 178, r = n === 1 ? 23 : 18, ok = h.blood >= POWERS[id].cost; c.fillStyle = 'rgba(5,1,4,.92)'; c.beginPath(); c.arc(x, y, r + 4, 0, TAU); c.fill(); if (ok && n === 1) glow(c, x, y, r * 2, RED, .22); PowerFX.icon(c, id, x, y, r, ok ? 1 : .34); c.strokeStyle = ok ? 'rgba(214,40,56,.75)' : 'rgba(150,132,132,.35)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 3, 0, TAU); c.stroke(); if (id === 'lantern' && h.pw_light > 0) { glow(c, x, y, r * 2, [150, 205, 220], .2); c.strokeStyle = '#e6f3f1'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r + 5, -PI / 2, -PI / 2 + TAU * clamp(h.pw_left || 0, 0, 1)); c.stroke(); } });
     if (h.state === 'sit' && h.t > .5 && !G.ord && G.state === 'play' && G.things.some(o => o.t === 'shrine' && Math.abs(o.x - h.x) < 90)) { Dk.hex(c, VW / 2, VH - 106, 330, 38, 0, 14); c.fillStyle = 'rgba(8,2,6,.88)'; c.fill(); text(c, keyName('power'), VW / 2 - 118, VH - 100, 18, '#ff9a92', 'center', { b: 1 }); text(c, 'choose two powers', VW / 2 + 14, VH - 100, 18, '#f0e4e0', 'center'); }
   };
 }
