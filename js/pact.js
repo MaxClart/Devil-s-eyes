@@ -2,25 +2,27 @@
 // ---------- THE PACT WITH THE EYE (idea 8): three of her lives, for ever, against a forbidden power ----------
 // Loaded last. Obtained in the Lidless Womb (s3), once the Unborn is dead: what it left behind is shut, and opens only for someone with one life left.
 // G.flags.pact_ok = it has seen her fight on one life; G.flags.pact = lives given. Nothing gives them back: not an Eye, not a new journey.
-// The power, the Lidless Hour (down + power key): the Eye opens over the world, small foes and thrown things stop, great ones crawl; her blows leave
-// their mark and wound nobody, until it shuts and they all fall at once.
+// The power, the Lidless Hour (down + power key): the Eye opens over the world, foes and thrown things stop; her blows leave
+// their mark and wound nobody, until it shuts and they all fall at once. Never in a boss fight (Max, 2026-12-31: too strong).
 const Pact = {
-  LIVES: 3, LEFT: 3, COST: 60, LIFE: 5.5, WAIT: 45, AT: ['s3', 16, 17], CAP: .18, rest: 0, open: null, trial: null, fall: [],
+  LIVES: 3, LEFT: 3, COST: 60, LIFE: 5.5, WAIT: 45, AT: ['s3', 16, 17], rest: 0, open: null, trial: null, fall: [],
   WAVES: [['nurseling', 'nurseling'], ['molar', 'nurseling'], ['molar', 'molar']],
   get has() { return !!G.flags.pact && !G.ord; }, get ready() { return this.has && !this.open && this.rest <= 0; }, get enough() { return G.hero.maxhp >= this.LIVES + this.LEFT; },
+  // a great one is awake: the Eye stays shut, and shuts at once if it was open
+  get great() { const b = G.boss; return !!(G.devilFight || b && b.awake && !b.down && !b.dead || G.foes.some(f => !f.dead && !f.down && (f.isBoss && f.awake || f.mod && f.mod.boss && f.met))); },
   look(h) { // the Eye opens
     h.blood -= this.COST; this.open = { t: 0, shut: 0, room: G.room.id }; this.rest = this.WAIT; h.pulse = 1; const s = eyeOver(this.open); shake(16); G.hitstop = Math.max(G.hitstop, .1); Snd.s('gaze'); Snd.s('slam', .5); Snd.s('bell', .5); Snd.heart(); return s;
   },
   // every wound that waited, one after the other
   close() { const o = this.open; o.shut = o.t; Snd.s('gazeoff'); Snd.s('bell', .8); const L = G.foes.filter(f => f.pact && !f.dead).sort((a, b) => a.x - b.x), gap = Math.min(.13, .8 / Math.max(1, L.length)); this.fall = L.map((f, i) => [o.t + .34 + i * gap, f]); o.end = o.t + .5 + L.length * gap; },
   strike(f) {
-    const m = f.pact; f.pact = null; if (!m || f.dead) return; const y = f.y - (f.h || 80) * .5, d = f.isBoss ? Math.min(m.d * 1.1, f.max * this.CAP) : m.d * 1.5;
+    const m = f.pact; f.pact = null; if (!m || f.dead) return; const y = f.y - (f.h || 80) * .5, d = m.d * 1.5;
     G.shots.push(verdict(f.x, y, m)); shake(7 + Math.min(12, m.n * 1.4)); G.hitstop = Math.max(G.hitstop, .07); Snd.s('hitbig'); Snd.s('slam', .5); this.falling = 1; try { f.hurt(d, m.dir, { heavy: true, through: true, push: 260 }); } finally { this.falling = 0; }
   },
   end() { for (const f of G.foes) f.pact = null; this.open = null; this.fall = []; },
   sign() { const h = G.hero; G.flags.pact = this.LIVES; delete G.flags.pact_ok; h.maxhp -= this.LIVES; h.hp = h.maxhp; h.blood = h.maxblood; this.rest = 0; this.at = G.time; G.things = G.things.filter(o => o.t !== 'shuteye'); G.award = { t: 0, id: 'pact' }; G.state = 'award'; Snd.s('get'); Snd.heart(); Save.write(); },
 };
-Object.defineProperty(ABILITIES, 'pact', { enumerable: false, value: ['The Lidless Hour', 'The world stops under its look. The wounds wait, and fall together when it shuts.', () => `${keyName('down')} + ${keyName('power')}  open the Eye, for ${Pact.COST} blood`] });
+Object.defineProperty(ABILITIES, 'pact', { enumerable: false, value: ['The Lidless Hour', 'The world stops under its look, and the wounds fall together when it shuts. Never in a boss fight.', () => `${keyName('down')} + ${keyName('power')}  open the Eye, for ${Pact.COST} blood`] });
 const pSeg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
 
 // ---- its light
@@ -45,9 +47,9 @@ function verdict(x, y, m) {
 // ---- the rules
 {
   const FP = Foe.prototype, up = FP.update, hu = FP.hurt, H = Hero.prototype;
-  FP.update = function (dt) { if (!Pact.open) return up.call(this, dt); if (this.isBoss) return up.call(this, dt * .3); this.flash = Math.max(0, this.flash - dt); };
+  FP.update = function (dt) { if (!Pact.open || this.isBoss) return up.call(this, dt); this.flash = Math.max(0, this.flash - dt); };
   FP.hurt = function (d, dir, o = {}) {
-    if (!Pact.open || Pact.falling || this.dead || this.ghost) return hu.apply(this, arguments);
+    if (!Pact.open || this.isBoss || Pact.falling || this.dead || this.ghost) return hu.apply(this, arguments);
     const m = this.pact = this.pact || { d: 0, n: 0, L: [], dir }; m.d += d; m.n++; m.dir = dir; const h = this.h || 80; if (m.L.length > 8) m.L.shift(); m.L.push({ x: rnd(-.3, .3) * this.w, y: rnd(-.3, .3) * h, a: rnd(-.9, .9) + (dir < 0 ? PI : 0), t: G.time }); this.flash = .09; Snd.s('hit', .6); return true;
   };
   const us = updateShots; updateShots = function (dt) { if (!Pact.open) return us(dt); const held = G.shots.filter(s => s.foe); G.shots = G.shots.filter(s => !s.foe); us(dt); G.shots = held.concat(G.shots); };
@@ -58,14 +60,14 @@ function verdict(x, y, m) {
   const at = H.attack; H.attack = function () { this.pactq = 0; return at.apply(this, arguments); };
   const tp = H.tryPower; H.tryPower = function () {
     if (!Pact.has || !In.down.down || In.buf.power === undefined) return tp.call(this); if (!In.take('power')) return false;
-    if (!Pact.ready || this.blood < Pact.COST) { Snd.s('gazeoff'); FX.text(this.x, this.y - 120, Pact.open ? 'it is looking' : Pact.rest > 0 ? 'the Eye is shut' : 'not enough blood', '#d88', 16); return false; }
+    if (!Pact.ready || Pact.great || this.blood < Pact.COST) { Snd.s('gazeoff'); FX.text(this.x, this.y - 120, Pact.open ? 'it is looking' : Pact.great ? 'the Eye stays shut in a boss fight' : Pact.rest > 0 ? 'the Eye is shut' : 'not enough blood', '#d88', 16); return false; }
     this.attack('cast'); this.thrown = false; this.pactq = 1; return true;
   };
-  const mc = makeCrescent; makeCrescent = function (h) { if (!h.pactq) return mc(h); h.pactq = 0; return Pact.look(h); };
+  const mc = makeCrescent; makeCrescent = function (h) { if (!h.pactq) return mc(h); h.pactq = 0; if (Pact.great) { Snd.s('gazeoff'); return { t: 0, life: 0, x: h.x, y: h.y, up() { }, draw() { } }; } return Pact.look(h); };
   const lr = loadRoom; loadRoom = function () { Pact.end(); Pact.trial = null; return lr.apply(this, arguments); };
   const uw = updateWorld; updateWorld = function (dt) {
     uw(dt); const P = Pact, h = G.hero; if (P.rest > 0 && !P.open) P.rest -= dt; if (h.state === 'sit') P.rest = 0;
-    if (P.open) { const o = P.open; o.t += dt; G.near = null; if (h.state === 'dead') P.end(); else { if (!o.shut && o.t >= P.LIFE) P.close(); while (P.fall.length && P.fall[0][0] <= o.t) P.strike(P.fall.shift()[1]); if (o.shut && o.t >= o.end) P.end(); } }
+    if (P.open) { const o = P.open; o.t += dt; G.near = null; if (h.state === 'dead') P.end(); else { if (!o.shut && (o.t >= P.LIFE || P.great)) P.close(); while (P.fall.length && P.fall[0][0] <= o.t) P.strike(P.fall.shift()[1]); if (o.shut && o.t >= o.end) P.end(); } }
     if (P.trial) { G.near = null; testing(dt); }
     if (!G.flags.toldPact && G.flags.boss_unborn && !G.flags.pact && G.state === 'play' && !G.ord && !G.boss && !G.scene && G.room.id === P.AT[0] && h.state === 'move') { P.told = (P.told || 0) + dt; if (P.told > 2) { G.flags.toldPact = 1; toast('The Womb is not empty. Something in it is still shut'); } }
   };
@@ -111,11 +113,11 @@ function verdict(x, y, m) {
       GLFX.add('rays', X0, Y0, 800, 420, .1, .4, this.t, 3, 'moon', .22 + k * .5); GLFX.add('eye', X0, Y0, 470, 200, 0, Math.min(.995, q * (.86 + .13 * k)), this.t * (1 + k), Math.sin(this.t * .4) * .15 * (1 - k), 'moon', .95 + k * .35);
       for (let i = 0; i < 3; i++) { const u = clamp(k * 3 - i, 0, 1), px = x(N - 1 - i); if (u > 0) for (let j = 0; j < 9; j++) { const z = (j / 9 + this.t * .9) % 1; if (z < u || u >= 1) { const e = z * z, bx = mix(px, VW / 2, e) + Math.sin(z * 5 + i * 2) * 26 * (1 - z), by = mix(y, Y, e); GLFX.add('orb', G.cam.x + bx, G.cam.y + by, 26 * (1 - z * .5), 26 * (1 - z * .5), 0, .4, this.t, j + i * 9, 'moon', .9 * Math.sin(z * PI)); } } }
       GLFX.flush(c); c.restore(); c.globalAlpha = q;
-      Dk.caps(c, 'The Pact', VW / 2, 62, 30, '#efe2dd', 'center', 10); rule(c, VW / 2, 78, 320);
+      text(c, 'It never opens in a boss fight.', VW / 2, 631, 19, '#ff9a92', 'center'); Dk.caps(c, 'The Pact', VW / 2, 62, 30, '#efe2dd', 'center', 10); rule(c, VW / 2, 78, 320);
       for (let i = 0; i < N; i++) { const j = N - 1 - i, u = j < 3 ? clamp(k * 3 - j, 0, 1) : 0, s = (j < 3 && u > 0 && u < 1 ? rnd(-2, 2) : 0); if (j < 3) glow(c, x(i), y, 40, RED, .25 + .3 * u); c.save(); c.translate(x(i) + s, y + s); c.scale(1.35, 1.35); blit(c, Orn.stone(u < 1), -20, -25); c.restore(); if (j < 3) { Dk.dia(c, x(i), y - 42, 5, '#ff4a54'); } }
       Dk.caps(c, `Give three of your ${N} lives, for ever`, VW / 2, 572, 24, '#ff9a92', 'center', 4);
-      text(c, `The Lidless Hour: small foes stop, great ones crawl. Your wounds wait, and fall together when the Eye shuts.`, VW / 2, 606, 19, '#d8c8c4', 'center'); text(c, 'No Eye and no new journey gives them back. Shards you find later still count.', VW / 2, 634, 18, '#a89a9c', 'center', { it: 1 });
-      c.fillStyle = 'rgba(80,30,36,.8)'; c.fillRect(VW / 2 - 180, 656, 360, 3); c.fillStyle = '#ff3a48'; c.fillRect(VW / 2 - 180, 656, 360 * Math.min(1, k), 3); Dk.caps(c, `hold ${keyName('use')}  give them      ${keyName('pause')}  walk away`, VW / 2, 688, 14, '#b8a8a8', 'center', 3); c.globalAlpha = 1;
+      text(c, `The Lidless Hour: foes stop, your wounds wait, and all fall together when the Eye shuts.`, VW / 2, 606, 19, '#d8c8c4', 'center'); text(c, 'No Eye and no new journey gives them back. Shards you find later still count.', VW / 2, 655, 17, '#a89a9c', 'center', { it: 1 });
+      c.fillStyle = 'rgba(80,30,36,.8)'; c.fillRect(VW / 2 - 180, 672, 360, 3); c.fillStyle = '#ff3a48'; c.fillRect(VW / 2 - 180, 672, 360 * Math.min(1, k), 3); Dk.caps(c, `hold ${keyName('use')}  give them      ${keyName('pause')}  walk away`, VW / 2, 699, 14, '#b8a8a8', 'center', 3); c.globalAlpha = 1;
     },
   };
   const u0 = update; update = function (dt) { if (G.state === 'pact') { In.poll(); G.time += dt; Screen.update(dt); return; } u0(dt); };
@@ -127,6 +129,6 @@ function verdict(x, y, m) {
   const hd = drawHUD; drawHUD = function (c, dt) {
     hd(c, dt); const h = G.hero; if (!Pact.has || !h || G.scene) return;
     for (let i = h.maxhp; i < h.maxhp + G.flags.pact; i++) { const x = 168 + i * 31, y = 50 + i % 2 * 5; c.save(); c.globalAlpha = .5; c.translate(x, y); blit(c, Orn.stone(false), -20, -25); c.restore(); c.lineCap = 'round'; for (const [w, col] of [[5, 'rgba(5,0,3,.95)'], [2, '#e8303e']]) { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.moveTo(x - 10, y - 2); c.quadraticCurveTo(x, y + 7, x + 10, y - 2); c.stroke(); } }
-    const o = Pact.open, k = o ? Math.max(0, 1 - o.t / Pact.LIFE) : 1 - clamp(Pact.rest / Pact.WAIT, 0, 1); sign(c, 160, 166, 16, !!o || k >= 1 && h.blood >= Pact.COST, k);
+    const o = Pact.open, k = o ? Math.max(0, 1 - o.t / Pact.LIFE) : 1 - clamp(Pact.rest / Pact.WAIT, 0, 1); sign(c, 160, 166, 16, !!o || k >= 1 && h.blood >= Pact.COST && !Pact.great, Pact.great && !o ? 0 : k);
   };
 }
