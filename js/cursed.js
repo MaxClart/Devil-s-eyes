@@ -113,7 +113,7 @@ for (const id of [...Cursed.ids, 'box']) { const m = Cursed.img[id] = new Image(
     if (canTurn(h) && C.near(620) && G.state === 'play') S.still += dt; else S.still = 0; if (S.still > 3) { S.still = 0; const d = h.dir; S.turn = { t: 0, x: h.x - d * 120, dir: d }; Snd.s('warn'); Snd.s('gaze', .6); C.say('It turns on her. Dodge', '#cbbcff'); }
   }
 
-  const calm = h => !['duel', 'rend', 'dead', 'wake'].includes(h.state) && !G.scene && !G.trans && G.state === 'play';
+  const calm = h => !['duel', 'rend', 'broken', 'dead', 'wake'].includes(h.state) && !G.scene && !G.trans && G.state === 'play';
   let sat = 0, wasDodge = false;
   const uw = updateWorld; updateWorld = function (dt) {
     uw(dt); const h = G.hero, S = C.S; if (!h || !G.room) return; if (h !== C.of) { C.of = h; C.S = C.fresh(); C.trial = null; return; } if (!C.worn.length) return;
