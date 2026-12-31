@@ -1,0 +1,159 @@
+'use strict';
+// ---------- two powers in one wound: the first gives the form, the second the matter and what it does, the moment gives the way it comes ----------
+// 9 powers x 8 others x 3 moments (on the ground, in the air, after a turned blow) = 216 fusions. Nothing is written by hand for one pair:
+//   FORM[a][g|a|p](S) lays out strikes, MATTER[b] paints them, TRAIT[b] changes what they do.
+// Learned at an Eye the first time she rests with two powers (flag pw_fuse). Found fusions are flags too: pw_f_<a>_<b>_<moment> (the notebook, idea 6, reads them).
+const Fusion = {
+  ready: () => !!G.flags.pw_fuse && !!Powers.slot(1) && !!Powers.slot(2),
+  cost: (a, b) => Math.round((POWERS[a].cost + POWERS[b].cost) * .8),
+  NOUN: { osmund: ['Curfew', 'Gallows Drop', 'Last Judgment'], maelis: ['Procession', 'Rootfall', 'Wedding Ring'], thalassa: ['Chorus', 'Undertow', 'Held Breath'], vulcar: ['Sunder', 'Felling', 'Threefold Harvest'], unborn: ['Vigil', 'Halo', 'Verdict'], ysolde: ['Passing', 'Descent', 'Thirteenth Hour'], angel: ['Farewell', 'Rain', 'Homecoming'], lantern: ['Round', 'Spiral', 'Crown'], devil: ['Grasp', 'Jaws', 'Open Grave'] },
+  WORD: { osmund: 'Iron', maelis: 'Briar', thalassa: 'Drowned', vulcar: 'Burning', unborn: 'Staring', ysolde: 'Belated', angel: 'Lily', lantern: 'Lantern', devil: 'Bone' },
+  WHEN: ['on the ground', 'in the air', 'after a parry'],
+  name(a, b, g) { return `${this.WORD[b]} ${this.NOUN[a]['gap'.indexOf(g)]}`; },
+  key: (a, b, g) => `pw_f_${a}_${b}_${g}`, known(a, b, g) { return !!G.flags[this.key(a, b, g)]; }, get found() { let n = 0; for (const k in G.flags) if (k.startsWith('pw_f_') && G.flags[k]) n++; return n; },
+};
+{
+  const { INK, BONE, INKY, IRON, SEA, FIRE, GOLD, PALE, LILY, LILAC, RED1, pull, hoop, star, crack, bk, BK, book, lum, needles, drops, kick, foes, mid, aim, nearest, box, wound, erase, at, thud, base, seg01 } = PowerFX.kit, floorAt = PowerFX.floorAt;
+  const ROSE = [INK, '#a8326e', '#4d0f3a', '#f0a0b8', '#fff2ea'], IVORY = [INK, '#d8c8b0', '#5a0c18', '#f5ecda', '#ffffff'];
+  // matter: the name of its sheets, its brush, its light, three colours for splinters and drops, its sounds
+  const MATTER = { osmund: ['iron', IRON, [255, 200, 130], ['#ffe9c2', '#c2a27c', INK], 'clang'], maelis: ['blood', RED1, [255, 60, 70], ['#ff4a58', BONE, INK], 'slash2'], thalassa: ['sea', SEA, [120, 190, 214], ['#dff6fb', '#6fa3b6', INK], 'heavy'], vulcar: ['fire', FIRE, [255, 130, 50], [BONE, '#ffae52', INK], 'fire'], unborn: ['gaze', ROSE, [240, 90, 160], ['#fff2ea', '#d8528e', INK], 'gaze'], ysolde: ['lilac', LILAC, [160, 100, 240], ['#fbeeff', '#a870f0', INK], 'perfect'], angel: ['lily', LILY, [255, 150, 150], ['#fffaf4', '#e88088', INK], 'wing'], lantern: ['pale', PALE, [150, 205, 220], [BONE, '#9fc0c6', INK], 'shrine'], devil: ['bone', IVORY, [255, 220, 190], ['#ffffff', '#c4102a', INK], 'break'] };
+  const mat = id => { const m = MATTER[id]; return { n: m[0], pal: m[1], col: m[2], cols: m[3], hex: rgb(m[2], 1), snd: m[4] }; };
+  // only the sheets of what she carries are loaded
+  const need = id => { for (const k of ['spire', 'ground', 'burst', 'blade']) { const n = k + '-' + MATTER[id][0]; if (!bk[n]) { bk[n] = new Image(); bk[n].src = 'art/fx/' + n + '.webp?v=5'; } } };
+
+  // ================= the nine forms. S: { h, d, x, y: her feet, gy: the floor, f: the foe ahead, tx, ty: where it lands, g } =================
+  // a strike: { k, t: when, L: how long, x, y, w: width, a: angle, v: speed, dmg, key, gap, r: reach }
+  //   column stands on the floor · burst opens in place · blade is a crescent that flies along its angle · fall is one coming down on (x, y) and breaking open there
+  const row = (n, f) => Array.from({ length: n }, (_, i) => f(i)), A90 = PI / 2;
+  const FORM = {
+    osmund: {
+      g: S => [{ k: 'fall', t: .05, x: S.tx, w: 600, dmg: 34, big: 1 }, { k: 'fall', t: .24, x: S.tx + S.d * 190, w: 430, dmg: 16 }, { k: 'fall', t: .4, x: S.tx - S.d * 170, w: 430, dmg: 16 }],
+      a: S => [{ k: 'fall', t: .08, x: S.x + S.d * 50, w: 900, dmg: 46, big: 2 }, ...row(6, i => ({ k: 'column', t: .3 + (i >> 1) * .07, x: S.x + S.d * 50 + (i % 2 ? 1 : -1) * (190 + (i >> 1) * 130), w: 210 - (i >> 1) * 25, dmg: 9, key: 'c' }))],
+      p: S => row(6, i => ({ k: 'fall', t: .04 + i * .09, x: S.x + S.d * (i % 2 ? -1 : 1) * (130 + (i >> 1) * 185), w: 500, dmg: 26, big: i < 2 ? 1 : 0, key: 'f' + (i >> 1) })),
+    },
+    maelis: {
+      g: S => row(8, i => ({ k: 'column', t: .02 + i * .06, x: S.x + S.d * (95 + i * 98), w: 170 + i * 26, a: S.d * .14, dmg: 17, key: 'c' + i % 3, big: i === 7 ? 1 : 0 })),
+      a: S => [{ k: 'burst', t: .02, x: S.x, y: S.gy - 40, w: 520, dmg: 14, key: 'b' }, ...row(10, i => ({ k: 'column', t: .06 + (i >> 1) * .07, x: S.x + (i % 2 ? 1 : -1) * (60 + (i >> 1) * 120), w: 290 - (i >> 1) * 28, a: (i % 2 ? 1 : -1) * .2, dmg: 17, key: 'c' + (i >> 1) % 2, big: i < 1 ? 1 : 0 }))],
+      p: S => [...row(10, i => ({ k: 'column', t: .02 + (i >> 1) * .06, x: S.x + (i % 2 ? 1 : -1) * (560 - (i >> 1) * 110), w: 230, a: (i % 2 ? -1 : 1) * .24, dmg: 15, key: 'i' + (i >> 1) % 2 })), ...row(8, i => ({ k: 'column', t: .5 + (i >> 1) * .05, x: S.x + (i % 2 ? 1 : -1) * (120 + (i >> 1) * 125), w: 330, a: (i % 2 ? 1 : -1) * .16, dmg: 18, key: 'o' + (i >> 1) % 2, big: i ? 0 : 1 }))],
+    },
+    thalassa: {
+      g: S => row(3, i => ({ k: 'burst', t: .02 + i * .2, x: S.x, y: S.y - 62, w: 620 + i * 300, dmg: 18, back: 1, own: 1, big: i === 2 ? 1 : 0, rot: i * 1.3 })),
+      a: S => [{ k: 'burst', t: .02, x: S.x, y: S.y - 62, w: 700, dmg: 20, back: 1, own: 1, big: 1 }, ...row(8, i => ({ k: 'blade', t: .06, L: .6, x: S.x + Math.cos(i * PI / 4) * 90, y: S.y - 62 + Math.sin(i * PI / 4) * 90, w: 290, a: i * PI / 4, v: 860, dmg: 20, key: 'r' + i % 2 }))],
+      p: S => [...row(8, i => ({ k: 'blade', t: .02, L: .3, x: S.x + Math.cos(i * PI / 4 + .4) * 540, y: S.y - 62 + Math.sin(i * PI / 4 + .4) * 400, w: 300, a: i * PI / 4 + .4 + PI, v: 1450, dmg: 14, key: 'in' })), { k: 'burst', t: .36, x: S.x, y: S.y - 62, w: 1350, dmg: 46, back: 1, own: 1, big: 2 }],
+    },
+    vulcar: {
+      g: S => [{ k: 'blade', t: .02, L: .85, x: S.x + S.d * 40, y: S.gy - 175, w: 620, a: S.d > 0 ? 0 : PI, v: 1200, dmg: 38, floor: 1, trail: 95, end: 1, big: 1 }],
+      a: S => [{ k: 'blade', t: .02, L: .7, x: S.x + S.d * 30, y: S.y - 70, w: 560, a: S.d > 0 ? .72 : PI - .72, v: 1300, dmg: 34, dive: 1, big: 1 }],
+      p: S => [0, 1, 2].map(i => ({ k: 'blade', t: .02 + i * .13, L: .75, x: S.x, y: S.gy - [170, 200, 170][i], w: [640, 540, 640][i], a: i === 1 ? -A90 : (i ? -S.d : S.d) > 0 ? 0 : PI, v: 1150, dmg: 32, floor: i !== 1, trail: i !== 1 ? 130 : 0, end: i !== 1, big: 1, key: 'b' + i })),
+    },
+    unborn: {
+      g: S => [{ k: 'eye', t: 0, L: 2.1, x: S.tx - S.d * 60, y: Math.min(S.gy - 330, S.ty - 250), w: 210 }, ...row(5, i => ({ k: 'blade', t: .3 + i * .28, L: .4, from: 0, w: 270, v: 1350, dmg: 15, key: 'e' + i }))],
+      a: S => [{ k: 'eye', t: 0, L: 2.4, x: S.x, y: S.y - 215, w: 180, follow: 1 }, ...row(7, i => ({ k: 'blade', t: .25 + i * .25, L: .42, from: 0, w: 240, v: 1350, dmg: 11, key: 'e' + i }))],
+      p: S => { const L = foes().filter(f => dist(f.x, f.y, S.x, S.y) < 720).slice(0, 4), P = L.length ? L.map(f => [f.x, f.y, f]) : [[S.tx, S.gy, null]]; return P.flatMap(([x, y, f], i) => [{ k: 'eye', t: i * .06, L: .75, x, y: y - 330, w: 170, on: f }, { k: 'fall', t: .5 + i * .07, x, y, w: 620, dmg: 58, on: f, big: 1, key: 'v' + i }]); },
+    },
+    ysolde: {
+      g: S => [{ k: 'dash', t: 0, L: .15, vx: S.d * 2450, vy: 0 }, ...row(5, i => ({ k: 'burst', t: .42 + i * .055, along: (i + .5) / 5, w: 470, dmg: 23, key: 'l' + i % 2, big: i === 4 ? 1 : 0, rot: i * 2 }))],
+      a: S => [{ k: 'dash', t: 0, L: .3, vx: S.d * 1500, vy: 1900 }, { k: 'burst', t: .36, along: 1, w: 980, dmg: 40, big: 2, land: 1, key: 'm' }, ...row(3, i => ({ k: 'burst', t: .26 + i * .05, along: (i + .5) / 4, w: 380, dmg: 14, key: 't', rot: i }))],
+      p: S => [{ k: 'dash', t: 0, L: .13, vx: S.d * 2500, vy: 0 }, { k: 'dash', t: .2, L: .13, vx: -S.d * 2500, vy: 0 }, ...row(6, i => ({ k: 'burst', t: .48 + i * .045, along: (i * 5 % 6 + .5) / 6, w: 520, dmg: 26, key: 'l' + i % 2, rot: i * 2 })), { k: 'burst', t: .82, along: .5, w: 1050, dmg: 20, key: 'z', big: 2 }],
+    },
+    angel: {
+      g: S => row(9, i => { const a = A90 + (i - 4) * .3; return { k: 'blade', t: .04 + i * .05, L: 1.1, x: S.x - S.d * Math.sin(a) * 70, y: S.y - 80 - Math.cos((i - 4) * .3) * 90, w: 190, a: -A90 - S.d * (i - 4) * .3, v: 640, home: 9, dmg: 9.5, key: 'h' + i }; }),
+      a: S => row(12, i => ({ k: 'fall', t: .05 + i * .075, x: S.tx + ((i * 5) % 12 - 5.5) * 58, w: 300, dmg: 19, key: 'r' + i % 6 })),
+      p: S => row(12, i => ({ k: 'blade', t: .02, L: 1.7, x: S.x, y: S.y - 62, w: 200, a: i / 12 * TAU, v: 760, spin: .55, home: 12, orb: [i / 12 * TAU, 60, 210], dmg: 9, key: 'h' + i })),
+    },
+    lantern: {
+      g: S => row(3, i => ({ k: 'blade', t: .02, L: 4.2, w: 270, orb: [i / 3 * TAU, 165, 165], spin: 9, turn: 5.2, dmg: 8.5, gap: .42, key: 'o' })),
+      a: S => row(4, i => ({ k: 'blade', t: .02, L: 1.7, w: 300, orb: [i / 4 * TAU, 60, 560], spin: 9, turn: 5.6, fix: 1, dmg: 15, gap: .3, key: 'o' })),
+      p: S => row(6, i => ({ k: 'blade', t: .02, L: 1.75, w: 260, orb: [i / 6 * TAU, 140, 140], spin: 1.1, turn: 7.5, v: 1150, dmg: 12, gap: .36, key: 'o', loose: 24 })),
+    },
+    devil: {
+      g: S => [...[1, -1].map(s => ({ k: 'blade', t: .04, L: .24, x: S.tx + s * 420, y: S.ty, w: 440, a: s > 0 ? PI : 0, v: 1500, dmg: 12, key: 'j' })), ...[1, -1].map(s => ({ k: 'column', t: .26, x: S.tx + s * 90, w: 250, a: -s * .3, dmg: 0 })), { k: 'burst', t: .3, x: S.tx, y: S.ty, w: 640, dmg: 20, key: 'x' }, { k: 'burst', t: .62, x: S.tx, y: S.ty, w: 1000, dmg: 32, key: 'y', big: 2, rot: 1 }],
+      a: S => [{ k: 'column', t: .05, x: S.tx - 95, w: 300, a: .14, dmg: 14, key: 'u' }, { k: 'column', t: .05, x: S.tx + 95, w: 300, a: -.14, dmg: 14, key: 'u' }, { k: 'fall', t: .22, x: S.tx, w: 700, dmg: 40, big: 2, key: 'w' }, { k: 'burst', t: .6, x: S.tx, y: S.ty, w: 640, dmg: 14, key: 'y' }],
+      p: S => [...row(6, i => ({ k: 'column', t: .03 + i * .045, x: S.tx + (i - 2.5) * 118, w: 280, a: -(i - 2.5) * .15, dmg: 13, key: 'u' })), { k: 'fall', t: .5, x: S.tx, w: 820, dmg: 40, big: 2, key: 'w' }, { k: 'burst', t: .78, x: S.tx, y: S.ty, w: 1250, dmg: 16, key: 'y', rot: 2 }],
+    },
+  };
+
+  // ================= what the second power does with them =================
+  const TRAIT = {
+    osmund: { o: { slow: 3.5 } }, maelis: { o: { root: 1.5 }, hit(s, f) { s.add({ k: 'column', t: s.t + .16, x: f.x, y: f.y, w: 170, dmg: 6, key: 'root' }); } },
+    thalassa: { o: { push: 430 }, wide: 1 }, vulcar: { o: { burn: 3 }, hit(s, f) { s.add({ k: 'column', t: s.t + .5, x: f.x, y: f.y, w: 200, dmg: 7, key: 'burn' }); } },
+    unborn: { o: { mark: 6 }, hit(s, f) { s.add({ k: 'burst', t: s.last + .25, on: f, x: f.x, y: mid(f), w: 420, dmg: 9, key: 'mark' }); } },
+    ysolde: { o: {}, echo: 1 }, angel: { o: {}, seek: 1 }, lantern: { o: {}, guard: 1, hit(s) { if (s.fed < 24) { s.fed += 4; s.h.blood = Math.min(s.h.maxblood, s.h.blood + 4); } } },
+    devil: { o: {}, hit(s, f, q) { if (!f.isBoss) s.held.push([f, lerp(f.x, q.X, .5), s.t + .55]); s.add({ k: 'burst', t: s.t + .4, on: f, x: f.x, y: mid(f), w: 380, dmg: 13, key: 'crush' }); } },
+  };
+
+  const MUL = { osmund: 1, maelis: 1.25, thalassa: 1, vulcar: 1.2, unborn: .85, ysolde: 1.15, angel: .72, lantern: 1.1, devil: 1.1 };
+
+  // ================= the thing itself =================
+  Fusion.fire = (h, a, b, after) => {
+    need(a); need(b); const g = after ? 'p' : h.ground ? 'g' : 'a', d = h.dir, gy = floorAt(h.x, h.y) ?? h.y + 200, f = aim(h, -40, 560) || nearest(h.x, h.y - 60, 460), S = { h, d, x: h.x, y: h.y, gy, f, g, tx: f ? f.x : h.x + d * 250, ty: f ? mid(f) : h.y - 70 };
+    if (f) { const y = floorAt(f.x, f.y); if (y !== null) S.gy = y; } if (a === 'vulcar' || a === 'maelis' || a === 'thalassa') S.gy = gy;
+    const tr = TRAIT[b], M = mat(b), N = mat(a), Q = [], L = FORM[a][g](S), end = Math.max(...L.map(q => q.t + (q.k === 'fall' ? .2 : 0)));
+    const s = base(h, 'fusion', 99, { a, b, g, col: M.col, last: end, fed: 0, held: [], path: [[h.x, h.y - 62]], hurtBy: new Set(), add(o) { if (Q.length < 90) Q.push({ ...o, born: 1 }); } });
+    for (const q of L) Q.push(q); if (tr.echo) for (const q of L) if (q.dmg && q.k !== 'dash') Q.push({ ...q, t: q.t + .62, dmg: q.dmg * .4, key: 'echo' + (q.key || ''), al: .62, trail: 0, end: 0, big: 0, L: q.k === 'blade' && q.L > 2 ? q.L - .62 : q.L });
+    if (tr.guard) h.inv = Math.max(h.inv, .7); Snd.s('charge'); Snd.s(M.snd); const seed = rnd(90) | 0, hang = g === 'a' && a !== 'ysolde' ? .3 : 0; s.T = Math.max(1.1, ...Q.map(q => q.t + (q.L || .75) + .8));
+
+    const opt = q => ({ ...tr.o, heavy: q.big > 0, push: q.orb && a === 'lantern' ? 10 : tr.o.push || (q.big ? 260 : 90) }), told = new Set();
+    const strike = (q, B, gap) => { if (!q.dmg) return; const n0 = new Map(G.foes.map(e => [e, e.hp])), n = wound(s, B, q.dmg * MUL[a], { ...opt(q), dir: sgn(q.v ? Math.cos(q.a) : 0) || undefined }, q.key || q.k + q.t, gap || 0); if (tr.wide) erase(q.X, q.Y, q.w * .5); if (!n) return; thud(q.big ? .08 : .025, q.big ? 15 : 5); Snd.s(q.big ? 'hitbig' : 'hit'); if (tr.hit) for (const [e, hp] of n0) if (e.hp < hp && (!told.has(e) || b === 'lantern') && !q.born) { told.add(e); tr.hit(s, e, q); } };
+    const boom = q => { Snd.s(q.big ? 'slam' : 'heavy', q.big ? 1 : .5); Snd.s(M.snd, .6); shake(q.big ? 16 : 6); if (q.big) kick(q.X, q.Y, q.big > 1 ? .13 : .08, M.hex); };
+    const land = q => { q.hit = s.t; q.X = q.x; q.Y = q.y - q.w * .16; strike(q, { x0: q.x - q.w * .34, x1: q.x + q.w * .34, y0: q.y - q.w * .55, y1: q.y + 8 }); boom(q); FX.dust(q.x - 40, q.y, 6, -1); FX.dust(q.x + 40, q.y, 6, 1); };
+    const start = q => {
+      const e = q.on; if (e && !e.dead) { q.x = e.x; if (q.k === 'fall') q.y = e.y; if (q.k === 'burst') q.y = mid(e); } if (tr.seek && !q.orb && !q.along && !q.own && q.k !== 'eye' && q.k !== 'blade') { const n = nearest(q.x, (q.y ?? S.gy) - 60, 330); if (n) { q.x = lerp(q.x, n.x, .8); if (q.k === 'burst') q.y = lerp(q.y, mid(n), .8); } }
+      if (q.along !== undefined) { const P = s.path, i = clamp(q.along * (P.length - 1), 0, P.length - 1), A = P[i | 0], B = P[Math.min(P.length - 1, (i | 0) + 1)]; q.x = lerp(A[0], B[0], i % 1); q.y = lerp(A[1], B[1], i % 1); }
+      if (q.own) { q.x = h.x; q.y = h.y - 62; } if (q.k === 'column' || q.k === 'fall') { const y = floorAt(q.x, q.y ?? S.gy - 20, 420); if (y === null) { q.gone = 1; return; } q.y = y; } if (q.from !== undefined) { const E = Q[q.from], n = nearest(E.X, E.Y, 900); if (!n && S.f && !S.f.dead) q.gone = 1; q.x = E.X; q.y = E.Y; q.a = n ? Math.atan2(mid(n) - E.Y, n.x - E.X) : Math.atan2(S.gy - 40 - E.Y, S.tx + (q.t * 90) - E.X); E.at = q.a; E.fl = .16; Snd.s('slash2', .5); }
+      q.X = q.x; q.Y = q.y; if (q.k === 'dash') { q.vx0 = q.vx; Snd.s('dodge'); }
+      if (q.k === 'column') { q.Y = q.y - q.w * .5; strike(q, { x0: q.x - q.w * .3, x1: q.x + q.w * .3, y0: q.y - q.w * 1.15, y1: q.y + 6 }); boom(q); } if (q.k === 'burst') { strike(q, box(q.x, q.y, q.w * .34)); boom(q); } if (q.k === 'blade' && q.big) { kick(q.x, q.y, .08, M.hex); thud(.05, 11); Snd.s('heavy'); }
+    };
+    const fly = (q, dt) => { const u = s.t - q.t; if (q.orb && u < (q.spin || 0)) { const [a0, r0, r1] = q.orb, k = q.L > q.spin ? q.spin : q.L, r = lerp(r0, r1, easeOut(clamp(u / Math.min(.35 + (q.fix ? 9 : 0) || .35, k), 0, 1))) * (q.fix ? 1 : easeOut(clamp(u / .2, .3, 1))), R = q.fix ? lerp(r0, r1, u / q.L) : r, w = a0 + u * (q.turn || 9) * d, cx = q.fix ? S.x : h.x, cy = (q.fix ? S.y : h.y) - 62; q.X = cx + Math.cos(w) * R; q.Y = cy + Math.sin(w) * R * (q.fix ? .8 : .72); q.a = w + d * A90; q.v = q.v || 0; }
+      else { if (q.orb && q.loose && !q.thrown) { q.thrown = 1; const c = Math.atan2(q.Y - h.y + 62, q.X - h.x); q.a = c; q.dmg = q.loose; q.key = 'loose'; Snd.s('heavy', .5); }
+        if (q.home || tr.seek) { const n = nearest(q.X, q.Y, 640); if (n && u > .12) { const w = Math.atan2(mid(n) - q.Y, n.x - q.X), da = Math.atan2(Math.sin(w - q.a), Math.cos(w - q.a)); q.a += clamp(da, -1, 1) * Math.min(1, (q.home || 3.2) * dt * (1 + u)); } }
+        const v = (q.v || 0) * (.55 + .45 * Math.min(1, u * 6)); q.X += Math.cos(q.a) * v * dt; q.Y += Math.sin(q.a) * v * dt; if (q.floor) { const y = floorAt(q.X, q.Y + 120, 260); if (y !== null) q.Y = damp(q.Y, y - q.w * .28, 12, dt); }
+        if (q.trail) { q.run = (q.run || 0) + v * dt; if (q.run > q.trail) { q.run = 0; s.add({ k: 'column', t: s.t + .05, x: q.X - Math.cos(q.a) * 60, y: q.Y + 60, w: 185, dmg: 7, key: 'tr' }); } }
+        const wall = q.floor && blockedAt(q.X + Math.cos(q.a) * 60, q.Y, {}); if (q.dive) { const y = floorAt(q.X, q.Y - 20, 300); if (y !== null && q.Y > y - 80 && (u > .13 || y > S.y + 60 || S.gy - S.y < 90)) { q.gone = 1; s.add({ k: 'burst', t: s.t, x: q.X, y: y - 60, w: 760, dmg: 14, key: 'dv', big: 1 }); for (const w of [0, PI]) s.add({ k: 'blade', t: s.t + .06, L: .5, x: q.X, y: y - 120, w: 420, a: w, v: 900, floor: 1, dmg: 16, key: 'run', trail: 150 }); } }
+        if (q.end && (wall || u > q.L - .04)) { q.gone = 1; s.add({ k: 'burst', t: s.t, x: q.X, y: q.Y, w: 820, dmg: 14, key: 'end', big: 1 }); } }
+      if (!q.gone) { strike(q, box(q.X, q.Y, q.w * (q.w > 400 ? .2 : .26), q.w * (q.w > 400 && Math.abs(Math.sin(q.a)) < .5 ? .36 : .26)), q.gap); if (Math.random() < dt * 26) FX.add({ k: 'mote', x: q.X + rnd(-q.w, q.w) * .2, y: q.Y + rnd(-q.w, q.w) * .3, vx: -Math.cos(q.a) * 120, vy: -Math.sin(q.a) * 120 - 30, life: rnd(.3, .7), s: rnd(1.4, 3), col: M.col }); if (q.home && s.sets && s.sets[q.key] && s.sets[q.key].size) { q.gone = 1; s.add({ k: 'burst', t: s.t, x: q.X, y: q.Y, w: 230, dmg: 0 }); } } };
+
+    s.dim = t => .6 * seg01(t, 0, .1) * (1 - seg01(t, Math.min(end, 1) + .3, Math.min(end, 1) + .75));
+    s.up = (_, dt) => { const t = s.t; if (t < hang) { h.vy = Math.min(h.vy, 30); h.vx *= .9; } if (tr.guard && t < 2.5) erase(h.x, h.y - 60, 170, 1);
+      for (const q of Q) { if (q.gone || t < q.t) continue; const u = t - q.t; if (!q.on1) { q.on1 = 1; start(q); if (q.gone) continue; }
+        if (q.k === 'dash' && u < q.L) { h.inv = Math.max(h.inv, q.vy ? 1.7 : 1.2); h.phase = Math.max(h.phase || 0, .1); h.vx = h.vy = 0; const X = h.x, Y = h.y; moveBody(h, q.vx * dt, q.vy * dt); if (Math.abs(h.x - X) + Math.abs(h.y - Y) > 1) s.path.push([h.x, h.y - 62]); if (q.vy && h.ground) q.L = 0; }
+        else if (q.k === 'blade') { if (u > q.L) q.gone = 1; else fly(q, dt); } else if (q.k === 'fall') { if (!q.hit && u >= .15) land(q); if (q.hit && t - q.hit > .95) q.gone = 1; } else if (q.k === 'eye') { q.fl = Math.max(0, (q.fl || 0) - dt); if (q.follow) { q.X = damp(q.X, h.x, 7, dt); q.Y = damp(q.Y, h.y - 215, 7, dt); } if (q.on && !q.on.dead) { q.X = q.on.x; q.Y = q.on.y - 330; } if (u > q.L) q.gone = 1; } else if (u > (q.k === 'column' ? .95 : .72)) q.gone = 1; }
+      for (const e of s.held) if (t < e[2] && !e[0].dead) { e[0].x = damp(e[0].x, e[1], 9, dt); e[0].vx = 0; if (e[0].m !== 'stun' && e[0].stunned) e[0].ai = e[0].stunned(.6); }
+      if (t > .3 && Q.every(q => q.gone)) s.gone = true; };
+
+    const blade = (c, q, u) => { const i = bk['blade-' + M.n]; if (!i.complete || !i.naturalWidth) return; const w = q.w * lerp(.6, 1, easeOut(seg01(u, 0, .14))) * (1 - .5 * seg01(u, q.L - .1, q.L)), n = u < .12 ? 2 + (u / .12 * 6 | 0) : 8 + ((u - .12) * 22 | 0) % 12; lum(c, q.X, q.Y, w * .6, M.col, .4 * (q.al || 1)); c.save(); c.translate(q.X, q.Y); c.rotate(q.a); c.scale(.92, Math.cos(q.a) < 0 ? -1 : 1); c.globalAlpha *= (q.al || 1) * (1 - seg01(u, q.L - .12, q.L)); c.drawImage(i, n % 4 * 480, (n / 4 | 0) * 480, 480, 480, -w * .77, -w / 2, w, w); c.restore(); };
+    const paint = (c, q, i) => { const u = s.t - q.t, al = q.al || 1, fl = i % 2 ? -1 : 1;
+      if (q.k === 'blade') blade(c, q, u);
+      else if (q.k === 'column') { lum(c, q.x, q.y, q.w * .8, M.col, .45 * al * (1 - seg01(u, .3, .9)), .4); book(c, 'spire-' + M.n, u / .95, q.x, q.y + 7, q.w * 1.45, fl, q.a || 0, al); book(c, 'ground-' + M.n, u / .55, q.x, q.y + 5, q.w * 1.25, -fl, 0, al); if (q.big) { c.save(); c.translate(q.x, q.y); needles(c, q.w * 2, seed + i, u, .4, 26, N.cols, -PI, 0); drops(c, seed + i, u, 20, 1000, M.cols, -PI, 0); c.restore(); } }
+      else if (q.k === 'burst') { lum(c, q.x, q.y, q.w * .6, M.col, .5 * al * (1 - seg01(u, 0, .4))); book(c, 'burst-' + M.n, u / .72, q.x, q.y, q.w, fl, q.rot || 0, al); c.save(); c.translate(q.x, q.y); needles(c, q.w * .72, seed + i, u + .02, .42, q.big ? 44 : 20, M.cols); if (q.big) { hoop(c, q.w * (.14 + .3 * easeOut(seg01(u, 0, .4))), 22, 3, .08 + seg01(u, 0, .42) * .92, N.pal); drops(c, seed + i, u, 34, 1300, M.cols, 0, TAU); if (u < .08 && !q.own) star(c, 60 * (1 - u * 8), .2); } c.restore(); }
+      else if (q.k === 'fall') { if (!q.hit) { const k = clamp(u / .15, 0, 1), y = q.y - 760 * (1 - k * k); blade(c, { ...q, X: q.x, Y: y - q.w * .1, a: A90, L: 9 }, .1 + u); for (let j = -2; j <= 2; j++) pull(c, q.x + j * q.w * .1, y - q.w * 1.1, q.x + j * q.w * .11, y - q.w * .5, 0, 8, 3 + j + 2, 1, .3, M.pal, 6); } else { const v = s.t - q.hit; c.save(); c.translate(q.x, q.y); crack(c, q.w * .5, seed + i, easeOut(seg01(v, 0, .08)), al * (1 - seg01(v, .5, .9))); c.restore(); lum(c, q.x, q.y - q.w * .15, q.w * .65, M.col, .6 * al * (1 - seg01(v, 0, .5))); for (const j of [-1, 1]) book(c, 'spire-' + M.n, v / .85, q.x + j * q.w * .26, q.y + 8, q.w * .72, j, j * .3, al); book(c, 'burst-' + M.n, v / .6, q.x, q.y - q.w * .16, q.w * .95, fl, i, al); if (q.big) book(c, 'spire-' + M.n, v / .9, q.x, q.y + 8, q.w * .95, -fl, 0, al); c.save(); c.translate(q.x, q.y - 10); needles(c, q.w * .95, seed + i, v + .02, .42, q.big ? 40 : 18, N.cols, -PI, 0); if (q.big) drops(c, seed + i, v, 30, 1300, M.cols, -PI, 0); c.restore(); } }
+      else if (q.k === 'eye') { const o = easeOut(seg01(u, 0, .22)) * (1 - ease(seg01(u, q.L - .22, q.L))); if (o <= 0) return; c.save(); c.translate(q.X, q.Y); lum(c, 0, 0, q.w * 1.7, M.col, .6 * o); for (const [m, r] of [[0, 1.5], [.5, -1.1]]) { const k = (u * .8 + m) % 1; book(c, 'burst-' + M.n, .12 + k * .7, 0, 0, q.w * 2.5 * o, r > 0 ? 1 : -1, u * r, Math.sin(PI * k) ** .6 * o); } hoop(c, q.w * .62 * o, 13, 4, .1, N.pal, 1, 5, u * 1.4); const w = q.at ?? A90; c.scale(1, Math.max(.05, o)); drawEye(c, 0, 0, q.w * .3 * (1 + (q.fl || 0) * 1.2), { frame: false, lx: Math.cos(w), ly: Math.sin(w), a: .5, dil: 1 - (q.fl || 0) * 4, lid: 0 }); c.restore(); }
+      else if (q.k === 'dash') { }
+    };
+    const line = c => { const P = s.path; if (P.length < 3) return; const e = seg01(s.t, .16, end + .1); if (e >= 1) return; const n = P.length - 1, p = k => { const i = Math.min(n - 1e-3, k * n), A = P[i | 0], B = P[(i | 0) + 1]; return [lerp(A[0], B[0], i % 1), lerp(A[1], B[1], i % 1)]; }; const turn = P.findIndex((q, i) => i > 1 && sgn(q[0] - P[i - 1][0]) !== sgn(P[1][0] - P[0][0])); const parts = turn > 0 ? [[0, turn / n], [turn / n, 1]] : [[0, 1]]; parts.forEach(([a0, a1], i) => { const A = p(a0), B = p(a1 - .001), o = i ? -14 : 0; const X = A[0], Y = A[1] + o, U = B[0], V = B[1] + o, b0 = i ? 36 : -14, L = Math.hypot(U - X, V - Y) || 1, nx = -(V - Y) / L, ny = (U - X) / L; for (const [w, r, cols, sd, dr] of [[0, 20, INKY, 4, .12], [0, 13, M.pal, 2, .2], [-19, 6, M.pal, 7, .3], [17, 7, INKY, 5, .34], [25, 4, N.pal, 8, .4], [-29, 3, INKY, 3, .4]]) for (let k = 0; k < 3; k++) { const a = k / 3 + (w % 7) * .012, z = Math.min(1, a + .4), wob = w + (k - 1) * 5; pull(c, lerp(X, U, a) + nx * wob, lerp(Y, V, a) + ny * wob, lerp(X, U, z) + nx * w, lerp(Y, V, z) + ny * w, b0 * .3, r, sd + k, 1, dr + (1 - dr) * e, cols, 16, 1.2); } }); };
+    s.hasUnder = () => true;
+    s.under = c => { const t = s.t; if (t < .62) book(c, 'burst-' + N.n, t / .5, S.x, S.y - 62, 420, d, .8, .9); lum(c, h.x, h.y - 60, 320, M.col, .5 * (1 - seg01(t, .05, .5))); Q.forEach((q, i) => { if (q.back && q.on1 && !q.gone) paint(c, q, i); }); };
+    s.draw = c => { line(c); Q.forEach((q, i) => { if (!q.back && q.on1 && !q.gone) paint(c, q, i); }); };
+
+    const k = Fusion.key(a, b, g), nm = Fusion.name(a, b, g); if (!G.flags[k]) { G.flags[k] = 1; s.fresh = 1; Fusion.show = { t: 0, name: nm, a, b, g, n: Fusion.found, col: M.hex }; Snd.s('get', .6); } else Fusion.show = { t: 0, name: nm, a, b, g, old: 1, col: M.hex };
+    return s;
+  };
+
+  // ---- the second touch, before the first power has left the scythe
+  const H = Hero.prototype, hu = H.update; H.update = function (dt) {
+    if (this.pwq && !this.pwz && !this.thrown && this.mid === 'cast' && In.buf.power !== undefined && this.t > .02 && Fusion.ready()) { In.take('power'); const o = Powers.slot(1) === this.pwq ? Powers.slot(2) : Powers.slot(1); if (this.blood >= Fusion.cost(this.pwq, o)) { this.pwz = o; Snd.s('charge'); FX.ring(this.x, this.y - 60, 130, mat(o).col, .3, 5); } else { Snd.s('gazeoff'); FX.text(this.x, this.y - 120, 'not enough blood for two', '#d88', 16); } }
+    return hu.call(this, dt);
+  };
+
+  // ---- learning it: the first rest with two powers
+  Object.defineProperty(ABILITIES, 'fuse', { enumerable: false, value: ['The Red Suture', 'Two powers can leave by one wound. The first gives its shape, the second its matter.', () => `${keyName('power')} twice, fast: first into second.   ${keyName('up')} + ${keyName('power')}, then ${keyName('power')}: second into first`] });
+  let w = 0; const uw = updateWorld; updateWorld = function (dt) { uw(dt); const h = G.hero; if (Powers.slot(1)) need(Powers.slot(1)); if (Powers.slot(2)) need(Powers.slot(2)); if (G.flags.pw_fuse || G.ord || G.state !== 'play' || h.state !== 'sit' || G.dlg || G.scene || Powers.due() || !Powers.slot(1) || !Powers.slot(2)) { w = 0; return; } if ((w += dt) < 1.2) return; w = 0; G.flags.pw_fuse = 1; G.award = { t: 0, id: 'fuse' }; G.state = 'award'; Snd.s('get'); Snd.heart(); Save.write(); };
+  const da = drawAward; drawAward = function (c) { da(c); const a = G.award; if (!a || a.id !== 'fuse') return; const q = ease(clamp(a.t * 1.6, 0, 1)), k = 74 * q; for (const [i, s] of [[1, -1], [2, 1]]) if (Powers.slot(i)) PowerFX.icon(c, Powers.slot(i), VW / 2 + s * (150 - k), 226, 96, q); c.save(); c.translate(VW / 2, 226); pull(c, -6, -112, 8, 112, 14, 9, 3, q, .05, RED1, 14); for (let i = -3; i <= 3; i++) pull(c, -24, i * 30 - 6, 24, i * 30 + 6, 4, 5, i + 5, clamp(q * 7 - i - 3, 0, 1), .05, RED1, 6); c.restore(); };
+
+  // ---- its name, when it leaves her: large the first time
+  const u0 = update; update = function (dt) { if (Fusion.show && G.state === 'play' && (Fusion.show.t += dt) > (Fusion.show.old ? 1.3 : 3)) Fusion.show = null; u0(dt); };
+  const hd = drawHUD; drawHUD = function (c, dt) { hd(c, dt); const s = Fusion.show; if (!s || G.ord && !G.hero) return; const T = s.old ? 1.3 : 3, a = ease(clamp(s.t * 5, 0, 1)) * (1 - ease(clamp((s.t - T + .4) / .4, 0, 1))); if (a <= 0) return; c.save(); c.globalAlpha = a; if (s.old) Dk.caps(c, s.name, VW / 2, VH - 58, 17, '#e8dcd6', 'center', 5); else { const y = VH - 104, w = 240 * easeOut(clamp(s.t * 2.4, 0, 1)); c.save(); c.translate(VW / 2, y + 22); pull(c, -w, 0, w, 0, 5, 5, 4, 1, .1, RED1, 26); c.restore(); Dk.caps(c, s.name, VW / 2, y, 32, '#f6ebe5', 'center', 7); PowerFX.icon(c, s.a, VW / 2 - w - 30, y + 18, 22); PowerFX.icon(c, s.b, VW / 2 + w + 30, y + 18, 22); text(c, `a new fusion, ${Fusion.WHEN['gap'.indexOf(s.g)]}      ${s.n} of 216`, VW / 2, y + 52, 17, '#cbb9b4', 'center', { it: 1 }); } c.restore(); };
+
+  // ---- at the Eye: what the pair she carries is known to make, both ways
+  const P = Powers.screen, pd = P.draw; P.draw = function (c) { pd.call(P, c); const A = Powers.slot(1), B = Powers.slot(2); if (!G.flags.pw_fuse || !A || !B) return; const q = ease(clamp(this.t * 3.2, 0, 1)); c.globalAlpha = q; [[A, B], [B, A]].forEach(([a, b], j) => { const x = 744 + j * 232, y = 578; PowerFX.icon(c, a, x + 11, y - 5, 12); PowerFX.icon(c, b, x + 37, y - 5, 12); text(c, `${keyName(j ? 'up' : 'power')}${j ? ' + ' + keyName('power') : ''}, ${keyName('power')}`, x + 58, y, 15, '#e0606a', 'left', { b: 1 }); ['g', 'a', 'p'].forEach((g, i) => { const k = Fusion.known(a, b, g); text(c, k ? Fusion.name(a, b, g) : `?  ${Fusion.WHEN[i]}`, x, y + 24 + i * 20, 15, k ? '#e2d5d0' : 'rgba(160,142,144,.6)', 'left', k ? {} : { it: 1 }); }); }); c.globalAlpha = 1; };
+}

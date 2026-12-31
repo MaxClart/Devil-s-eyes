@@ -109,7 +109,7 @@ class Hero {
     else { this.steer(mx, dt, .9); this.gravity(dt * (this.mid === 'storm' ? .12 : 1)); if (this.mid === 'storm') this.vy = Math.min(this.vy, 40); if (In.rel.jump && this.vy < -200 && !this.spring) this.vy *= .46; }
     if (on && m.dmg) { if (m.multi) { this.multiT -= dt; if (this.multiT <= 0) { this.multiT = m.multi; this.hitSet = new Set(); Snd.s('slash'); } } this.sweep(m); }
     if (m.slam && !this.slammed && t > m.on[1] - .02 && this.ground) { this.slammed = true; FX.dust(this.x + this.dir * 90, this.y, 9, this.dir); shake(this.mid === 'heavy' && this.power > 1.2 ? 7 : 4); if (this.mid === 'heavy' && this.power > 1.5) { FX.ring(this.x + this.dir * 90, this.y, 130, RED, .4, 8); Snd.s('slam', 1.3); } }
-    if (this.mid === 'cast' && !this.thrown && t > .17) { this.thrown = true; G.shots.push(makeCrescent(this)); shake(4); }
+    if (this.mid === 'cast' && !this.thrown && t > (this.pwlag || .17)) { this.thrown = true; G.shots.push(makeCrescent(this)); shake(4); }
     // rhythm: strike again as the blade glints. Too early breaks the cadence, though the blow still follows.
     const win = this.has('rose') ? .24 : .16, sw = m.sweet; if (this.mid !== 'fall' && t >= sw && !this.glinted) { this.glinted = true; if (m.dmg) this.glintT = G.time; }
     if (In.hit.light && t > .03) { In.buf.light = undefined; if (t < sw) { if (!this.queue) { this.queue = true; this.early = true; } } else { if (t < sw + win && m.dmg && !this.early) { this.cad = Math.min(3, this.cad + 1); this.pulse = .6; Snd.s('perfect', 1 + this.cad * .12); FX.text(this.x, this.y - 124, ['', 'Cadence', 'Cadence II', 'Cadence III'][this.cad], '#ffd9d4', 15 + this.cad * 2); } this.chain(m, mx); return; } }
