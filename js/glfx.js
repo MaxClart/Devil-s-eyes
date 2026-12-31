@@ -5,7 +5,7 @@
 //   GLFX.add(kind, x, y, sx, sy, rot, t, T, seed, mat, power, fade)   t: 0..1 of its life, T: seconds, sx sy: half sizes
 //   GLFX.sparks({ x, y, t, n, v, a0, a1, g, size, life, mat, type, seed, drag, spread })   type 0 spark, 1 drop, 2 petal, 3 shard, 4 ember
 const GLFX = (() => {
-  const K = { slash: 0, burst: 1, ring: 2, pillar: 3, flare: 4, smoke: 5, beam: 6, orb: 7, rays: 8, moon: 9, sun: 10 }, MAX = 420, W = 1280, H = 720;
+  const K = { slash: 0, burst: 1, ring: 2, pillar: 3, flare: 4, smoke: 5, beam: 6, orb: 7, rays: 8, moon: 9, sun: 10, eye: 11, cut: 12 }, MAX = 420, W = 1280, H = 720;
   // four colours: the heart, the body, the depth, what is left when it dies; then style (0 flame, 1 liquid, 2 energy, 3 dark: black where it is hottest, light only at its skin)
   const MAT = {
     iron: [[1, .86, .62], [.95, .5, .2], [.2, .15, .16], [.07, .06, .07], 0], blood: [[1, .72, .7], [.86, .05, .11], [.26, .005, .035], [.05, .004, .012], 1], sea: [[.92, 1, 1], [.13, .55, .74], [.02, .14, .26], [.02, .07, .11], 1],
@@ -22,6 +22,16 @@ float n1(vec2 u){ return texture(N,u).r; } vec4 n4(vec2 u){ return texture(N,u);
 float fb(vec2 u){ return n1(u)*.52+n1(u*2.03+.37)*.27+n1(u*4.1+.71)*.14+n1(u*8.3+.13)*.07; }
 float ss(float a,float b,float x){ return smoothstep(a,b,x); }
 void main(){ float t=B.y,T=B.z,sd=B.w; int k=int(D.x+.5),m=int(D.y+.5); vec3 C0=M[m*4],C1=M[m*4+1],C2=M[m*4+2],C3=M[m*4+3]; float st=ST[m]; float heat=0.,den=0.,edge=0.; vec3 add=vec3(0); float sm=0.; vec2 off=vec2(sd*.173,sd*.317);
+ if(k==11){ // an eye: t is how far it is open, seed where it looks (-1..1)
+  vec2 q=p*S/S.y; float x=p.x,pr=pow(max(1.-x*x,0.),.8),u0=-pr*.88*t*(1.+.1*x),l0=pr*.66*t*(1.-.12*x); float da=p.y-u0,db=l0-p.y,d=min(da,db); float in1=ss(-.004,.014,d)*step(abs(x),1.); float pulse=.75+.25*sin(T*4.2);
+  vec2 c=q-vec2(B.w*.42,-.06); float r=length(c),a=atan(c.y,c.x)/6.2831853; vec2 u=q*.17+.31; u+=.055*(n4(u*2.3).xy-.5); float v=pow(1.-abs(2.*n1(u*1.9)-1.),16.)+.7*pow(1.-abs(2.*n1(u*4.3+.3)-1.),13.)+.4*pow(1.-abs(2.*n1(u*9.1+.6)-1.),11.);
+  float sh=ss(0.,.34,d/max(t,.05)); vec3 col=C2*(.35+.75*fb(q*.3))*sh+C1*v*(.55+.45*ss(1.9,.5,r))*pulse*(.25+.75*sh);
+  float R=.55,f=n1(vec2(a*3.,r*.55-T*.02))*.55+n1(vec2(a*11.,r*.8+.4))*.45; f=ss(.32,.72,f); float ir=1.-ss(R*.95,R,r); vec3 I=mix(C2*.7,C1*1.25,f*(1.-.5*ss(.25,R,r)))+C0*exp(-pow((r-.17)/.13,2.))*(.35+f)*.95; I*=1.-.85*ss(R*.78,R,r); I+=C1*pow(f,4.)*ss(R,.2,r)*.7; col=mix(col,I*(.4+.6*sh),ir); col+=C1*exp(-pow((r-R)/.035,2.))*.8*sh;
+  float w=.085*pow(max(1.-c.y*c.y/.2025,0.),.8),sl=c.y*c.y<.2025?abs(c.x)-w:length(vec2(c.x,abs(c.y)-.45)); col*=ss(-.004,.012,sl); col+=C0*exp(-max(sl,0.)*30.)*step(0.,sl)*.95*ir;
+  float ed=exp(-abs(d)*95.)*pr,hl=exp(-max(-d,0.)*7.)*pr*(1.-in1); vec3 g=C1*ed*1.5+C0*ed*ed*.9+C1*hl*.16; o=vec4(col*in1+g*step(abs(x),1.),in1*.97)*D.w; o.rgb*=D.z; return; }
+ if(k==12){ // a cut that stays open in the air: a hair of light, sharp at both ends, a dark lip around it
+  float x=p.x,w=pow(max(1.-x*x,0.),1.5)*(1.-.35*x),y=(p.y+.22*(x*x-.4))*3.2,f=1.-ss(.55,1.,t); float gr=ss(-1.,1.2,x+2.2*ss(0.,.12,t)-1.); w*=gr; float b=abs(y)/max(w,.001),cr=(1.-ss(.25,.62,b))*step(.02,w),lip=(1.-ss(.62,1.5,b))*step(.02,w); float hl=exp(-abs(y)*1.7)*w; float fl=.85+.15*sin(T*11.+sd+x*9.);
+  vec3 c=C2*.35*lip; c=mix(c,C1*1.3,(1.-ss(.45,1.,b))*step(.02,w)); c=mix(c,C0*1.7,cr); o=vec4((c+C1*hl*.45)*fl*D.z,lip*.85)*D.w*f; return; }
  if(k==0){ // crescent: a blade edge of light, everything behind it torn away in streaks
   vec2 c=p-vec2(-.42,0.); c.y*=.88; float R=.98,r=length(c),a=atan(c.y,c.x); float tip=1.-ss(.72,1.22,abs(a)); float open=ss(0.,.16,t); 
   float e0=R-r; float str=fb(vec2(a*.42,e0*.3-T*.8)+off),fine=ss(.3,.7,fb(vec2(a*1.5+e0*.5,e0*.34-T*1.5)+off.yx)); str=ss(.28,.72,str);
