@@ -416,3 +416,13 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Broken: the blow that did it is still turned, then 1 s with no key at all (`Posture.BROKEN`; only a key pressed in the last tenth is kept). One wound ends it. Free in the three drills.
 - Look: she kneels, held up by her scythe; red failing light behind her; line above her head, hidden while whole, blinking red when the next late guard breaks it (`Posture.low()`). `Posture.heard` gets { by }.
 - Test: `node tests/posture.js rules`; film: `SEG=boss|foe PLAN=LLLWP node tests/posture.js film <folder>` (L late, P perfect, W no guard).
+
+## The Straw Court: training room (idea 21, 2026-12-31)
+`js/court.js`, loaded last; room `tc`, art in `art/court/`. Nothing done there counts.
+- Obtained: a hatch on the gallows of the Hanging Square (`m3`) opens with the first of three straw men cut down in the world (three blows each): Threshing Loft `m5`, Crow Rampart `b3`, Larder `u2` (`Court.MEN`, flags `tc_<place>`). The shut hatch says where to look. One man = "Stand still", two = "Turn the blow" (needs the parry), three = "Lock the blades" (needs the duel) and "Three at once".
+- The slate (`G.state = 'court'`, `flags.tc_opt`): lesson, rhythm, endless blood, the two powers (changed there without an Eye, for the time she stays), a sky for the unstable fusions she knows.
+- The dummies are `Foe`s with `court: 1` (type knight, own brain, own drawing), never die. Damage is added up over their head; the line at the bottom shows when the guard was raised against the blow (`Court.judge`).
+- `Court.keep` / `put` / `give`: flags, lives, blood, tears, relics, gifts and rests are copied on the way down and put back on the way up; `Save.write` made down there writes the copy. ONLY flags starting with `tc_` survive. A new system with its own state outside `G.flags` needs a line there.
+- No sky, no injuries, no death inside. `Stand.place` is silenced while the room is painted, so the castle's own statues stay out.
+- Test: `node tests/court.js rules`, pictures `look <folder>`, film `SEG=men|power|parry|duel|slate node tests/court.js film <folder>`.
+- The Broken Guard (idea 11) can be tried on the dummies too: one perfect parry opens them.
