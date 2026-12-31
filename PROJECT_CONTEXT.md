@@ -326,3 +326,12 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - `Parry.last` and the callbacks in `Parry.heard` carry { perfect, kind, by, id, move, air, order, t }: the counter fusion (idea 2) listens there.
 - Learned from Ser Corvin (v1, speak to him twice): four blows turned in a row, the last one perfect. After Maelis: the candle at his post (`drillpost`). The lesson never kills.
 - Test: `node tests/parry.js` (6 s).
+
+## Powers of the great ones (idea 3, 2026-12-31)
+`js/powers.js` (rules, screen, taking) and `js/powerfx.js` (movement, wounds, drawing), loaded last. One power per great one, nine in all: Osmund, Maelis, Thalassa, Vulcar, Unborn, Ysolde, Angel, Lantern Monk (`boss_lantern`), Vael (`devil_slain`). Mini bosses give none.
+- Flags: `pw_<id>` taken, `pw1` and `pw2` carried, in order. The order is for the fusions (idea 4): `POWERS[id]` has form and move (first power) and elem and trait (second power). `Powers.last` and `Powers.heard` tell what was cast: { id, slot, order, air, after: a parry less than 1.2 s old }.
+- Key N or B, pad L3: the first. Up with it: the second. 35 to 50 blood, paid when it leaves the scythe (`makeCrescent` is the hook, `h.pwq` the power waiting), so an interrupted gesture costs nothing.
+- Taken 1.6 s after the fight, once the boss's own gift and scenes are over, on an award screen; carried at once if a place is free, otherwise changed only at an Eye (key N while sitting). Old saves receive what they earned on loading; New Game Plus keeps `pw*`; ordeals have none, rematches do.
+- What they leave on a foe: `pw_root`, `pw_slow`, `pw_mark` (seconds, about a third on a boss, a boss is never held).
+- `PowerFX.fire[id](hero)` returns a thing for `G.shots` with `pw`, `up`, `draw`, `under` (behind foes and Auren), `dim(t)` (darkens the world). The brush comes from `ParryFX.brush`. Nothing pointed may be drawn over Auren.
+- Test: `node tests/powers.js rules` and `node tests/powers.js bosses` (about a minute each).

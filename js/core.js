@@ -42,10 +42,10 @@ const G = {
 const BIND = {
   left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'], up: ['ArrowUp', 'KeyW'], down: ['ArrowDown', 'KeyS'],
   jump: ['Space', 'KeyZ'], light: ['KeyJ', 'KeyX'], heavy: ['KeyK', 'KeyC'], dodge: ['ShiftLeft', 'ShiftRight', 'KeyL'],
-  special: ['KeyI', 'KeyF'], heal: ['KeyH', 'KeyR'], gaze: ['KeyQ', 'KeyU'], parry: ['KeyO', 'KeyG'], switch: ['KeyV', 'KeyT'], use: ['KeyE'],
+  special: ['KeyI', 'KeyF'], heal: ['KeyH', 'KeyR'], gaze: ['KeyQ', 'KeyU'], parry: ['KeyO', 'KeyG'], power: ['KeyN', 'KeyB'], switch: ['KeyV', 'KeyT'], use: ['KeyE'],
   map: ['KeyM', 'Tab'], pause: ['Escape', 'KeyP'], ok: ['Enter', 'Space', 'KeyE', 'KeyJ', 'KeyZ'], back: ['Escape', 'Backspace'],
 };
-const PAD = { jump: [0], light: [2], heavy: [3], dodge: [1, 7], special: [5], heal: [4], gaze: [6], switch: [11], use: [12], map: [8], pause: [9], ok: [0], back: [1], up: [12], down: [13], left: [14], right: [15] };
+const PAD = { jump: [0], light: [2], heavy: [3], dodge: [1, 7], special: [5], power: [10], heal: [4], gaze: [6], switch: [11], use: [12], map: [8], pause: [9], ok: [0], back: [1], up: [12], down: [13], left: [14], right: [15] };
 const In = { down: {}, hit: {}, rel: {}, buf: {}, keys: {}, mode: 'key', any: false, fresh: {} };
 addEventListener('keydown', e => {
   if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Backspace'].includes(e.code)) e.preventDefault();
@@ -73,8 +73,8 @@ In.poll = function () {
 In.take = (a, w = .13) => { if (In.buf[a] !== undefined && G.time - In.buf[a] <= w) { In.buf[a] = undefined; return true; } return false; };
 In.clear = () => { In.buf = {}; In.hit = {}; In.rel = {}; In.any = false; };
 const KEYNAME = {
-  key: { move: 'A D', jump: 'SPACE', light: 'J', heavy: 'K', dodge: 'SHIFT', special: 'I', heal: 'H', gaze: 'Q', parry: 'O', switch: 'V', use: 'E', map: 'M', pause: 'ESC', up: 'W', down: 'S' },
-  pad: { move: 'STICK', jump: 'A', light: 'X', heavy: 'Y', dodge: 'B', special: 'RB', heal: 'LB', gaze: 'LT', parry: 'RT', switch: 'R3', use: 'UP', map: 'VIEW', pause: 'MENU', up: 'UP', down: 'DOWN' },
+  key: { move: 'A D', jump: 'SPACE', light: 'J', heavy: 'K', dodge: 'SHIFT', special: 'I', heal: 'H', gaze: 'Q', parry: 'O', power: 'N', switch: 'V', use: 'E', map: 'M', pause: 'ESC', up: 'W', down: 'S' },
+  pad: { move: 'STICK', jump: 'A', light: 'X', heavy: 'Y', dodge: 'B', special: 'RB', heal: 'LB', gaze: 'LT', parry: 'RT', power: 'L3', switch: 'R3', use: 'UP', map: 'VIEW', pause: 'MENU', up: 'UP', down: 'DOWN' },
 };
 const keyName = a => KEYNAME[In.mode][a] || a;
 
