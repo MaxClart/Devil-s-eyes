@@ -367,3 +367,12 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - The step in the air and dodges near a veil keep their length, so no way is ever closed. Use `Injuries.has(id)`.
 - Never anything on Auren's body: the medallion cracks, signs at the left under the powers (words when she stands still), the pause page, light behind her.
 - Test: `node tests/injuries.js rules|look`.
+
+## The pact with the Eye (idea 8, 2026-12-31)
+`js/pact.js`, loaded last. Three lives for ever (`flags.pact = 3`, `maxhp` lowered) against one forbidden power, the Lidless Hour. New Game Plus keeps both; nothing undoes it.
+- Obtained in the Lidless Womb (`s3`) once the Unborn is dead: a shut Eye (`shuteye`) opens only if she comes with ONE life left and can hold at least six. It sends three times two foes; a wound kills her, mending shuts it. Won: `flags.pact_ok`, and it waits. Then the pact screen (`G.state = 'pact'`): hold the use key 3.6 s, three lives go one by one; letting go before the end costs nothing.
+- The Lidless Hour: down + power key, 60 blood, 5.5 s, then 45 s of rest (an Eye readies it at once). Foes and their shots stop. NEVER in a boss fight (Max: too strong; `Pact.great`): it refuses and costs nothing, and shuts at once if a great one wakes; the player is told on trying, on the pact screen and in the award. Her blows wound nobody and give no blood: they hang (`foe.pact`), and all fall when it shuts, x1.5. A door ends it, and the wounds are lost.
+- `G.shots` things may have `mid(c)`: drawn over foes but behind Auren. Use it for anything pointed.
+- New in glfx: kind `eye` (the life `t` is how far it is open, the seed is where it looks, -1 to 1) and `cut` (a thin cut that stays in the air).
+- HUD: three shut stones after her lives, and the Eye's sign beside the powers (ring = rest).
+- Test: `node tests/pact.js rules|bosses|look`; film: `SEG=altar|price|foes AT=room,x,y node tests/pact.js film <folder>`.
