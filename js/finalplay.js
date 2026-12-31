@@ -74,12 +74,13 @@ FinalPlay.look = function (c, h, P, R) {
   if (air && st === 'move') { lean = h.vy < 0 ? .12 : -.02; wings = h.fgl ? 1.12 : h.vy < 0 ? .95 : 1.02; wb = h.wingT > 0 ? Math.cos((.5 - h.wingT) * 13) : h.fgl ? Math.sin(t * 5) * .25 : clamp(-h.vy / 900, -.6, .5) + Math.sin(t * 11) * .12; }
   if (st === 'dodge') { lean = .5; head = -.2; wings = .3; wb = -.6; crouch = .22; } if (st === 'wall') { lean = -.05; wings = .75; wb = .3; }
   if (st === 'hurt') { lean = -.34; head = -.26; wings = .95; wb = .7; eyes = 0; } if (st === 'heal') { crouch = .55; head = .22; lean = .08; wings = .34; eyes = 0; }
+  if (st === 'broken') { const q = clamp((h.t - .14) / .2, 0, 1) * (1 - clamp((h.t - .8) / .2, 0, 1)); crouch = .55 * q; wings = lerp(.95, .2, q); wb = lerp(.6, -.1, q); eyes = h.t < .5 ? 0 : 1; }
   if (kneel) { const up = st === 'wake' ? 1 - ease(clamp((h.t - .5) / 1.2, 0, 1)) : 1; crouch = (down ? 1 : .92) * up; head = (down ? .38 : .2 + Math.sin(t * 1.3) * .03) * up; lean = (down ? .2 : .05) * up; wings = down ? .06 : lerp(.6, .24, up); wb = Math.sin(t * 1.3) * .06; eyes = down || rest && t % 9 > 4 || st === 'wake' && h.t < 1 ? 0 : 1; }
   if (swing || st === 'atk') { wings = lerp(.74, 1.05, clamp(h.wo, 0, 1)); wb = clamp(h.wb * 1.6, -1, 1); }
   go('cr', crouch, st === 'atk' ? 30 : 13); go('w', wings, 11); go('eye', eyes, 30);
   // the blade. In a blow its tip runs where the scythe's tip ran, so reach and hits are those of the moves; at rest it hangs behind her and its point brushes the floor
   const lift = (h.lift || 0) * .7 / SC, f2 = Math.abs(P.sf) < .15 ? .15 * sgn(P.sf) : P.sf; S.off = st === 'atk' ? 1.169 : damp(S.off, 0, 10, dt); let blade, back = false;
-  if (st === 'atk' || st === 'charge' || st === 'parry' || st === 'duel' || st === 'rend') {
+  if (st === 'atk' || st === 'charge' || st === 'parry' || st === 'duel' || st === 'rend' || st === 'broken') {
     const a = P.sa + Math.atan2(f2 * Math.sin(S.off), Math.cos(S.off)), g = q(R.grip); hand = q(R.hF); hand[1] += lift; if (P.two) hand2 = [g[0] - Math.cos(a) * 24, g[1] + lift - Math.sin(a) * 24]; else { hand2 = q(R.hB); hand2[1] += lift; }
     back = P.sx < 3 && !P.two; S.ang = Math.atan2(Math.sin(a), Math.cos(a)); if (S.ang < 0) S.ang += TAU; blade = c2 => { c2.save(); c2.translate(0, lift); c2.scale(1 / SC, 1 / SC); AurenFinal.blade(c2, R.grip[0] * GK, R.grip[1] * GK, a, f2); c2.restore(); };
   } else {

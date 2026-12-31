@@ -410,6 +410,13 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Cursed charms (idea 14) and outfits (17): add one shelf to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
 - Test: `node tests/wear.js [dir for pictures]`.
 
+## Her posture (idea 12, 2026-12-31)
+`js/posture.js`, loaded last; state `'broken'` in `hero.js` (`sBroken`, pose `Posture.pose`) and `finalplay.js`. Exists once she can parry; nothing in saves but `toldPosture`.
+- Two mistakes, two prices, never both: a guard that meets nothing leaves her open and spoils the next (parry.js); a blow turned LATE costs posture: .4 from a great one, .28 common foe, .18 shot (3rd / 4th / 6th breaks her). Perfect gives .5 back; after 1.6 s without a late guard it mends .22 per second; whole again at an Eye, after death, after a break. A wound costs none.
+- Broken: the blow that did it is still turned, then 1 s with no key at all (`Posture.BROKEN`; only a key pressed in the last tenth is kept). One wound ends it. Free in the three drills.
+- Look: she kneels, held up by her scythe; red failing light behind her; line above her head, hidden while whole, blinking red when the next late guard breaks it (`Posture.low()`). `Posture.heard` gets { by }.
+- Test: `node tests/posture.js rules`; film: `SEG=boss|foe PLAN=LLLWP node tests/posture.js film <folder>` (L late, P perfect, W no guard).
+
 ## The Straw Court: training room (idea 21, 2026-12-31)
 `js/court.js`, loaded last; room `tc`, art in `art/court/`. Nothing done there counts.
 - Obtained: a hatch on the gallows of the Hanging Square (`m3`) opens with the first of three straw men cut down in the world (three blows each): Threshing Loft `m5`, Crow Rampart `b3`, Larder `u2` (`Court.MEN`, flags `tc_<place>`). The shut hatch says where to look. One man = "Stand still", two = "Turn the blow" (needs the parry), three = "Lock the blades" (needs the duel) and "Three at once".
