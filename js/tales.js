@@ -96,7 +96,7 @@ const Tales = {
   // a word from someone, once each, before they say what they usually say
   more(id, list) { const n = NPCS[id], t0 = n.talk; n.talk = f => { for (let i = 0; i < list.length; i++) { const [ok, lines] = list[i], k = 'say_' + id + i; if (!f[k] && ok(f)) return [() => { f[k] = 1; }, ...lines]; } return t0(f); }; },
   felled: f => Run.BOSSES.filter(b => f['boss_' + b]).length, kids: f => KIDS.filter((k, i) => f['kid_' + i]).length, beasts: f => Object.keys(BEASTS).filter(b => f['beast_' + b]).length, sat: f => Object.keys(RESTS).filter(b => f['sat_' + b]).length,
-  relic(id) { const h = G.hero; if (h.relics.includes(id)) return; h.relics.push(id); Snd.s('get'); toast(`${RELICS[id][0]}. Wear it from the satchel (${keyName('pause')})`); Save.write(); },
+  relic(id) { const h = G.hero; if (h.relics.includes(id)) return; h.relics.push(id); Snd.s('get'); toast(`${RELICS[id][0]}. ${Wear.how()}`); Save.write(); },
   // the third road is open to whoever has heard all of it
   whole: f => [1, 2, 3, 4].every(i => f['verse' + i]) && (f.memory || 0) >= 6 && Tales.sat(f) >= 6,
 };

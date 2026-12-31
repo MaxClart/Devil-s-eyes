@@ -393,3 +393,9 @@ Third book (2026-12-24): js/chronicle3.js adds chapters XV (Queen of Lycoris: Il
 - Look: `shade()` draws the great one's own figure again (a copy made by `twin()`), dark with a burning edge, behind Auren. The copy must own `_pup`, `_act`, `_cloth`, `_gv`: the painted figure keeps its last picture there, and a shared one stays turned the foe's way (Max saw it, 2026-12-31). Held, it stands and looks where she looks. Spent (Max: the first blow was "pas fou"): it rears up to twice its size (.24 s), goes through her blow, three crescents as high as the room, then a second impact at .58 s. Runs on a real clock (`s.c`). A light blow on the ground becomes `l4`. Usable for any shadow of a foe.
 - Learned in a fight: four beats caught out of four, then the blow must wound a great one; award after the fight. Told by the two parted swords on the Warden's Walk (`b6`), which repeat how to do it afterwards. Not learned in ordeals.
 - `Memory.heard` gets { id, dmg, hit }. Test: `node tests/memory.js rules`; pictures `look <folder> osmund,maelis`; film `BOSS=ysolde node tests/memory.js film <folder>`.
+
+## What she wears: changed only at an Eye (idea 13, 2026-12-31)
+`js/wear.js`, loaded last. Relics are worn and removed only on the screen "What she wears": sit at an Eye, heavy key (K, pad Y). The satchel page only shows them and says so. Powers (N) and vows / veins (E) were already Eye-only.
+- Nothing new in saves (`relics`, `worn`). Every "you got a relic" line says `Wear.how()`.
+- Cursed charms (idea 14) and outfits (17): add one shelf to `Wear.shelves` { name, own, worn, max, info, icon }; up/down then switches shelf.
+- Test: `node tests/wear.js [dir for pictures]`.
