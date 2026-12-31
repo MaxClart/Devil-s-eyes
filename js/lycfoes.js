@@ -13,7 +13,7 @@ Lyc.hangDart = function (x, y, tx, ty, hang, sp = 760) { // a feather glides to 
   const s = { x, y, r: 9, t: 0, life: hang + 2.2, foe: true, cut: true, col: [226, 160, 255], vx: 0, vy: 0, ang: -PI / 2, draw: Lyc.featherDraw, up(s, dt) {
     if (s.t < hang) { s.x = damp(s.x, tx, 7, dt); s.y = damp(s.y, ty, 7, dt); const h = G.hero, w = Math.atan2(h.y - 50 - s.y, h.x - s.x); let d = w - s.ang; while (d > PI) d -= TAU; while (d < -PI) d += TAU; if (s.t < hang - .22) s.ang += d * Math.min(1, dt * 8); return; }
     if (!s.go) { s.go = 1; s.vx = Math.cos(s.ang) * sp; s.vy = Math.sin(s.ang) * sp; Snd.s('slash2', 1.5); }
-    s.x += s.vx * dt; s.y += s.vy * dt; if (overlap({ x0: s.x - 9, x1: s.x + 9, y0: s.y - 9, y1: s.y + 9 }, heroBox())) { G.hero.hurt(1, sgn(s.vx)); s.gone = true; } if (blockedAt(s.x, s.y, {})) { s.gone = true; FX.burst(s.x, s.y, 6, s.col); }
+    s.x += s.vx * dt; s.y += s.vy * dt; if (overlap({ x0: s.x - 9, x1: s.x + 9, y0: s.y - 9, y1: s.y + 9 }, heroBox())) { G.hero.hurt(1, sgn(s.vx), { shot: s }); s.gone = true; } if (blockedAt(s.x, s.y, {})) { s.gone = true; FX.burst(s.x, s.y, 6, s.col); }
   } }; G.shots.push(s); return s;
 };
 

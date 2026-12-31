@@ -25,7 +25,7 @@ const dfWords = (n, i = 0) => { const p = typeof FINALE !== 'undefined' && FINAL
 const dfName = n => (typeof FINALE !== 'undefined' && FINALE.phases[n] || {}).name || ['The Watching', 'The Hand in the Dark', 'The Open Eye'][n];
 
 // ---------- wounds: hero and Queen in one box ----------
-function dfStrike(B, dq = 34) { const h = G.hero, Q = G.queen; if (overlap(B, heroBox())) h.hurt(1, sgn(h.x - (B.x0 + B.x1) / 2)); if (Q && !Q.down && overlap(B, { x0: Q.x - 30, x1: Q.x + 30, y0: Q.y - 150, y1: Q.y })) Q.hit(dq * dfK().queen); }
+function dfStrike(B, dq = 34) { const h = G.hero, Q = G.queen; if (overlap(B, heroBox())) h.hurt(1, sgn(h.x - (B.x0 + B.x1) / 2), { blade: G.boss || {} }); if (Q && !Q.down && overlap(B, { x0: Q.x - 30, x1: Q.x + 30, y0: Q.y - 150, y1: Q.y })) Q.hit(dq * dfK().queen); }
 // where a blow will land: a red pool on the floor that fills up, and a faint column above it
 function dfMark(c, x, w, h, q, fl) {
   const a = clamp(q * 2.4, 0, 1), hot = q > .78; c.save(); c.fillStyle = lg(c, 0, fl - h, 0, fl, 'rgba(255,40,70,0)', `rgba(255,40,70,${(hot ? .42 : .2) * a})`); c.fillRect(x - w / 2, fl - h, w, h);

@@ -66,7 +66,7 @@ const FinalPlay = {
 // what she is doing -> options for AurenFinal.draw. Units are those of the figure (1 = AurenFinal.scale pixels), origin between her feet, facing right
 FinalPlay.look = function (c, h, P, R) {
   const S = this.S, t = G.time, dt = clamp(t - S.t, 0, .05), SC = AurenFinal.scale || .87, st = h.state, sp = Math.abs(h.vx) / RUN, air = !h.ground; S.t = t;
-  const go = (k, to, r) => S[k] = damp(S[k], to, r, dt), k = GK / SC, q = p => [p[0] * k, p[1] * k], swing = (st === 'atk' && h.mid !== 'fall') || st === 'charge', rest = st === 'sit', down = st === 'dead', kneel = rest || down || st === 'wake';
+  const go = (k, to, r) => S[k] = damp(S[k], to, r, dt), k = GK / SC, q = p => [p[0] * k, p[1] * k], swing = (st === 'atk' && h.mid !== 'fall') || st === 'charge' || st === 'parry', rest = st === 'sit', down = st === 'dead', kneel = rest || down || st === 'wake';
   const to = clamp(h.vx * h.dir * .06, -22, 24); for (let i = 0; i < 4; i++) { S.v += ((to - S.sw) * 90 - S.v * 9) * dt / 4; S.sw += S.v * dt / 4; } S.land = Math.max(0, S.land - dt * 4.2);
   go('air', air ? clamp(h.vy / 700, -1, 1) : 0, 9); go('turn', h.dir, 24); const run = !air && st === 'move' ? clamp(sp, 0, 1) : 0, beat = Math.sin(h.run * TAU * 2);
   let lean = P.lean * .75, head = P.head * .7, crouch = clamp(P.hy / 30, 0, .4) + S.land * .45, wings = .6 + Math.sin(t * 1.1) * .03, wb = Math.sin(t * 1.1) * .12, eyes = 1, y = 0, hand = null, hand2 = null;
@@ -79,7 +79,7 @@ FinalPlay.look = function (c, h, P, R) {
   go('cr', crouch, st === 'atk' ? 30 : 13); go('w', wings, 11); go('eye', eyes, 30);
   // the blade. In a blow its tip runs where the scythe's tip ran, so reach and hits are those of the moves; at rest it hangs behind her and its point brushes the floor
   const lift = (h.lift || 0) * .7 / SC, f2 = Math.abs(P.sf) < .15 ? .15 * sgn(P.sf) : P.sf; S.off = st === 'atk' ? 1.169 : damp(S.off, 0, 10, dt); let blade, back = false;
-  if (st === 'atk' || st === 'charge') {
+  if (st === 'atk' || st === 'charge' || st === 'parry') {
     const a = P.sa + Math.atan2(f2 * Math.sin(S.off), Math.cos(S.off)), g = q(R.grip); hand = q(R.hF); hand[1] += lift; if (P.two) hand2 = [g[0] - Math.cos(a) * 24, g[1] + lift - Math.sin(a) * 24]; else { hand2 = q(R.hB); hand2[1] += lift; }
     back = P.sx < 3 && !P.two; S.ang = Math.atan2(Math.sin(a), Math.cos(a)); if (S.ang < 0) S.ang += TAU; blade = c2 => { c2.save(); c2.translate(0, lift); c2.scale(1 / SC, 1 / SC); AurenFinal.blade(c2, R.grip[0] * GK, R.grip[1] * GK, a, f2); c2.restore(); };
   } else {

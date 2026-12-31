@@ -25,7 +25,7 @@ const Ord = {
     G.trans = G.later = G.dlg = G.shop = G.choice = G.pz = null; G.cards = null; const trial = o.trial || opt.trial || this.trial, kit = o.kit !== undefined ? KITS[o.kit] : KITS[opt.kit === undefined ? this.kit : opt.kit];
     const S = G.ord = { o, trial, kit: o.kit === undefined ? this.kit : o.kit, i: -1, t: 0, hits: 0, lost: 0, splits: [], end: null, form: opt.form || this.form, rec: [], wave: 0, seed: hash(o.id) };
     Trial.mod = o.mod ? Object.assign({}, TRIALS[trial], o.mod) : null; Trial.last = -9; G.stain = null; G.play = 0; G.region = null; G.gazing = false; G.gaze = 0; G.toasts = []; G.entry = null;
-    const h = G.hero = new Hero(); h.maxhp = o.hp || 7; h.hp = h.maxhp; h.maxblood = 100; h.blood = 50; h.weapon = o.weapon === undefined ? 3 : o.weapon; h.ab = { gaze: 1, crescent: 1, step: 1, wings: 1, grip: 1, storm: 1, awake: 1 }; h.relics = Object.keys(RELICS).filter(r => !RELICS[r][3]); h.worn = kit.worn.slice();
+    const h = G.hero = new Hero(); h.maxhp = o.hp || 7; h.hp = h.maxhp; h.maxblood = 100; h.blood = 50; h.weapon = o.weapon === undefined ? 3 : o.weapon; h.ab = { gaze: 1, crescent: 1, step: 1, wings: 1, grip: 1, storm: 1, awake: 1, parry: 1 }; h.relics = Object.keys(RELICS).filter(r => !RELICS[r][3]); h.worn = kit.worn.slice();
     document.body.classList.add('play'); this.next(); S.ghost = Ghost.load(o, trial); In.clear();
   },
   flags(S) { const f = { trial: S.trial, ord: 1, angel: 1, form: S.form, toldDebt: 1, toldCamp: 1, mark_ward: 1, mark_frenzy: 1, mark_weep: 1 }; for (const b of Run.BOSSES) f['met_' + b] = 1; return f; },
