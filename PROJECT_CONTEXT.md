@@ -13,7 +13,7 @@ A complete, original 2D dark-fantasy action-adventure in the spirit of Hollow Kn
 - Run: open `index.html` in a browser. Tests need Node 22+ and Chrome or Edge.
 - Virtual screen 1280x720, tile size `T` = 40 px. All art is drawn by code and all sound is synthesised. There are no asset files.
 - Saves are in browser localStorage: `devils-eye-save-1` (game), `devils-eye-opts` (options).
-- The folder is not a git repository.
+- Git repository since 2026-12-31: private GitHub repo `MaxClart/Devil-s-eyes`, branch `main`. Left out (see `.gitignore`): videos, screenshots, tests/out, _backups. Full copy of that day: `D:\Devils Eye backups\devils-eyes-2026-12-31`. Tests elsewhere: set `CHROME` to the browser path.
 
 ## Architecture
 
